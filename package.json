@@ -1,0 +1,12 @@
+{
+  "name": "ways-to-concur",
+  "version": "0.4.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check server.js && node --check public/game.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
