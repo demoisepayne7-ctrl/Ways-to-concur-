@@ -162,7 +162,7 @@ button.alt,.builds button,.diplomacy button,.tech-card button{background:#2b3838
 <section class="panel"><h3>📜 Campaign log</h3><div id="log" class="log" aria-live="polite">Choose your team and begin.</div></section>
 </div></div>
 </section>
-<section id="sunStudio" class="sun-panel" hidden aria-label="Sunspire street district"><div class="sun-header"><div><p class="map-kicker">WAYS TO CONCUR / STREET PLAYTEST</p><h2>Sunspire: From the Streets to Signal Pier</h2></div><button id="sunBack" class="alt">Return to command table</button></div><div class="sun-stage"><canvas id="sunCanvas" role="img" aria-label="Third-person view of Sunspire">This browser cannot display the district.</canvas><canvas id="sunMini" width="184" height="189" aria-label="North-up map: Old City, Waterfront and North Ridge. Gold is the objective; blue is your heading."></canvas></div><div class="sun-brief"><p id="sunDistrict" class="map-kicker"></p><p id="sunObjective"></p><p id="sunTip"></p><p id="sunReadout"></p></div><p class="muted"><strong>Xbox street controls</strong> · Left stick or D-pad to move and steer · A to interact or enter/exit · Hold Y to run · RB to climb and LB to descend in the helicopter · B to return to the board</p><div class="sun-controls"><div class="sun-dpad"><button class="alt" id="sunKeyW" aria-label="Forward">↑</button><button class="alt" id="sunKeyA" aria-label="Left">←</button><button class="alt" id="sunKeyS" aria-label="Back or reverse">↓</button><button class="alt" id="sunKeyD" aria-label="Right">→</button></div><div class="sun-actions"><button class="alt" id="sunKeyShiftLeft">Run · Shift</button><div id="sunFlight" class="sun-flight" hidden><button class="alt" id="sunKeyQ">Lift · Q</button><button class="alt" id="sunKeyR">Descend · R</button></div><button id="sunUse">Interact · E</button></div></div><p class="muted">WASD or arrows to move and steer. Hold Shift to run on foot. Stop or slow down and press E to interact, enter, or exit. In the helicopter, hold Q to climb and R to descend. Follow the gold marker for your next checkpoint. Orange is the helicopter.</p></section><footer>Beta 0.8 development build: single-player strategy prototype with generals, infantry/cavalry/archer combat roles, terrain effects, layered fortifications, empire stability, research, diplomacy, and browser-local saves. Historical campaigns are fictionalized scenarios; character and faction abilities are gameplay abstractions, not claims about real-world conduct.</footer>
+<section id="sunStudio" class="sun-panel" hidden aria-label="Sunspire street district"><div class="sun-header"><div><p class="map-kicker">WAYS TO CONCUR / STREET PLAYTEST</p><h2>Sunspire: From the Streets to Signal Pier</h2></div><button id="sunBack" class="alt">Return to command table</button></div><div style="background:#102626;color:#ffe3a2;padding:9px 12px;border-radius:10px;margin:6px 0;font:600 15px/1.4 system-ui">PAD 2 · <span id="streetSignal">Tap the street, then press X</span></div><div class="sun-stage" tabindex="0"><canvas id="sunCanvas" role="img" aria-label="Third-person view of Sunspire">This browser cannot display the district.</canvas><canvas id="sunMini" width="184" height="189" aria-label="North-up map: Old City, Waterfront and North Ridge. Gold is the objective; blue is your heading."></canvas></div><div class="sun-brief"><p id="sunDistrict" class="map-kicker"></p><p id="sunObjective"></p><p id="sunTip"></p><p id="sunReadout"></p></div><p class="muted"><strong>Xbox street controls</strong> · Left stick or D-pad to move and steer · A to interact or enter/exit · Hold Y to run · RB to climb and LB to descend in the helicopter · B to return to the board</p><div class="sun-controls"><div class="sun-dpad"><button class="alt" id="sunKeyW" aria-label="Forward">↑</button><button class="alt" id="sunKeyA" aria-label="Left">←</button><button class="alt" id="sunKeyS" aria-label="Back or reverse">↓</button><button class="alt" id="sunKeyD" aria-label="Right">→</button></div><div class="sun-actions"><button class="alt" id="sunKeyShiftLeft">Run · Shift</button><div id="sunFlight" class="sun-flight" hidden><button class="alt" id="sunKeyQ">Lift · Q</button><button class="alt" id="sunKeyR">Descend · R</button></div><button id="sunUse">Interact · E</button></div></div><p class="muted">WASD or arrows to move and steer. Hold Shift to run on foot. Stop or slow down and press E to interact, enter, or exit. In the helicopter, hold Q to climb and R to descend. Follow the gold marker for your next checkpoint. Orange is the helicopter.</p></section><footer>Beta 0.8 development build: single-player strategy prototype with generals, infantry/cavalry/archer combat roles, terrain effects, layered fortifications, empire stability, research, diplomacy, and browser-local saves. Historical campaigns are fictionalized scenarios; character and faction abilities are gameplay abstractions, not claims about real-world conduct.</footer>
 </main><script>const $=id=>document.getElementById(id);
 const people={
 culture:[
@@ -816,25 +816,40 @@ function runController(g,now,action=padCommand){
  padState.last=state;
 }
 const streetKeys=new Set();
+function signalStreet(value){
+ if(!sun.active)return;
+ const label=$('streetSignal');
+ if(label.textContent!==value)label.textContent=value;
+}
 function streetInput(g){
  const s=controllerInput(g);
- if(padState.needsRelease){
-  if(!Object.values(s).some(Boolean))padState.needsRelease=false;
- }else{
-  for(const [action,key] of Object.entries({up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',view:'ShiftLeft',previous:'KeyR',next:'KeyQ'})){
-   if(s[action])streetKeys.add(key);
-  }
-  if(s.back&&!padState.last.back)stopSun();
-  else if(s.accept&&!padState.last.accept)sunInteract();
+ const standard=g.mapping==='standard'&&!Object.hasOwn(padState.profiles,g.id);
+ if(standard){
+  s.up ||= g.axes[1]<-.24;
+  s.down ||= g.axes[1]>.24;
+  s.left ||= g.axes[0]<-.24;
+  s.right ||= g.axes[0]>.24;
  }
+ const moves=[];
+ for(const [action,key] of Object.entries({up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',view:'ShiftLeft',previous:'KeyR',next:'KeyQ'})){
+  if(s[action]){streetKeys.add(key);moves.push(({view:'run',previous:'descend',next:'lift'})[action]||action);}
+ }
+ const axes=Array.from(g.axes).slice(0,2).map(n=>Math.round(n*10)/10).join(', ');
+ const buttons=Array.from(g.buttons,(b,i)=>b.pressed?i:null).filter(i=>i!==null);
+ const mode=standard?'Xbox':Object.keys(s).length?'Custom':'Map controller';
+ signalStreet(mode+' · '+(moves.join(' ').toUpperCase()||'Idle')+' · Stick '+axes+(buttons.length?' · Button '+buttons.join(','):''));
+ if(padState.needsRelease){
+  if(!s.accept&&!s.back)padState.needsRelease=false;
+ }else if(s.back&&!padState.last.back)stopSun();
+ else if(s.accept&&!padState.last.accept)sunInteract();
  padState.last=s;
 }
 function pollControllers(now){
  streetKeys.clear();
- if(typeof document.hasFocus==='function'&&(!document.hasFocus()||document.hidden)){padState.needsRelease=true;return;}
+ if(typeof document.hasFocus==='function'&&(!document.hasFocus()||document.hidden)){signalStreet('Tap the street to focus');padState.needsRelease=true;return;}
  let pads;
  try{pads=Array.from(navigator.getGamepads()).filter(p=>p?.connected);}
- catch{padStatus('Controller access is blocked here. Open the game directly in Chrome.');return;}
+ catch{signalStreet('Blocked · Open in Chrome');padStatus('Controller access is blocked here. Open the game directly in Chrome.');return;}
  const g=pads.find(p=>p.id===padState.id)||pads.find(p=>Array.from(p.buttons).some(b=>b.pressed))||pads[0];
  padState.available=g||null;
  if(!g){
@@ -842,15 +857,15 @@ function pollControllers(now){
    padState.id=null;padState.last={};padState.repeats={};padState.needsRelease=true;
    if(padState.config){padState.config=null;$('padSkip').hidden=true;$('padMap').textContent='Map controller';}
   }
-  padStatus('Waiting for a controller. Connect one, then press a button.');
+  signalStreet('No controller · Press X in Chrome');padStatus('Waiting for a controller. Connect one, then press a button.');
   return;
  }
  if(padState.id!==g.id){padState.id=g.id;padState.needsRelease=true;padState.last={};padState.repeats={};}
  const mapped=Object.hasOwn(padState.profiles,g.id);
  padStatus(mapped?'Controller connected · Custom controls':g.mapping==='standard'?'Controller connected · Standard layout':'Controller detected · Select Map controller');
- if(padState.config){captureInputs(g);return;}
+ if(padState.config){signalStreet("Mapping · Tap Cancel mapping");captureInputs(g);return;}
  const mappingPanel=$('padPanel');
- if(mappingPanel.open&&g.mapping!=='standard'&&!mapped)return;
+ if(!sun.active&&mappingPanel.open&&g.mapping!=='standard'&&!mapped)return;
  if(sun.active){streetInput(g);return;}
  runController(g,now);
 }
@@ -864,7 +879,7 @@ $('padReset').onclick=()=>{
  padGuide(g.mapping==='standard'?'Xbox-style defaults restored.':'Custom mapping cleared. Remap this controller to use it.');
 };
 if(typeof navigator==='undefined'||typeof navigator.getGamepads!=='function'){
- padStatus('This browser does not expose controller input. Keyboard, mouse and touch still work.');
+ $('streetSignal').textContent='Gamepad unavailable · Open in Chrome';padStatus('This browser does not expose controller input. Keyboard, mouse and touch still work.');
 }else if(typeof requestAnimationFrame==='function'){
  const padLoop=t=>{requestAnimationFrame(padLoop);pollControllers(t);};
  requestAnimationFrame(padLoop);
@@ -930,7 +945,7 @@ function startSun(){
  sun.heli={x:-21.4,z:8,yaw:0,speed:0,y:0,vy:0};
  sun.keys.clear();sun.touch.clear();
  $('sunStudio').hidden=false;$('game').hidden=true;
- if(typeof document!=='undefined')$('sunBack').focus?.();
+ if(typeof document!=='undefined')$('sunCanvas').closest?.('.sun-stage')?.focus?.();
  sunHud();
  if(typeof requestAnimationFrame==='function')sun.raf=requestAnimationFrame(sunFrame);
  return true;
