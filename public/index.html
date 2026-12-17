@@ -1263,7 +1263,7 @@ if(typeof window!=='undefined'){
  window.addEventListener('keyup',e=>sun.keys.delete(e.code));
  window.addEventListener('blur',()=>{sun.keys.clear();sun.touch.clear();});
  for(const key of ['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyR','ShiftLeft']){
-  const button=$('sun'+key);
+  const button=$(key==='ShiftLeft'?'sunKeyShiftLeft':'sun'+key);
   button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture?.(e.pointerId);sun.touch.add(key);});
   for(const evt of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(evt,()=>sun.touch.delete(key));
  }
