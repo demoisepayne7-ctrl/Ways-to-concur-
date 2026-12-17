@@ -34,7 +34,7 @@ for(const match of html.matchAll(/<select\s+([^>]*\bid="([^"]+)"[^>]*)>([\s\S]*?
 }
 const builds=[...html.matchAll(/<button\s+[^>]*data-build="([^"]+)"/g)].map(m=>new Node('button','data-build="'+m[1]+'"'));
 const saved=new Map();
-const ctx=vm.createContext({console,document:{getElementById:id=>{assert(nodes.has(id),'Missing DOM ID '+id);return nodes.get(id)},createElement:t=>new Node(t),querySelectorAll:q=>q==='[data-build]'?builds:[],querySelector:()=>null},localStorage:{getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,String(v))},confirm:()=>true});
+const ctx=vm.createContext({console,window:{addEventListener:()=>{}},document:{getElementById:id=>{assert(nodes.has(id),'Missing DOM ID '+id);return nodes.get(id)},createElement:t=>new Node(t),querySelectorAll:q=>q==='[data-build]'?builds:[],querySelector:()=>null},localStorage:{getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,String(v))},confirm:()=>true});
 const run=code=>vm.runInContext(code,ctx);
 run(scripts[0]);
 const check=(name,fn)=>{fn();console.log('PASS',name)};
@@ -74,5 +74,15 @@ check('vehicle interaction: car, motorcycle and helicopter',()=>{
   run('launch();startSun()');
   for(const key of ['car','bike','heli']){assert(run(`Object.assign(sun.person,{x:sun.${key}.x,z:sun.${key}.z});sunInteract()`));assert.equal(run('sun.driver'),key);assert(run('sunInteract()'));assert.equal(run('sun.driver'),false);}
   run('stopSun()');
+});
+check('all Sunspire touch controls initialize and release',()=>{
+  for(const key of ['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyR','ShiftLeft']){
+    const node=nodes.get(key==='ShiftLeft'?'sunKeyShiftLeft':'sun'+key);
+    assert.equal(node.listeners.pointerdown.length,1);
+    node.listeners.pointerdown[0]({preventDefault(){},pointerId:1});
+    assert(run('sun.touch.has('+JSON.stringify(key)+')'));
+    node.listeners.pointerup[0]();
+    assert(!run('sun.touch.has('+JSON.stringify(key)+')'));
+  }
 });
 console.log('All game-logic smoke tests passed.');
