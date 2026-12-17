@@ -1,0 +1,12 @@
+{
+  "name": "ways-to-concur",
+  "version": "0.9.0-beta.1",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check server.js && node tests/smoke.cjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

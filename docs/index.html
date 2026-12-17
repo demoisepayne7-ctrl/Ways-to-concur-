@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WAYS TO CONCUR — World Dominion Beta 0.8</title><style>*{box-sizing:border-box} :root{--bg:#09101f;--panel:#151f34;--panel2:#1c2b46;--gold:#f3cb6b;--text:#f5f4ef;--muted:#aab6cb;--line:#344663;--green:#45c9a1;--red:#ec7382;--blue:#7dbbff}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#293c5f 0,#0b1222 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:1420px;margin:auto;padding:22px}.hero{text-align:center;padding:16px 0 28px}.eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.2em;font-weight:800;margin:0 0 8px}.hero h1{font-size:clamp(2.4rem,7vw,4.9rem);letter-spacing:.09em;margin:0;color:var(--gold);text-shadow:0 4px 28px #d6a83d33}.hero>p:last-child,.muted{color:var(--muted);line-height:1.5}.panel{background:linear-gradient(145deg,#1b2943f5,#111b2ef5);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px;box-shadow:0 10px 30px #0002}.headrow,.gamehead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}.headrow h2,.gamehead h2{font-size:1.8rem;margin:0}.mode{min-width:260px}.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}.picks>div{background:#0e1729;border:1px solid #2c3e5b;padding:14px;border-radius:11px}label{display:block;font-size:.87rem;color:#e0e6f1;margin:0 0 7px}select{width:100%;background:#0a1324;border:1px solid #455a7a;color:var(--text);border-radius:8px;padding:11px;font-size:.96rem}small{display:block;color:var(--muted);line-height:1.4;margin-top:7px}.summary{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#0d1627;border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:15px}.summary h3{margin:5px 0}.summary p{color:var(--muted);margin:0}.summary>div>small{letter-spacing:.15em;color:var(--gold)}.synergy{border-left:1px solid var(--line);padding-left:22px;text-align:center;color:var(--muted)}.synergy strong{display:block;color:var(--gold);font-size:1.8rem}button{background:var(--gold);color:#1a1b20;border:0;border-radius:8px;padding:11px 13px;font-weight:800;cursor:pointer;line-height:1.25}button:hover{filter:brightness(1.06)}button:disabled{opacity:.35;cursor:not-allowed}.alt{background:#263a59;color:var(--text);border:1px solid #506687}.hidden{display:none!important}.gamehead{margin:0 0 14px}.topbuttons{display:flex;gap:8px}.resources{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}.resource{background:linear-gradient(135deg,#1b2c48,#111c30);border:1px solid var(--line);border-radius:11px;padding:13px}.resource span{display:block;color:var(--muted);font-size:.8rem}.resource strong{font-size:1.6rem;color:var(--gold)}.resource small{margin:0}.columns{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.8fr);gap:16px}.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.tile{min-height:88px;text-align:left;padding:9px;background:#35212b;color:white;border:1px solid #82505b;display:flex;flex-direction:column;gap:4px}.tile.you{background:#153d50;border-color:#3c829d}.tile.neutral{background:#393c2a;border-color:#77784e}.tile.selected{outline:3px solid var(--gold);outline-offset:1px}.tile b{font-size:.82rem}.tile small{font-size:.69rem;margin:0;color:#d4dbe7}.maplegend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.78rem}.maplegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.you{background:#247a9b}.enemy{background:#8d394b}.neutral{background:#77784e}.builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.builds button,.diplomacy button{background:#223753;color:var(--text);border:1px solid #405b7e;text-align:left}.builds button small,.diplomacy button small{font-weight:500}.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.diplomacy{display:grid;gap:8px;margin-top:12px}.status,.log{background:#0b1424;border-left:3px solid var(--gold);border-radius:5px;padding:11px;margin-top:12px;color:#d4dceb;line-height:1.5;font-size:.9rem;min-height:44px}.overview{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#0d1728;padding:10px;border-radius:8px}.stat span{display:block;color:var(--muted);font-size:.75rem}.stat b{font-size:1.1rem}ul{color:var(--muted);line-height:1.6;padding-left:20px}h3{margin-top:0}h4{margin-bottom:4px}footer{border-top:1px solid var(--line);margin-top:22px;padding:16px 0;color:var(--muted);font-size:.8rem}@media(max-width:900px){.columns{grid-template-columns:1fr}.resources{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:580px){.wrap{padding:12px}.picks{grid-template-columns:1fr}.resources{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.builds{grid-template-columns:1fr}.summary{align-items:flex-start}.tile{min-height:80px}}
+.scenario{margin:18px 0;padding:16px;border:1px solid #2e4156;border-radius:14px;background:#0c1724}
+.scenario label,.army-grid label{display:block;font-weight:700;margin-bottom:8px}
+.scenario select,.army-grid select{display:block;width:100%;margin:7px 0;padding:10px;border-radius:9px;background:#101e2d;color:#eef4ff;border:1px solid #40556d}
+.scenario small{color:#9fb0c5;display:block;margin-top:7px}
+.army-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.enemy2{border-color:#b879d9!important;background:#33203e!important}
+@media(max-width:650px){.army-grid{grid-template-columns:1fr}}
+
+.objectives{display:grid;gap:8px;margin:10px 0}
+.objective{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:9px;background:#101e2d;border:1px solid #2b4055}
+.objective.complete{border-color:#61c59a;background:#102b27}
+.objective small{color:#9fb0c5;text-align:right}
+.achievements{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{font-size:.78rem;border:1px solid #d3ad59;background:#302715;color:#f6df9a;padding:6px 9px;border-radius:999px}
+#councilAbility{background:linear-gradient(110deg,#7d4ed3,#376fca)}
+#alliance{border:1px solid #498c81}
+#spy{border:1px solid #5d80aa}
+@media(max-width:600px){.objective{flex-direction:column}.objective small{text-align:left}}
+
+
+/* Beta 0.6 research and command controls */
+.tech-tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.tech-card{background:#0d1728;border:1px solid #344663;border-radius:10px;padding:12px}
+.tech-card.researched{border-color:#45c9a1;background:#102b27}
+.tech-title{display:flex;justify-content:space-between;gap:8px;align-items:start;font-weight:800}
+.tech-title b{white-space:nowrap;color:var(--gold);font-size:.82rem}
+.tech-card p{color:var(--muted);font-size:.82rem;line-height:1.45;min-height:44px}
+.tech-card button{width:100%;background:#263a59;color:var(--text);border:1px solid #506687}
+.move-label{min-width:190px;flex:1}
+.move-label select{margin-top:5px}
+@media(max-width:650px){.tech-tree{grid-template-columns:1fr}.topbuttons{flex-wrap:wrap}}
+
+
+/* Beta 0.7: empire management, stability, terrain and victory paths */
+.management-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.stability-card{background:#0d1728;border:1px solid var(--line);border-radius:10px;padding:14px}
+.stability-card span{display:block;color:var(--muted);font-size:.85rem}
+.stability-card strong{font-size:1.6rem;color:var(--gold)}
+.stability-track,.victory-track{height:8px;border-radius:99px;background:#283750;overflow:hidden;margin:8px 0}
+.stability-track i,.victory-track i{display:block;height:100%;width:70%;background:var(--green);border-radius:99px;transition:width .2s}
+.stability-track i.warning{background:#e6b94e}
+.stability-track i.critical{background:var(--red)}
+.victory-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.victory-card{padding:12px;background:#0d1728;border:1px solid var(--line);border-radius:10px}
+.victory-card.complete{border-color:var(--green);background:#102b27}
+.victory-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem}
+.victory-head span{color:var(--gold);font-weight:800;white-space:nowrap}
+.victory-card small{min-height:34px}
+.victory-card.complete .victory-track i{background:var(--green)}
+@media(max-width:700px){.management-grid,.victory-paths{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero"><p class="eyebrow">EMPIRE WARFARE • BETA 0.8</p><h1>WAYS TO CONCUR</h1><p>Build your council. Shape history. Command your armies. — Beta 0.8</p></header>
+<section id="setup" class="panel">
+<div class="headrow"><div><p class="eyebrow">FOUR PILLARS OF POWER</p><h2>Build your team</h2></div><label class="mode">Team mode<select id="mode"><option value="fixed">Fixed — one specialist per role</option><option value="flexible">Flexible — four distinct pillars</option></select></label></div>
+<div class="picks">
+<div><label for="culture">🎤 Cultural influencer</label><select id="culture"></select><small id="cultureInfo"></small></div>
+<div><label for="politics">🏛️ Political / military leader</label><select id="politics"></select><small id="politicsInfo"></small></div>
+<div><label for="economy">💰 Economic specialist</label><select id="economy"></select><small id="economyInfo"></small></div>
+<div><label for="empire">🌍 Empire / faction</label><select id="empire"></select><small id="empireInfo"></small></div>
+</div>
+<div class="scenario"><label for="campaign">Historical campaign</label><select id="campaign">
+<option value="frontier">Frontier of Crowns — introductory campaign</option>
+<option value="rome">Rise of Rome — Mediterranean campaign</option>
+<option value="mali">Golden Routes of Mali — trade and influence</option>
+<option value="mongol">Mongol Expansion — mobility and command</option>
+<option value="modern">Modern World Order — industry and diplomacy</option>
+<option value="living">The Living World — global campaign</option>
+<option value="empires">Rise of the Empires — 30-territory grand campaign</option>
+</select><small id="campaignInfo">A fictionalized strategy scenario inspired by historical eras. It is not a historical simulation.</small></div>
+<div class="summary"><div><small>YOUR COUNCIL</small><h3 id="teamTitle">Choose your four pillars</h3><p id="teamSummary">Each role contributes to your empire's strategy.</p></div><div class="synergy">Synergy<strong id="synergy">—</strong></div></div>
+<button id="launch">Launch campaign →</button> <button class="alt" id="resumeSetup">Resume saved campaign</button><p class="muted" id="saveHint" role="status"></p>
+</section>
+<section id="game" class="hidden">
+<div class="gamehead"><div><p class="eyebrow">CAMPAIGN IN PROGRESS</p><h2 id="campaignTitle">Your Empire</h2><p id="teamLine" class="muted"></p></div><div class="topbuttons"><button id="endTurn">End turn →</button><button id="saveGame" class="alt">Save game</button><button id="loadGame" class="alt">Load save</button><button id="changeTeam" class="alt">New campaign</button></div></div>
+<div id="resources" class="resources"></div>
+<div class="columns">
+<div class="leftcol">
+<section class="panel"><h3>🗺️ Territory map</h3><p class="muted">Choose a territory to inspect it. Attacks require a connected friendly territory with troops to spare.</p><div id="map" class="map"></div><div class="maplegend"><span><i class="you"></i>Your empire</span><span><i class="enemy"></i>Rival territory</span><span><i class="neutral"></i>Neutral territory</span></div></section>
+<section class="panel"><h3>🛡️ Army command</h3><p id="territoryInfo" class="muted">Select a territory.</p><div class="army-grid">
+<label>Unit type<select id="unitType"><option value="infantry">Infantry — balanced</option><option value="cavalry">Cavalry — attack bonus</option><option value="archers">Archers — defense support</option></select></label>
+<label>Field general<select id="generalSelect"><option value="scout">Scout Captain — reconnaissance</option><option value="vanguard">General Vanguard — assault</option><option value="bulwark">General Bulwark — defense</option><option value="quartermaster">General Quartermaster — logistics</option><option value="tactician">Master Tactician — balanced command</option></select></label>
+<label>Battle tactic<select id="tactic"><option value="balanced">Balanced stance</option><option value="blitz">Blitz — high risk, high reward</option><option value="fortify">Fortify — stronger defense</option><option value="ambush">Ambush — intelligence advantage</option></select></label>
+</div><div class="actionrow"><button id="reinforce">Recruit unit · 20 gold + 2 manpower</button><button id="attack" class="alt">Attack territory</button></div>
+<div class="actionrow"><button id="assignGeneral" class="alt">Assign general to territory</button><button id="fortifyTerritory" class="alt">Fortify defenses · 30 gold</button></div>
+<div id="warfareStatus" class="status">Assign generals, specialize your armies, and fortify important borders.</div>
+<div class="actionrow"><label class="move-label">Army source<select id="moveSource"><option value="">Choose adjacent friendly territory</option></select></label><button id="moveArmy" class="alt">Move half army here</button></div>
+<div class="actionrow"><button id="councilAbility">✨ Use council ability</button><span id="abilityStatus" class="muted">Council ability ready.</span></div>
+<div class="builds">
+<button data-build="farm">🌾 Build farm <small>25 gold · +2 food/turn</small></button>
+<button data-build="market">🏪 Build market <small>35 gold · +3 gold/turn</small></button>
+<button data-build="barracks">🛡️ Build barracks <small>40 gold · +1 manpower/turn</small></button>
+<button data-build="culture">🎭 Cultural center <small>30 gold · +2 influence/turn</small></button>
+</div><div id="armyStatus" class="status">Recruit, choose tactics, and protect your supply lines.</div></section>
+</div>
+<div class="rightcol">
+<section class="panel"><h3>🏛️ Empire management</h3>
+<p class="muted">Balance economic growth, public stability, and military readiness. Policies affect your next income cycle.</p>
+<div class="management-grid">
+<div class="stability-card"><span>Public stability</span><strong id="stabilityValue">70%</strong><div class="stability-track"><i id="stabilityBar"></i></div><small id="stabilityText">Your empire is steady.</small></div>
+<label>National policy<select id="taxPolicy"><option value="balanced">Balanced governance</option><option value="growth">Growth investment</option><option value="prosperity">Prosperity program</option><option value="war">War footing</option></select><small id="policyInfo">Reliable income with no special trade-off.</small></label>
+</div>
+<div id="policyStatus" class="status">Balanced governance active.</div>
+</section>
+<section class="panel"><h3>🏆 Paths to victory</h3><p class="muted">Win through conquest, economic strength, diplomacy, or technological leadership. Progress is checked at the end of each turn.</p><div id="victoryPaths" class="victory-paths"></div></section>
+<section class="panel"><h3>🧠 Technology & doctrine</h3><p class="muted">Invest in long-term advantages. Each technology can be researched once per campaign.</p><div id="techTree" class="tech-tree"></div><div id="techStatus" class="status">No technologies researched.</div></section>
+<section class="panel"><h3>🤝 Diplomacy table</h3><p class="muted">Build trust, trade resources, or pressure rivals. AI factions evaluate your relative strength and current relations.</p><label for="diplomat">Rival faction</label><select id="diplomat"><option value="ai">Rival Council</option><option value="league">Eastern League</option></select><div class="diplomacy">
+<button id="pact">Propose non-aggression pact <small>Costs 10 influence</small></button>
+<button id="alliance">Form strategic alliance <small>Costs 15 influence · 4 turns</small></button>
+<button id="spy">Run intelligence operation <small>Costs 5 intelligence</small></button>
+<button id="trade">Trade 15 gold for 10 influence</button>
+<button id="tribute">Demand tribute <small>Requires a stronger position</small></button>
+<button id="breakPact" class="alt">Break pact</button>
+</div><div id="diplomacyStatus" class="status">No active agreement.</div></section>
+<section class="panel"><h3>🎯 Objectives & achievements</h3><div id="objectives" class="objectives"></div><div id="achievements" class="achievements">No achievements yet.</div></section>
+<section class="panel"><h3>📊 Empire overview</h3><div id="overview" class="overview"></div><h4>Your council bonuses</h4><ul id="bonuses"></ul><h4>Rival intelligence</h4><div id="aiStatus" class="status">Rivals assess threats and opportunities each turn.</div></section>
+<section class="panel"><h3>📜 Campaign log</h3><div id="log" class="log" aria-live="polite">Choose your team and begin.</div></section>
+</div></div>
+</section>
+<footer>Beta 0.8 development build: single-player strategy prototype with generals, infantry/cavalry/archer combat roles, terrain effects, layered fortifications, empire stability, research, diplomacy, and browser-local saves. Historical campaigns are fictionalized scenarios; character and faction abilities are gameplay abstractions, not claims about real-world conduct.</footer>
+</main><script>const $=id=>document.getElementById(id);
+const people={
+culture:[
+{id:"oprah",name:"Oprah Winfrey",trait:"Voice of the People",desc:"Culture, morale, and public support.",b:{influence:2,morale:2}},
+{id:"maya",name:"Maya Angelou",trait:"Unbreakable Spirit",desc:"Cultural legacy and resilience.",b:{influence:2,morale:3}},
+{id:"tupac",name:"Tupac Shakur",trait:"Voice of a Movement",desc:"Public support and morale.",b:{influence:3,morale:1}},
+{id:"biggie",name:"The Notorious B.I.G.",trait:"King of the Borough",desc:"Urban influence and commercial growth.",b:{influence:2,economy:1}},
+{id:"nas",name:"Nas",trait:"Illmatic Vision",desc:"Strategic insight and cultural development.",b:{strategy:2,influence:1}},
+{id:"jayz",name:"Jay-Z",trait:"Empire State of Mind",desc:"Cultural reach and commercial growth.",b:{influence:1,economy:2}},
+{id:"game",name:"The Game",trait:"West Coast Presence",desc:"Morale after successful expansion.",b:{morale:2,command:1}},
+{id:"nipsey",name:"Nipsey Hussle",trait:"Marathon Builder",desc:"Community investment and long-term development.",b:{economy:2,influence:1}},
+{id:"bruce",name:"Bruce Lee",trait:"Focused Discipline",desc:"Readiness and tactical discipline.",b:{command:1,strategy:2}},
+{id:"ali",name:"Muhammad Ali",trait:"Champion's Resolve",desc:"Morale and resilience.",b:{morale:3,command:1}}
+],
+politics:[
+{id:"obama",name:"Barack Obama",trait:"United Front",desc:"Coalition-building and diplomacy.",b:{diplomacy:3,strategy:1}},
+{id:"bill",name:"Bill Clinton",trait:"The Grand Bargain",desc:"Negotiations and trade agreements.",b:{diplomacy:2,economy:1}},
+{id:"hillary",name:"Hillary Clinton",trait:"Strategic Summit",desc:"Diplomacy and intelligence.",b:{diplomacy:2,strategy:2}},
+{id:"kennedy",name:"John F. Kennedy",trait:"New Frontier",desc:"Crisis management and development.",b:{diplomacy:2,morale:1,strategy:1}},
+{id:"napoleon",name:"Napoleon Bonaparte",trait:"Grand Strategy",desc:"Coordinated expansion and command.",b:{command:3,strategy:2}},
+{id:"stalin",name:"Joseph Stalin",trait:"Industrial Mobilization",desc:"Recruitment and industrial mobilization.",b:{command:2,economy:1}},
+{id:"saddam",name:"Saddam Hussein",trait:"Iron Citadel",desc:"Defensive planning and centralized command.",b:{command:2,defense:2}},
+{id:"trump",name:"Donald Trump",trait:"Art of the Deal",desc:"Negotiation and trade options.",b:{diplomacy:2,economy:1}},
+{id:"sun",name:"Sun Tzu",trait:"Know the Terrain",desc:"Strategic planning and intelligence.",b:{strategy:3,command:1}},
+{id:"shaka",name:"Shaka Zulu",trait:"Bull Horn Formation",desc:"Command and coordinated attacks.",b:{command:3,defense:1}},
+{id:"khan",name:"Genghis Khan",trait:"Unstoppable Horde",desc:"Mobility and rapid expansion.",b:{command:3,strategy:1}}
+],
+economy:[
+{id:"john-d",name:"John D. Rockefeller",trait:"Industrial Empire",desc:"Industrial development and resource efficiency.",b:{economy:4}},
+{id:"david-r",name:"David Rockefeller",trait:"Global Financial Network",desc:"International finance and trade.",b:{economy:2,diplomacy:2}},
+{id:"rothschild",name:"Mayer Amschel Rothschild",trait:"Banking Network",desc:"Banking and financial connections.",b:{economy:3,diplomacy:1}},
+{id:"mansa",name:"Mansa Musa",trait:"Golden Trade Routes",desc:"Trade, gold, and prosperity.",b:{economy:3,influence:1}},
+{id:"jayz-econ",name:"Jay-Z (Business Profile)",trait:"Business Blueprint",desc:"Investment and commercial development.",b:{economy:3,influence:1}},
+{id:"oprah-econ",name:"Oprah Winfrey (Business Profile)",trait:"Media Enterprise",desc:"Media-business income and development.",b:{economy:2,influence:2}}
+]};
+const empires=[
+{id:"rome",name:"Roman Empire",desc:"Roads, organized armies, infrastructure.",b:{command:2,defense:2,economy:1}},
+{id:"persia",name:"Persian Empire",desc:"Administration, cavalry, regional connectivity.",b:{command:2,diplomacy:1,economy:1}},
+{id:"egypt",name:"Egyptian Empire",desc:"River agriculture, engineering, fortified settlements.",b:{economy:2,defense:2}},
+{id:"greek",name:"Greek City-States",desc:"Tactical formations, naval access, alliances.",b:{strategy:2,diplomacy:1,command:1}},
+{id:"mali",name:"Mali Empire",desc:"Gold, commerce, trade networks.",b:{economy:3,influence:1}},
+{id:"kush",name:"Kingdom of Kush",desc:"Nubian history, river corridors, regional defense.",b:{defense:2,command:1}},
+{id:"songhai",name:"Songhai Empire",desc:"Trade-route control and regional administration.",b:{economy:2,command:1,influence:1}},
+{id:"mongol",name:"Mongol Empire",desc:"Mobility, mounted forces, rapid expansion.",b:{command:3,strategy:1}},
+{id:"uk",name:"United Kingdom (Modern)",desc:"Maritime reach, alliances, expeditionary logistics.",b:{diplomacy:2,command:1,economy:1}},
+{id:"usa",name:"United States (Modern)",desc:"Industrial scale, logistics, force projection.",b:{command:2,economy:2,strategy:1}},
+{id:"russia",name:"Russia (Modern)",desc:"Strategic depth and territorial defense.",b:{defense:3,command:1}},
+{id:"japan",name:"Japan (Modern)",desc:"Maritime defense and technology development.",b:{strategy:2,economy:1,defense:1}},
+{id:"skorea",name:"South Korea (Modern)",desc:"Industrial development and defensive readiness.",b:{economy:2,defense:2}},
+{id:"nkorea",name:"North Korea (Modern)",desc:"Fortified defense and mobilization.",b:{defense:3,command:1}},
+{id:"china",name:"China (Modern)",desc:"Industrial capacity and large-scale development.",b:{economy:3,command:1}},
+{id:"zulu",name:"Zulu Kingdom",desc:"Coordinated infantry tactics and regional command.",b:{command:2,defense:2}}
+];
+const campaigns={
+frontier:{title:"Frontier of Crowns",gold:110,food:45,manpower:12,influence:30,intelligence:10,ai:"Rival Council",map:[["Sunspire","you",5,[2,5]],["Iron Pass","ai",4,[1,3,6]],["Cedar Reach","ai",3,[2,4,7]],["Crown Harbor","neutral",2,[3,8]],["Red Mesa","you",3,[1,6,9]],["Stormfield","you",4,[2,5,7,10]],["Moon Valley","ai",4,[3,6,8,11]],["Blackwater","neutral",2,[4,7,12]],["Golden Steppe","you",3,[5,10,13]],["Kingsfall","ai",4,[6,9,11,14]],["Ashen Woods","you",3,[7,10,12,15]],["Dragon's Gate","ai",5,[8,11,16]],["Jade Coast","neutral",2,[9,14]],["Lion's Rest","ai",3,[10,13,15]],["Obsidian Field","ai",4,[11,14,16]],["Throne of Dawn","neutral",2,[12,15]]]},
+rome:{title:"Rise of Rome",gold:125,food:50,manpower:14,influence:28,intelligence:12,ai:"Carthaginian League",map:[["Latium","you",5,[2,3]],["Etruria","neutral",2,[1,4]],["Campania","you",4,[1,5]],["Alpine Gate","ai",4,[2,6]],["Sicily","neutral",3,[3,7]],["Carthage","ai",5,[4,8]],["Sardinia","ai",3,[5,8,9]],["Numidia","neutral",2,[6,7,10]],["Hispania","ai",4,[7,11]],["Africa Coast","neutral",2,[8,12]],["Massilia","ai",3,[9,12]],["Eastern Port","neutral",2,[10,11]]]},
+mali:{title:"Golden Routes of Mali",gold:150,food:60,manpower:10,influence:38,intelligence:14,ai:"Desert Trade Coalition",map:[["Niani","you",4,[2,3]],["Goldfields","you",3,[1,4]],["River Bend","neutral",2,[1,5]],["Salt Road","ai",3,[2,6]],["Market Oasis","neutral",2,[3,6,7]],["Timbuktu","ai",4,[4,5,8]],["Sahel Gate","ai",3,[5,9]],["Niger Crossing","neutral",2,[6,10]],["Caravan City","ai",3,[7,10]],["Southern Forest","you",3,[8,9]]]},
+mongol:{title:"Mongol Expansion",gold:105,food:55,manpower:16,influence:24,intelligence:12,ai:"Border Kingdoms",map:[["Steppe Camp","you",5,[2,3]],["Western Range","ai",4,[1,4]],["Great Grassland","you",4,[1,5]],["River Fortress","ai",5,[2,6]],["Northern Pass","neutral",2,[3,6,7]],["Imperial Road","ai",4,[4,5,8]],["Forest March","neutral",2,[5,9]],["Eastern Plain","ai",4,[6,10]],["Mountain Gate","ai",3,[7,10]],["Frontier City","neutral",2,[8,9]]]},
+modern:{title:"Modern World Order",gold:140,food:55,manpower:15,influence:35,intelligence:18,ai:"Global Coalition",map:[["Pacific Hub","you",4,[2,3]],["Industrial Belt","you",4,[1,4]],["Northern Alliance","ai",5,[1,5]],["Trade Corridor","neutral",2,[2,6]],["Eastern Command","ai",4,[3,6,7]],["Energy Basin","neutral",2,[4,5,8]],["Maritime Gate","ai",4,[5,9]],["Capital District","you",3,[6,10]],["Resource Frontier","ai",4,[7,10]],["Southern Port","neutral",2,[8,9]]]}
+};
+const $sel=id=>$(id).value;
+function fill(id,arr){$(id).innerHTML="";arr.forEach(x=>{let o=document.createElement("option");o.value=x.id;o.textContent=x.name;$(id).append(o)})}
+fill("culture",people.culture);fill("politics",people.politics);fill("economy",people.economy);fill("empire",empires);
+let team=null,world=[],chosen=1,turnNo=1,actions=3,pacts=new Set(),alliances=new Set(),neutrality=new Set(),logLines=[],gameOver=false, state={}, abilityReadyTurn=1, achievements=new Set(), objectiveState={builds:0,conquests:0,treaties:0,spies:0};
+const generals={
+ scout:{name:"Scout Captain",trait:"Reconnaissance",attack:1,defense:0,scout:2,desc:"Improves attack rolls and intelligence reports."},
+ vanguard:{name:"General Vanguard",trait:"Assault doctrine",attack:3,defense:-1,scout:0,desc:"Strong offensive pressure, but weaker when defending."},
+ bulwark:{name:"General Bulwark",trait:"Defensive doctrine",attack:0,defense:3,scout:0,desc:"Adds defense to the territory where assigned."},
+ quartermaster:{name:"General Quartermaster",trait:"Logistics",attack:0,defense:1,scout:0,desc:"Improves defense and reduces recruitment cost by 5 gold."},
+ tactician:{name:"Master Tactician",trait:"Flexible command",attack:2,defense:2,scout:1,desc:"A balanced general for offense and defense."}
+};
+const terrainTypes=["plains","forest","mountains","coast","riverlands","desert"];
+function terrainFor(i){return terrainTypes[(i*7+Math.floor(i/3))%terrainTypes.length]}
+function terrainDefense(name){return ({plains:0,forest:2,mountains:3,coast:1,riverlands:1,desert:1})[name]||0}
+function terrainAttack(name,units){if(name==="plains"&&units.cavalry>0)return 2;if(name==="forest"&&units.archers>0)return 1;if(name==="mountains")return -1;return 0}
+function generalName(id){return id&&generals[id]?generals[id].name:"No general"}
+function normalizeArmy(t){if(!t.units)t.units={infantry:t.troops,cavalry:0,archers:0};for(const u of ["infantry","cavalry","archers"])if(!Number.isFinite(t.units[u]))t.units[u]=0;if(!Number.isFinite(t.fort))t.fort=0;if(!t.terrain)t.terrain=terrainFor(t.id-1);if(!("generalId" in t))t.generalId=null;}
+function loseUnit(t,preferred="infantry"){if(t.units&&t.units[preferred]>0)t.units[preferred]--;else for(const u of ["infantry","archers","cavalry"])if(t.units&&t.units[u]>0){t.units[u]--;break}t.troops=Math.max(0,t.troops-1);}
+function syncArmy(t){normalizeArmy(t);const sum=t.units.infantry+t.units.cavalry+t.units.archers;if(sum<t.troops)t.units.infantry+=t.troops-sum;else if(sum>t.troops){let extra=sum-t.troops;for(const u of ["infantry","archers","cavalry"]){const n=Math.min(extra,t.units[u]);t.units[u]-=n;extra-=n;if(!extra)break}}}
+
+let currentCampaign=campaigns.frontier;
+let researched=new Set();
+
+campaigns.living={title:"The Living World",gold:170,food:80,manpower:20,influence:45,intelligence:24,ai:"Northern Dominion",map:[
+["Crown Capital","you",6,[2,5]],["Western March","you",4,[1,3,6]],["Highland Pass","ai",5,[2,4,7]],["Iron Coast","league",4,[3,8]],["Golden Plains","you",4,[1,6,9]],["River Kingdom","neutral",3,[2,5,7,10]],["Sunset Province","ai",4,[3,6,11]],["Eastern Harbor","league",5,[4,12]],["Silver Basin","ai",4,[5,10,13]],["Old City","neutral",3,[6,9,11,14]],["Jade Frontier","league",4,[7,10,15]],["Storm Islands","neutral",2,[8,16]],["Amber Hills","ai",4,[9,14,17]],["Crossroads","league",5,[10,13,15,18]],["Blackwood","neutral",3,[11,14,19]],["Pearl Coast","ai",4,[12,20]],["Red Canyon","neutral",3,[13,18,21]],["Imperial Road","ai",5,[14,17,19,22]],["Lake District","league",4,[15,18,23]],["Southern Gate","neutral",3,[16,24]],["Ashen Reach","ai",4,[17,22]],["Grand Market","neutral",3,[18,21,23]],["Blue River","league",4,[19,22,24]],["Throne of Dawn","neutral",3,[20,23]]
+]};
+
+
+// Beta 0.6: a larger, fictionalized grand campaign spanning 30 connected territories.
+const empireNames = [
+ "Western Citadel","Amber Coast","Sun Kingdom","Silver Strait","Highland Crown",
+ "River Provinces","Eastern Gate","Iron Peninsula","Golden Basin","Northern March",
+ "Jade Harbor","Saffron Road","Stone Frontier","Cedar Isles","Imperial Capital",
+ "Blue Mountains","Southern Reach","Pearl Delta","Red Steppe","Moonlit Coast",
+ "Obsidian Pass","Great Market","Cobalt Plains","Lion's Gate","Dawn Harbor",
+ "Emerald Valley","Thunder Ridge","Sapphire Coast","Last Frontier","World Throne"
+];
+const empireOwners = [
+ "you","you","neutral","ai","you","neutral","league","ai","neutral","ai",
+ "league","neutral","ai","neutral","you","ai","neutral","league","ai","neutral",
+ "ai","neutral","league","ai","neutral","ai","neutral","league","ai","neutral"
+];
+campaigns.empires = {
+ title:"Rise of the Empires", gold:210, food:100, manpower:25, influence:50,
+ intelligence:28, ai:"Imperial Directorate",
+ map: empireNames.map((name,i)=>{
+   const id=i+1, neighbors=[];
+   if(i>0) neighbors.push(id-1);
+   if(i<empireNames.length-1) neighbors.push(id+1);
+   // Cross-links create multiple routes and reduce the feel of a single corridor.
+   if(i%3===0 && i+4<empireNames.length) neighbors.push(id+4);
+   if(i%4===1 && i-3>=0) neighbors.push(id-3);
+   if(i===0) neighbors.push(5);
+   if(i===29) neighbors.push(25);
+   return [name,empireOwners[i], i%5===0?5:(i%3===0?4:3), [...new Set(neighbors)]];
+ })
+};
+
+const technologies = [
+ {id:"logistics",name:"Supply Logistics",icon:"🚚",cost:45,desc:"Reduce food upkeep by 1 per owned territory.",effect:"Lower upkeep"},
+ {id:"metallurgy",name:"Advanced Metallurgy",icon:"⚒️",cost:55,desc:"Adds +2 to attack strength.",effect:"+2 attack"},
+ {id:"agriculture",name:"Agricultural Methods",icon:"🌾",cost:40,desc:"Gain +4 food each turn.",effect:"+4 food/turn"},
+ {id:"administration",name:"Imperial Administration",icon:"🏛️",cost:60,desc:"Gain +4 gold each turn.",effect:"+4 gold/turn"},
+ {id:"cipher",name:"Cipher Networks",icon:"🕵️",cost:50,desc:"Gain +2 intelligence each turn; intelligence reports cost less.",effect:"+2 intelligence/turn"},
+ {id:"war_colleges",name:"War Colleges",icon:"🛡️",cost:65,desc:"Friendly garrisons gain +1 defense when attacked.",effect:"+1 defense"}
+];
+
+function chosenTeam(){return {culture:people.culture.find(p=>p.id===$sel("culture")),politics:people.politics.find(p=>p.id===$sel("politics")),economy:people.economy.find(p=>p.id===$sel("economy")),empire:empires.find(p=>p.id===$sel("empire"))}}
+function bonuses(){let b={economy:0,influence:0,morale:0,diplomacy:0,strategy:0,command:0,defense:0};Object.values(team||{}).forEach(p=>Object.entries(p.b||{}).forEach(([k,v])=>b[k]=(b[k]||0)+v));return b}
+function say(s){logLines.unshift(`Turn ${turnNo}: ${s}`);logLines=logLines.slice(0,12);$("log").innerHTML=logLines.map(x=>`<div>• ${x}</div>`).join("")}
+function setupChanged(){let t=chosenTeam();["culture","politics","economy","empire"].forEach(k=>$(k+"Info").textContent=(t[k].trait?t[k].trait+" — ":"")+t[k].desc);let b=Object.values(t).reduce((acc,p)=>acc+Object.values(p.b||{}).reduce((x,v)=>x+v,0),0);$("synergy").textContent=b+3;$("teamTitle").textContent=`${t.culture.name} • ${t.politics.name} • ${t.economy.name} • ${t.empire.name}`;$("teamSummary").textContent=$("mode").value==="fixed"?"One specialist in each pillar gives a balanced starting council.":"Flexible role choices let you shape your strengths while keeping all four pillars represented."}
+["culture","politics","economy","empire","mode"].forEach(id=>$(id).addEventListener("change",setupChanged));
+$("campaign").addEventListener("change",()=>{let c=campaigns[$sel("campaign")];$("campaignInfo").textContent=`${c.title}: ${c.map.length} territories, unique starting resources, and competing rival factions. Fictionalized strategy setting.`});
+setupChanged();
+function launch(){team=chosenTeam();currentCampaign=campaigns[$sel("campaign")];$("setup").classList.add("hidden");$("game").classList.remove("hidden");$("campaignTitle").textContent=currentCampaign.title+" — "+team.empire.name;$("teamLine").textContent=`Culture: ${team.culture.name} · Politics: ${team.politics.name} · Economy: ${team.economy.name}`;$("bonuses").innerHTML=Object.entries(bonuses()).filter(([k,v])=>v>0).map(([k,v])=>`<li><b>${k[0].toUpperCase()+k.slice(1)} +${v}</b></li>`).join("");resetGame()}
+function resetGame(){researched=new Set();world=currentCampaign.map.map((r,i)=>({id:i+1,name:r[0],owner:(r[1]==="ai" && i%3===1)?"league":r[1],troops:r[2],neighbors:r[3],buildings:[],farm:0,market:0,barracks:0,culture:0,units:{infantry:r[2],cavalry:0,archers:0},fort:0,terrain:terrainFor(i),generalId:null}));world.forEach(t=>{if(t.owner==="you"){t.farm=1;t.market=1}});chosen=world.find(t=>t.owner==="you").id;turnNo=1;actions=3;pacts=new Set();alliances=new Set();neutrality=new Set();logLines=[];gameOver=false;abilityReadyTurn=1;achievements=new Set();objectiveState={builds:0,conquests:0,treaties:0,spies:0};state={gold:currentCampaign.gold,food:currentCampaign.food,manpower:currentCampaign.manpower,influence:currentCampaign.influence,intelligence:currentCampaign.intelligence};render();say(`${currentCampaign.title} begins. Rival factions will adapt to your expansion, economy, and defenses.`);saveGame(true)}
+function tile(id){return world.find(t=>t.id===id)}function here(){return tile(chosen)}function count(owner){return world.filter(t=>t.owner===owner).length}function totalTroops(owner){return world.filter(t=>t.owner===owner).reduce((a,t)=>a+t.troops,0)}
+function income(){let b=bonuses(),mine=world.filter(t=>t.owner==="you");return {gold:10+mine.reduce((a,t)=>a+1+2*t.market,0)+Math.floor(b.economy/2)+(researched.has("administration")?4:0),food:5+mine.reduce((a,t)=>a+2*t.farm,0)+(researched.has("agriculture")?4:0),manpower:2+mine.reduce((a,t)=>a+t.barracks,0),influence:2+mine.reduce((a,t)=>a+2*t.culture,0)+Math.floor(b.influence/2),intelligence:1+Math.floor(b.strategy/3)+(researched.has("cipher")?2:0)}}
+function render(){if(!team)return;let inc=income();$("resources").innerHTML=[["Gold",state.gold,"+"+inc.gold+"/turn"],["Food",state.food,"+"+inc.food+"/turn"],["Manpower",state.manpower,"+"+inc.manpower+"/turn"],["Influence",state.influence,"+"+inc.influence+"/turn"],["Intelligence",state.intelligence,"+"+inc.intelligence+"/turn"]].map(v=>`<div class="resource"><span>${v[0]}</span><strong>${v[1]}</strong><small>${v[2]}</small></div>`).join("");
+$("map").innerHTML="";world.forEach(t=>{let bt=document.createElement("button");bt.className="tile "+(t.owner==="you"?"you":t.owner==="neutral"?"neutral":t.owner==="ai"?"enemy":"enemy2")+(t.id===chosen?" selected":"");bt.innerHTML=`<b>${t.name}</b><small>${t.owner==="you"?"Your realm":t.owner==="neutral"?"Unclaimed":t.owner==="ai"?currentCampaign.ai:"Eastern League"}</small><span>⚔ ${t.troops}</span><small>${t.buildings.join(", ")||"No buildings"}</small>`;bt.onclick=()=>{chosen=t.id;render()};$("map").append(bt)});
+let t=here();normalizeArmy(t);$("territoryInfo").innerHTML=`<b>${t.name}</b> · Terrain: ${t.terrain} (defense +${terrainDefense(t.terrain)}) · General: ${generalName(t.generalId)} · Fortification level: ${t.fort||0}<br>Owner: ${t.owner==="you"?"You":t.owner==="neutral"?"Neutral":t.owner==="ai"?currentCampaign.ai:"Eastern League"} · Troops: ${t.troops}<br>Units: Infantry ${t.units.infantry}, Cavalry ${t.units.cavalry}, Archers ${t.units.archers}<br>Connected to: ${t.neighbors.map(id=>tile(id)?.name).join(", ")}<br>Buildings: ${t.buildings.join(", ")||"None"}${t.fort?" · Fortified":""}`;
+$("assignGeneral").disabled=gameOver||t.owner!=="you"||actions<1;
+$("fortifyTerritory").disabled=gameOver||t.owner!=="you"||actions<1||state.gold<30||(t.fort||0)>=3;
+$("warfareStatus").textContent=`${generals[$sel("generalSelect")].name}: ${generals[$sel("generalSelect")].desc} Selected army: ${t.units.infantry} infantry, ${t.units.cavalry} cavalry, ${t.units.archers} archers.`;
+document.querySelectorAll("[data-build]").forEach(b=>b.disabled=gameOver||t.owner!=="you"||t[b.dataset.build]>0||state.gold<({farm:25,market:35,barracks:40,culture:30}[b.dataset.build]));
+$("reinforce").disabled=gameOver||t.owner!=="you"||state.gold<($sel("generalSelect")==="quartermaster"?15:20)||state.manpower<2||actions<1;
+$("attack").disabled=gameOver||t.owner==="you"||actions<1;
+$("pact").disabled=gameOver||state.influence<10||pacts.has($sel("diplomat"))||alliances.has($sel("diplomat"));
+$("alliance").disabled=gameOver||state.influence<15||alliances.has($sel("diplomat"))||pacts.has($sel("diplomat"));
+$("spy").disabled=gameOver||state.intelligence<5;
+$("trade").disabled=gameOver||state.gold<15;
+$("tribute").disabled=gameOver||count("you")<count($sel("diplomat"))||neutrality.has($sel("diplomat"));
+$("breakPact").disabled=!(pacts.has($sel("diplomat"))||alliances.has($sel("diplomat")));
+$("diplomacyStatus").textContent=alliances.has($sel("diplomat"))?`Strategic alliance active with ${factionName($sel("diplomat"))}.`:pacts.has($sel("diplomat"))?`Non-aggression pact active with ${factionName($sel("diplomat"))}.`:neutrality.has($sel("diplomat"))?"Relations strained after a broken pact or hostile demand.":"No active agreement with this faction.";
+$("councilAbility").disabled=gameOver||turnNo<abilityReadyTurn;
+$("abilityStatus").textContent=turnNo<abilityReadyTurn?`Ability recharges on turn ${abilityReadyTurn}.`:`Ready: ${team.culture.trait} / ${team.politics.trait} council power.`;
+renderProgress();
+renderTechTree();
+updateMoveSources();
+$("overview").innerHTML=[["Your territories",count("you")],["Rival Council",count("ai")],["Eastern League",count("league")],["Unclaimed",count("neutral")],["Your troops",totalTroops("you")],["Turn",turnNo],["Actions left",actions]].map(x=>`<div class="stat"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+$("aiStatus").textContent=`${currentCampaign.ai}: ${aiMood("ai")} · Eastern League: ${aiMood("league")}`;
+ if(world.length&&team)saveGame(true);
+}
+
+
+function renderTechTree(){
+ const root=$("techTree");
+ if(!root) return;
+ root.innerHTML=technologies.map(tech=>{
+   const done=researched.has(tech.id);
+   return `<div class="tech-card ${done?"researched":""}"><div class="tech-title"><span>${tech.icon} ${tech.name}</span><b>${done?"✓":tech.cost+" gold"}</b></div><p>${tech.desc}</p><button data-research="${tech.id}" ${gameOver||done||state.gold<tech.cost?"disabled":""}>${done?"Researched":"Research"}</button></div>`;
+ }).join("");
+ $("techStatus").textContent=researched.size
+   ? "Active doctrines: "+technologies.filter(t=>researched.has(t.id)).map(t=>t.name).join(", ")
+   : "No technologies researched. Choose a doctrine to develop your empire.";
+ root.querySelectorAll("[data-research]").forEach(btn=>btn.addEventListener("click",()=>research(btn.dataset.research)));
+}
+function research(id){
+ const tech=technologies.find(t=>t.id===id);
+ if(!tech||researched.has(id)||state.gold<tech.cost||gameOver)return;
+ state.gold-=tech.cost;researched.add(id);
+ say(`Research completed: ${tech.name}. ${tech.effect} is now active.`);
+ render();saveGame(true);
+}
+function updateMoveSources(){
+ const target=here(),sel=$("moveSource");
+ if(!target||!sel)return;
+ const previous=sel.value;
+ const sources=world.filter(t=>t.owner==="you"&&t.id!==target.id&&t.neighbors.includes(target.id)&&t.troops>2);
+ sel.innerHTML='<option value="">Choose adjacent friendly territory</option>';
+ sources.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=`${t.name} — ${t.troops} troops`;sel.append(o)});
+ if(sources.some(t=>String(t.id)===previous))sel.value=previous;
+ $("moveArmy").disabled=gameOver||target.owner!=="you"||actions<1||sources.length===0;
+}
+function saveGame(silent=false){
+ if(!team||!world.length)return;
+ const payload={
+  version:"0.7",campaignKey:$sel("campaign"),teamIds:{culture:team.culture.id,politics:team.politics.id,economy:team.economy.id,empire:team.empire.id},
+  world,chosen,turnNo,actions,pacts:[...pacts],alliances:[...alliances],neutrality:[...neutrality],
+  pactTurns,logLines,gameOver,state,abilityReadyTurn,achievements:[...achievements],objectiveState,researched:[...researched]
+ };
+ try{localStorage.setItem("waysToConcurSave",JSON.stringify(payload));if(!silent)say("Game saved in this browser on this device.");}
+ catch(e){if(!silent)say("Save failed. Your browser may have local storage disabled or full.");}
+}
+function loadGame(){
+ let data;
+ try{data=JSON.parse(localStorage.getItem("waysToConcurSave")||"null")}catch(e){data=null}
+ if(!data||!["0.6","0.7"].includes(data.version)){say("No compatible Beta 0.6/0.7 save found in this browser.");return}
+ if(!campaigns[data.campaignKey]){say("Save refers to a campaign that is not available in this build.");return}
+ currentCampaign=campaigns[data.campaignKey];
+ $("campaign").value=data.campaignKey;
+ $("culture").value=data.teamIds.culture;$("politics").value=data.teamIds.politics;$("economy").value=data.teamIds.economy;$("empire").value=data.teamIds.empire;
+ team=chosenTeam();
+ world=data.world;world.forEach(normalizeArmy);chosen=data.chosen;turnNo=data.turnNo;actions=data.actions;
+ pacts=new Set(data.pacts||[]);alliances=new Set(data.alliances||[]);neutrality=new Set(data.neutrality||[]);
+ pactTurns=data.pactTurns||{};logLines=data.logLines||[];gameOver=!!data.gameOver;state=data.state;
+ abilityReadyTurn=data.abilityReadyTurn||1;achievements=new Set(data.achievements||[]);
+ objectiveState=data.objectiveState||{builds:0,conquests:0,treaties:0,spies:0};researched=new Set(data.researched||[]);
+ $("setup").classList.add("hidden");$("game").classList.remove("hidden");
+ $("campaignTitle").textContent=currentCampaign.title+" — "+team.empire.name;
+ $("teamLine").textContent=`Culture: ${team.culture.name} · Politics: ${team.politics.name} · Economy: ${team.economy.name}`;
+ $("bonuses").innerHTML=Object.entries(bonuses()).filter(([k,v])=>v>0).map(([k,v])=>`<li><b>${k[0].toUpperCase()+k.slice(1)} +${v}</b></li>`).join("");
+ render();$("log").innerHTML=logLines.map(x=>`<div>• ${x}</div>`).join("");
+ say("Saved campaign restored."); 
+}
+$("saveGame").addEventListener("click",()=>saveGame(false));
+$("loadGame").addEventListener("click",loadGame);
+$("moveArmy").addEventListener("click",()=>{
+ const target=here(),source=tile(Number($("moveSource").value));
+ if(!source||target.owner!=="you"||source.owner!=="you"||!source.neighbors.includes(target.id)||source.troops<=2||actions<1||gameOver)return;
+ const moved=Math.max(1,Math.floor(source.troops/2));
+ source.troops-=moved;target.troops+=moved;target.units.infantry+=moved;source.units.infantry=Math.max(0,source.units.infantry-moved);
+ actions--;render();say(`Moved ${moved} troops from ${source.name} to ${target.name}.`);saveGame(true);
+});
+
+
+function award(name,desc){if(achievements.has(name))return;achievements.add(name);say(`🏆 Achievement unlocked: ${name} — ${desc}`)}
+function renderProgress(){
+ if(!$("objectives")||!$("achievements"))return;
+ const target=Math.ceil(world.length*.6), owned=count("you");
+ const objectives=[
+  [`Expand the realm`,`${owned}/${target} territories`,owned>=target],
+  [`Develop the heartland`,`${objectiveState.builds}/3 buildings built`,objectiveState.builds>=3],
+  [`Master diplomacy`,`${objectiveState.treaties}/1 treaty or alliance`,objectiveState.treaties>=1],
+  [`Know your rivals`,`${objectiveState.spies}/1 intelligence operation`,objectiveState.spies>=1]
+ ];
+ $("objectives").innerHTML=objectives.map(o=>`<div class="objective ${o[2]?"complete":""}"><span>${o[2]?"✓":"○"} ${o[0]}</span><small>${o[1]}</small></div>`).join("");
+ $("achievements").innerHTML=achievements.size?[...achievements].map(a=>`<span class="badge">🏆 ${a}</span>`).join(""):"No achievements yet — your legend starts here.";
+ if(owned>=target)award("Realm Builder","control 60% of the campaign map");
+ if(objectiveState.builds>=3)award("Master Builder","construct three improvements");
+ if(objectiveState.treaties>=1)award("Diplomatic Hand","secure a pact or alliance");
+ if(objectiveState.spies>=1)award("Eyes Everywhere","complete an intelligence operation");
+ if(count("ai")===0||count("league")===0)award("Rival Breaker","eliminate one rival faction");
+}
+
+function factionName(id){return id==="ai"?currentCampaign.ai:"Eastern League"}
+function aiMood(owner){let n=count(owner),troops=totalTroops(owner),us=totalTroops("you");if(pacts.has(owner))return "treaty active";if(n>count("you")&&troops>us)return "confident and expansion-minded";if(troops<us*.65)return "cautious; likely to reinforce";return "watchful; testing border weaknesses"}
+function build(kind){let t=here(),cost={farm:25,market:35,barracks:40,culture:30}[kind];if(gameOver||t.owner!=="you"||t[kind]>0||state.gold<cost)return;state.gold-=cost;t[kind]=1;t.buildings.push({farm:"Farm",market:"Market",barracks:"Barracks",culture:"Cultural Center"}[kind]);objectiveState.builds++;render();say(`${t.buildings[t.buildings.length-1]} built in ${t.name}.`)}
+document.querySelectorAll("[data-build]").forEach(b=>b.addEventListener("click",()=>build(b.dataset.build)));
+$("reinforce").onclick=()=>{let t=here(),unit=$sel("unitType"),general=generals[$sel("generalSelect")],cost=general.name==="General Quartermaster"?15:20;if(t.owner!=="you"||state.gold<cost||state.manpower<2||actions<1||gameOver)return;state.gold-=cost;state.manpower-=2;t.units[unit]++;t.troops++;actions--;syncArmy(t);render();say(`Recruited 1 ${unit} in ${t.name} for ${cost} gold. Army strength: ${t.troops}.`)}
+function adjacentSource(target){return world.filter(x=>x.owner==="you"&&x.neighbors.includes(target.id)&&x.troops>1).sort((a,b)=>b.troops-a.troops)[0]}
+$("assignGeneral").onclick=()=>{let t=here(),id=$sel("generalSelect");if(gameOver||t.owner!=="you"||actions<1)return;world.forEach(x=>{if(x.generalId===id)x.generalId=null});t.generalId=id;actions--;render();say(`${generals[id].name} assigned to ${t.name}. Assignment uses 1 command action.`)};
+$("fortifyTerritory").onclick=()=>{let t=here();if(gameOver||t.owner!=="you"||actions<1||state.gold<30||(t.fort||0)>=3)return;state.gold-=30;t.fort=(t.fort||0)+1;actions--;if(!t.buildings.includes("Fortifications"))t.buildings.push("Fortifications");render();say(`${t.name} fortification increased to level ${t.fort}. Defense improves by ${t.fort+1} before terrain and general bonuses.`)};
+$("attack").onclick=()=>{let t=here(),s=adjacentSource(t);if(t.owner==="you"||actions<1||gameOver)return;if(!s){say("No adjacent friendly army can attack this territory.");return}normalizeArmy(s);normalizeArmy(t);let b=bonuses(),tactic=$sel("tactic"),general=generals[s.generalId||$sel("generalSelect")],defGeneral=t.generalId?generals[t.generalId]:null;const cavalryBonus=Math.min(3,s.units.cavalry),archerBonus=Math.min(2,Math.floor(s.units.archers/2));let terrainAtk=terrainAttack(s.terrain,s.units),atkRoll=1+Math.floor(Math.random()*6),defRoll=1+Math.floor(Math.random()*6);let atk=s.troops-1+Math.floor(b.strategy/3)+Math.floor(b.command/4)+cavalryBonus+archerBonus+general.attack+terrainAtk+(researched.has("metallurgy")?2:0)+atkRoll;let def=t.troops+terrainDefense(t.terrain)+(t.fort||0)*2+(defGeneral?defGeneral.defense:0)+(researched.has("war_colleges")?1:0)+Math.floor(b.defense/3)+defRoll;if(t.units.archers>=2)def+=1;if(tactic==="blitz"){atk+=3;def+=1}else if(tactic==="ambush")atk+=Math.floor(b.strategy/2)+1;else if(tactic==="fortify")def+=2;actions--;loseUnit(s,$sel("unitType"));if(atk>def){let losses=Math.min(Math.max(1,Math.floor((def/Math.max(1,atk))*s.troops)),Math.max(0,t.troops-1));for(let i=0;i<losses;i++)loseUnit(t,"infantry");t.owner="you";t.troops=Math.max(1,Math.floor((atk-def+Math.max(1,s.troops))/2));t.units={infantry:t.troops,cavalry:0,archers:0};t.fort=0;t.generalId=null;objectiveState.conquests++;if(objectiveState.conquests===1)award("First Conquest","capture your first territory");say(`VICTORY at ${t.name}! ${general.name} led the attack. Roll ${atkRoll} vs ${defRoll}; combat scores ${atk}–${def}. Captured with ${t.troops} troops.`)}else{loseUnit(t,"infantry");say(`Attack repelled at ${t.name}. ${general.name}: roll ${atkRoll} (score ${atk}) vs defense roll ${defRoll} (score ${def}). Fortifications and terrain matter; consider more troops or another tactic.`)}syncArmy(s);syncArmy(t);render();checkEnd()};
+$("generalSelect").addEventListener("change",render);
+$("pact").onclick=()=>{let id=$sel("diplomat");if(state.influence<10||pacts.has(id)||alliances.has(id))return;let b=bonuses(),trust=(b.diplomacy+count("you")-count(id));if(trust<0&&Math.random()<.55){state.influence-=5;neutrality.add(id);say(`${factionName(id)} rejected the pact. The failed summit cost 5 influence.`)}else{state.influence-=10;pacts.add(id);neutrality.delete(id);pactTurns[id]=3;objectiveState.treaties++;award("Diplomatic Hand","secure a pact or alliance");say(`${factionName(id)} accepted a 3-turn non-aggression pact.`)}render()};
+let pactTurns={};
+$("trade").onclick=()=>{if(state.gold<15)return;state.gold-=15;state.influence+=10;render();say("Trade completed: 15 gold converted into 10 influence.")};
+
+$("alliance").onclick=()=>{let id=$sel("diplomat");if(state.influence<15||alliances.has(id)||pacts.has(id))return;let trust=bonuses().diplomacy+count("you")-count(id);if(trust<0&&Math.random()<.35){state.influence-=7;neutrality.add(id);say(`${factionName(id)} refused the alliance. Your envoys return with damaged relations.`)}else{state.influence-=15;alliances.add(id);pactTurns[id]=4;neutrality.delete(id);objectiveState.treaties++;award("Diplomatic Hand","secure a pact or alliance");say(`Alliance formed with ${factionName(id)} for four turns. They will not attack you while it holds.`)}render()};
+$("spy").onclick=()=>{if(state.intelligence<5)return;let id=$sel("diplomat");state.intelligence-=5;objectiveState.spies++;let holdings=world.filter(t=>t.owner===id);let troops=holdings.reduce((n,t)=>n+t.troops,0);say(`Intelligence report: ${factionName(id)} controls ${holdings.length} territories and fields ${troops} troops. Border positions: ${holdings.slice(0,4).map(t=>t.name+" ("+t.troops+")").join(", ")||"none"}.`);award("Eyes Everywhere","complete an intelligence operation");render()};
+$("councilAbility").onclick=()=>{if(turnNo<abilityReadyTurn||gameOver)return;let b=bonuses(),t=here();let result="";
+ if(team.politics.id==="sun"){state.intelligence+=8;state.influence+=5;result="Sun Tzu doctrine: gain intelligence and influence from superior reconnaissance."}
+ else if(team.politics.id==="napoleon"){world.filter(x=>x.owner==="you").forEach(x=>{if(x.neighbors.some(id=>tile(id).owner!=="you"))x.troops+=1});result="Napoleonic mobilization: border armies receive one troop each."}
+ else if(team.politics.id==="mansa"){state.gold+=35;state.food+=15;result="Golden caravan: trade networks deliver gold and food."}
+ else if(team.politics.id==="obama"||team.politics.id==="bill"||team.politics.id==="hillary"){state.influence+=18;state.intelligence+=4;result="Coalition summit: gain influence and intelligence."}
+ else if(b.economy>=b.command&&b.economy>=b.diplomacy){state.gold+=25+Math.floor(b.economy*2);state.food+=10;result="Economic surge: the council generates bonus gold and food."}
+ else if(b.diplomacy>=b.command){state.influence+=15;state.intelligence+=5;result="Diplomatic summit: gain influence and intelligence."}
+ else if(t.owner==="you"){t.troops+=2+Math.floor((b.command+b.strategy)/3);t.fort=1;result=`War council: reinforce ${t.name} and fortify its defenses.`}
+ else {state.influence+=10;state.intelligence+=5;result="Cultural mobilization: gain influence and intelligence."}
+ abilityReadyTurn=turnNo+3;render();say(`${team.politics.name} activates the council ability. ${result} Recharges in three turns.`)};
+
+$("tribute").onclick=()=>{let id=$sel("diplomat");if(count("you")<count(id)||neutrality.has(id)){say("Your position is not strong enough, or relations are too strained.");return}let amount=8+Math.floor(Math.random()*13);state.gold+=amount;neutrality.add(id);render();say(`${factionName(id)} paid ${amount} gold in tribute; relations are now tense.`)};
+$("breakPact").onclick=()=>{let id=$sel("diplomat");if(!pacts.has(id)&&!alliances.has(id))return;pacts.delete(id);alliances.delete(id);delete pactTurns[id];neutrality.add(id);render();say(`You broke the agreement with ${factionName(id)}. Trust is damaged and future diplomacy may be harder.`)};
+$("diplomat").addEventListener("change",render);
+function checkEnd(){if(count("ai")===0&&count("league")===0&&count("neutral")===0){gameOver=true;render();award("World Unifier","control every territory");say("VICTORY! You unified the campaign map.");return true}if(count("you")===0){gameOver=true;render();say("DEFEAT. Your empire has fallen. Start a new campaign to try another strategy.");return true}return false}
+function aiTurn(owner){if(pacts.has(owner)||alliances.has(owner))return;let owned=world.filter(t=>t.owner===owner);if(!owned.length)return;
+ // Smarter rival AI: reinforce threatened borders, invest when rich, then choose attacks by favorable odds.
+ let threatened=owned.filter(t=>t.neighbors.some(id=>tile(id).owner==="you"||tile(id).owner==="league"&&owner==="ai"||tile(id).owner==="ai"&&owner==="league"));
+ let richest=owned.slice().sort((a,b)=>b.troops-a.troops)[0];
+ if(threatened.length&&Math.random()<.8){let weak=threatened.sort((a,b)=>a.troops-b.troops)[0];weak.troops+=1+Math.floor(Math.random()*2)}
+ if(turnNo%3===0&&owned.length>=3&&Math.random()<.7){let target=owned.filter(t=>!t.market).sort((a,b)=>a.troops-b.troops)[0];if(target){target.market=1;target.buildings.push("Market");}}
+ if(turnNo%2===0&&Math.random()<.35){let border=owned.filter(t=>t.neighbors.some(id=>tile(id)?.owner==="you")&&(t.fort||0)<2).sort((a,b)=>a.troops-b.troops)[0];if(border){border.fort=(border.fort||0)+1;if(!border.buildings.includes("Fortifications"))border.buildings.push("Fortifications");say(`${factionName(owner)} reinforced defenses at ${border.name}.`);}}
+ let targets=world.filter(t=>t.owner!==owner&&t.owner!=="neutral"&&t.neighbors.some(id=>tile(id).owner===owner));
+ let neutrals=world.filter(t=>t.owner==="neutral"&&t.neighbors.some(id=>tile(id).owner===owner));
+ let options=[...targets,...neutrals].map(t=>({t,s:owned.filter(s=>s.neighbors.includes(t.id)&&s.troops>1).sort((a,b)=>b.troops-a.troops)[0]})).filter(x=>x.s);
+ options.sort((a,b)=>((b.s.troops-1)-(b.t.troops+1))-((a.s.troops-1)-(a.t.troops+1)));
+ let pick=options[0];if(pick&&pick.s.troops>=pick.t.troops+2&&Math.random()<.72){normalizeArmy(pick.s);normalizeArmy(pick.t);let atk=pick.s.troops-1+Math.min(3,pick.s.units.cavalry)+Math.floor(Math.random()*4),def=pick.t.troops+terrainDefense(pick.t.terrain)+(pick.t.fort||0)*2+(pick.t.generalId?generals[pick.t.generalId].defense:0)+Math.floor(Math.random()*4);pick.s.troops=Math.max(1,pick.s.troops-1);syncArmy(pick.s);if(atk>def){pick.t.owner=owner;pick.t.troops=Math.max(1,Math.floor((atk-def+pick.s.troops)/2));pick.t.units={infantry:pick.t.troops,cavalry:0,archers:0};pick.t.fort=0;pick.t.generalId=null;say(`${factionName(owner)} captured ${pick.t.name} after probing the border.`)}else{loseUnit(pick.t,"infantry");syncArmy(pick.t);say(`${factionName(owner)}'s attack stalled at ${pick.t.name}.`)}}
+}
+$("endTurn").onclick=()=>{if(gameOver)return;let inc=income();state.gold+=inc.gold;state.food+=inc.food;state.manpower+=inc.manpower;state.influence+=inc.influence;state.intelligence+=inc.intelligence;state.food=Math.max(0,state.food-count("you")*(researched.has("logistics")?1:2));if(state.food===0){world.filter(t=>t.owner==="you").forEach(t=>t.troops=Math.max(1,t.troops-1));say("Food shortage: your garrisons lose strength due to supply pressure.")}Object.keys(pactTurns).forEach(id=>{pactTurns[id]--;if(pactTurns[id]<=0){delete pactTurns[id];pacts.delete(id);alliances.delete(id);say(`Agreement with ${factionName(id)} expired.`)}});aiTurn("ai");aiTurn("league");turnNo++;actions=Math.min(6,3+Math.floor((count("you")-3)/3));render();say(`Income collected: +${inc.gold} gold, +${inc.food} food, +${inc.manpower} manpower, +${inc.influence} influence. ${actions} command actions available.`);checkEnd();saveGame(true)};
+function hasSave(){try{return !!localStorage.getItem("waysToConcurSave")}catch(_){return false}}
+$("resumeSetup").onclick=()=>{loadGame();$("saveHint").textContent=$("setup").classList.contains("hidden")?"":"No compatible save found in this browser."};
+$("launch").onclick=()=>{if(!hasSave()||confirm("Starting a new campaign replaces this browser’s saved campaign. Continue?"))launch()};$("changeTeam").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden")};
+</script></body></html>

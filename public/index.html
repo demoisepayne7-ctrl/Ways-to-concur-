@@ -2,10 +2,100 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WAYS TO CONCUR — A-B-C Strategy Beta</title><link rel="stylesheet" href="/styles.css">
+<title>WAYS TO CONCUR — Sunspire integrated playtest</title><style>*{box-sizing:border-box} :root{--bg:#09101f;--panel:#151f34;--panel2:#1c2b46;--gold:#f3cb6b;--text:#f5f4ef;--muted:#aab6cb;--line:#344663;--green:#45c9a1;--red:#ec7382;--blue:#7dbbff}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#293c5f 0,#0b1222 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:1420px;margin:auto;padding:22px}.hero{text-align:center;padding:16px 0 28px}.eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.2em;font-weight:800;margin:0 0 8px}.hero h1{font-size:clamp(2.4rem,7vw,4.9rem);letter-spacing:.09em;margin:0;color:var(--gold);text-shadow:0 4px 28px #d6a83d33}.hero>p:last-child,.muted{color:var(--muted);line-height:1.5}.panel{background:linear-gradient(145deg,#1b2943f5,#111b2ef5);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px;box-shadow:0 10px 30px #0002}.headrow,.gamehead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}.headrow h2,.gamehead h2{font-size:1.8rem;margin:0}.mode{min-width:260px}.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}.picks>div{background:#0e1729;border:1px solid #2c3e5b;padding:14px;border-radius:11px}label{display:block;font-size:.87rem;color:#e0e6f1;margin:0 0 7px}select{width:100%;background:#0a1324;border:1px solid #455a7a;color:var(--text);border-radius:8px;padding:11px;font-size:.96rem}small{display:block;color:var(--muted);line-height:1.4;margin-top:7px}.summary{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#0d1627;border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:15px}.summary h3{margin:5px 0}.summary p{color:var(--muted);margin:0}.summary>div>small{letter-spacing:.15em;color:var(--gold)}.synergy{border-left:1px solid var(--line);padding-left:22px;text-align:center;color:var(--muted)}.synergy strong{display:block;color:var(--gold);font-size:1.8rem}button{background:var(--gold);color:#1a1b20;border:0;border-radius:8px;padding:11px 13px;font-weight:800;cursor:pointer;line-height:1.25}button:hover{filter:brightness(1.06)}button:disabled{opacity:.35;cursor:not-allowed}.alt{background:#263a59;color:var(--text);border:1px solid #506687}.hidden{display:none!important}.gamehead{margin:0 0 14px}.topbuttons{display:flex;gap:8px}.resources{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}.resource{background:linear-gradient(135deg,#1b2c48,#111c30);border:1px solid var(--line);border-radius:11px;padding:13px}.resource span{display:block;color:var(--muted);font-size:.8rem}.resource strong{font-size:1.6rem;color:var(--gold)}.resource small{margin:0}.columns{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.8fr);gap:16px}.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.tile{min-height:88px;text-align:left;padding:9px;background:#35212b;color:white;border:1px solid #82505b;display:flex;flex-direction:column;gap:4px}.tile.you{background:#153d50;border-color:#3c829d}.tile.neutral{background:#393c2a;border-color:#77784e}.tile.selected{outline:3px solid var(--gold);outline-offset:1px}.tile b{font-size:.82rem}.tile small{font-size:.69rem;margin:0;color:#d4dbe7}.maplegend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.78rem}.maplegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.you{background:#247a9b}.enemy{background:#8d394b}.neutral{background:#77784e}.builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.builds button,.diplomacy button{background:#223753;color:var(--text);border:1px solid #405b7e;text-align:left}.builds button small,.diplomacy button small{font-weight:500}.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.diplomacy{display:grid;gap:8px;margin-top:12px}.status,.log{background:#0b1424;border-left:3px solid var(--gold);border-radius:5px;padding:11px;margin-top:12px;color:#d4dceb;line-height:1.5;font-size:.9rem;min-height:44px}.overview{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#0d1728;padding:10px;border-radius:8px}.stat span{display:block;color:var(--muted);font-size:.75rem}.stat b{font-size:1.1rem}ul{color:var(--muted);line-height:1.6;padding-left:20px}h3{margin-top:0}h4{margin-bottom:4px}footer{border-top:1px solid var(--line);margin-top:22px;padding:16px 0;color:var(--muted);font-size:.8rem}@media(max-width:900px){.columns{grid-template-columns:1fr}.resources{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:580px){.wrap{padding:12px}.picks{grid-template-columns:1fr}.resources{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.builds{grid-template-columns:1fr}.summary{align-items:flex-start}.tile{min-height:80px}}
+.scenario{margin:18px 0;padding:16px;border:1px solid #2e4156;border-radius:14px;background:#0c1724}
+.scenario label,.army-grid label{display:block;font-weight:700;margin-bottom:8px}
+.scenario select,.army-grid select{display:block;width:100%;margin:7px 0;padding:10px;border-radius:9px;background:#101e2d;color:#eef4ff;border:1px solid #40556d}
+.scenario small{color:#9fb0c5;display:block;margin-top:7px}
+.army-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.enemy2{border-color:#b879d9!important;background:#33203e!important}
+@media(max-width:650px){.army-grid{grid-template-columns:1fr}}
+
+.objectives{display:grid;gap:8px;margin:10px 0}
+.objective{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:9px;background:#101e2d;border:1px solid #2b4055}
+.objective.complete{border-color:#61c59a;background:#102b27}
+.objective small{color:#9fb0c5;text-align:right}
+.achievements{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{font-size:.78rem;border:1px solid #d3ad59;background:#302715;color:#f6df9a;padding:6px 9px;border-radius:999px}
+#councilAbility{background:linear-gradient(110deg,#7d4ed3,#376fca)}
+#alliance{border:1px solid #498c81}
+#spy{border:1px solid #5d80aa}
+@media(max-width:600px){.objective{flex-direction:column}.objective small{text-align:left}}
+
+
+/* Beta 0.6 research and command controls */
+.tech-tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.tech-card{background:#0d1728;border:1px solid #344663;border-radius:10px;padding:12px}
+.tech-card.researched{border-color:#45c9a1;background:#102b27}
+.tech-title{display:flex;justify-content:space-between;gap:8px;align-items:start;font-weight:800}
+.tech-title b{white-space:nowrap;color:var(--gold);font-size:.82rem}
+.tech-card p{color:var(--muted);font-size:.82rem;line-height:1.45;min-height:44px}
+.tech-card button{width:100%;background:#263a59;color:var(--text);border:1px solid #506687}
+.move-label{min-width:190px;flex:1}
+.move-label select{margin-top:5px}
+@media(max-width:650px){.tech-tree{grid-template-columns:1fr}.topbuttons{flex-wrap:wrap}}
+
+
+/* Beta 0.7: empire management, stability, terrain and victory paths */
+.management-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.stability-card{background:#0d1728;border:1px solid var(--line);border-radius:10px;padding:14px}
+.stability-card span{display:block;color:var(--muted);font-size:.85rem}
+.stability-card strong{font-size:1.6rem;color:var(--gold)}
+.stability-track,.victory-track{height:8px;border-radius:99px;background:#283750;overflow:hidden;margin:8px 0}
+.stability-track i,.victory-track i{display:block;height:100%;width:70%;background:var(--green);border-radius:99px;transition:width .2s}
+.stability-track i.warning{background:#e6b94e}
+.stability-track i.critical{background:var(--red)}
+.victory-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.victory-card{padding:12px;background:#0d1728;border:1px solid var(--line);border-radius:10px}
+.victory-card.complete{border-color:var(--green);background:#102b27}
+.victory-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem}
+.victory-head span{color:var(--gold);font-weight:800;white-space:nowrap}
+.victory-card small{min-height:34px}
+.victory-card.complete .victory-track i{background:var(--green)}
+@media(max-width:700px){.management-grid,.victory-paths{grid-template-columns:1fr}}
+
+:root{color-scheme:dark;--bg:#0b1114;--panel:#152022;--panel2:#202c2e;--line:#3a4844;--gold:#eac779;--text:#f3eee0;--muted:#c4c5b7;--blue:#75cdd5;--red:#ed9d8a;--green:#83d6ac}
+body{background:radial-gradient(ellipse at 50% 0,#253732 0,transparent 44rem),#0b1114}
+.wrap{max-width:1380px;padding:22px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:center;min-height:244px;padding:30px 18px 28px;margin-bottom:22px;border:1px solid #ae905767;border-radius:16px;background:#111e1e}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,#101b1b35 8%,#0a1415d9 85%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20860%20270%22%20fill%3D%22none%22%20stroke%3D%22%23d3ad63%22%20stroke-width%3D%221%22%3E%3Cg%20opacity%3D%22.48%22%3E%3Cpath%20d%3D%22M-20%2058l69-20%2038%2022%2052-9%2048%2034-30%2019-30-7-18%2028%2018%2030-23%2051-28-6-3-45-34-30-62-12zm267%20130l48-26%2062%2012%2020%2044-34%2030-49-19zm189-125l69-21%2026%2017%2034-10%2030%2018%2045-26%2052%2023%2050-14%20110%2033-21%2022-49-9-38%2030-46-15-32%2049-34-18-13%2052-28%2020-26-39-8-40-35-1-36-41-50%208zm263%20149l47-27%2048%2014%2022%2024-46%2017z%22%2F%3E%3Ccircle%20cx%3D%22430%22%20cy%3D%22135%22%20r%3D%2274%22%2F%3E%3Ccircle%20cx%3D%22430%22%20cy%3D%22135%22%20r%3D%2262%22%2F%3E%3Cpath%20d%3D%22M430%2046l12%2076%2075%2013-75%2013-12%2076-12-76-75-13%2075-13zM381%2086l49%2034%2049-34-34%2049%2034%2048-49-34-49%2034%2034-48z%22%2F%3E%3C%2Fg%3E%3Cpath%20opacity%3D%22.28%22%20stroke-dasharray%3D%225%208%22%20d%3D%22M131%20111Q300%2019%20457%2098T743%20126M135%20151Q291%20237%20466%20159T762%20194%22%2F%3E%3C%2Fsvg%3E") center/cover no-repeat}
+.hero h1{font:800 clamp(2.05rem,7vw,5rem)/1.05 Georgia,serif;letter-spacing:.06em;color:#f6dc9c;text-shadow:0 4px 20px #000}
+.hero .eyebrow,.map-kicker{font-size:.71rem;letter-spacing:.18em;font-weight:850;color:#e7c57a}
+.hero-deck{color:#e3e3d6;margin:11px 0 18px;line-height:1.4}
+.hero-tag{display:flex;align-items:center;gap:9px;max-width:100%;padding:7px 11px;background:#111b1bf5;border:1px solid #756641;border-radius:99px;color:#e9cf97;font-size:.67rem;font-weight:800;letter-spacing:.12em}.hero-tag i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.panel{background:linear-gradient(150deg,#202c2a,#151e21);border-color:#3a4943}
+.panel h2,.panel h3,.gamehead h2{font-family:Georgia,serif;letter-spacing:.015em;color:#f6eac9}
+.map-kicker{margin-bottom:7px}.map-kicker+h3{font-size:1.75rem;margin-bottom:5px}
+.picks>div,.scenario,.summary,.tech-card,.stability-card,.victory-card,.stat,.status,.log{background:#131d20;border-color:#3a4943}
+select,.scenario select,.army-grid select{background:#121c1e;border-color:#687368;color:#fbf4e2}
+button:not(.tile){min-height:44px}
+button:focus-visible,select:focus-visible{outline:3px solid #fff1bd;outline-offset:3px}
+button.alt,.builds button,.diplomacy button,.tech-card button{background:#2b3838;border-color:#67756a;color:#fff1d6}
+#launch,#endTurn{background:linear-gradient(135deg,#f7da94,#d9ab58);color:#271d0e}
+.resources .resource{background:linear-gradient(145deg,#283833,#192322);border-color:#4b5a4e}
+.resource strong{font-variant-numeric:tabular-nums}.resource span{color:#e8e3cf}
+.map{gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile.tile{--faction:#e7a89e;position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:120px;padding:10px 9px;gap:5px;border:1px solid var(--faction);border-left:4px solid var(--faction);border-radius:8px;background:#182323!important;color:#fffaf0!important;overflow-wrap:anywhere}
+.tile.tile.you{--faction:#83d2df}.tile.tile.neutral{--faction:#e7cc87}.tile.tile.enemy2{--faction:#d6a6ea;border-color:var(--faction)!important}
+.tile:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0b1518f5,#0b1518a0 62%,#0b151860),var(--land) center/cover no-repeat}
+.tile.selected{outline:2px solid #ffe3a2;outline-offset:2px}
+.tile .tile-top{display:flex;justify-content:space-between;align-items:flex-start;gap:3px;width:100%;min-height:24px}.tile .tile-faction{color:var(--faction);font-size:.68rem;line-height:1.2;font-weight:850}.tile .tile-troops{flex-shrink:0;color:#fff3cc;font-size:.75rem;background:#111b1bd9;border-radius:5px;padding:3px}
+.tile b{font-size:.93rem;line-height:1.16;margin-top:1px}.tile .tile-terrain{text-transform:capitalize;color:#eadcb7}.tile .tile-buildings{line-height:1.15;color:#d3dad5}
+.maplegend{gap:8px 14px}.maplegend .you{background:#83d2df}.maplegend .enemy{background:#e7a89e}.maplegend .enemy2{background:#d6a6ea!important}.maplegend .neutral{background:#e7cc87}
+#saveHint:empty{display:none}#resumeSetup{margin-top:6px}
+@media(max-width:650px){.wrap{padding:12px}.panel{padding:13px}.hero{min-height:198px;margin-bottom:15px}.topbuttons{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.gamehead h2{font-size:1.52rem}.mode{min-width:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+.tile[data-terrain="plains"]{--land:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20105%22%3E%3Crect%20width%3D%22160%22%20height%3D%22105%22%20fill%3D%22%23b5a572%22%2F%3E%3Cpath%20d%3D%22M0%2080Q32%2041%2070%2068T160%2061V105H0Z%22%20fill%3D%22%23829160%22%2F%3E%3Cpath%20d%3D%22M0%2087Q48%2070%2082%2090T160%2076V105H0Z%22%20fill%3D%22%23454c34%22%2F%3E%3Cpath%20d%3D%22M20%2097l8-18m0%2018l9-17m77%2017l10-20m0%2020l10-17%22%20stroke%3D%22%23b5bd74%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E")}
+.tile[data-terrain="forest"]{--land:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20105%22%3E%3Crect%20width%3D%22160%22%20height%3D%22105%22%20fill%3D%22%2323473f%22%2F%3E%3Cpath%20d%3D%22M0%2097l10-46%2010%2046z%22%20fill%3D%22%233c7561%22%2F%3E%3Cpath%20d%3D%22M15%2097l10-46%2010%2046z%22%20fill%3D%22%235d9574%22%2F%3E%3Cpath%20d%3D%22M32%2097l10-46%2010%2046z%22%20fill%3D%22%2334594b%22%2F%3E%3Cpath%20d%3D%22M47%2097l10-46%2010%2046z%22%20fill%3D%22%233c7561%22%2F%3E%3Cpath%20d%3D%22M68%2097l10-46%2010%2046z%22%20fill%3D%22%235d9574%22%2F%3E%3Cpath%20d%3D%22M85%2097l10-46%2010%2046z%22%20fill%3D%22%2334594b%22%2F%3E%3Cpath%20d%3D%22M102%2097l10-46%2010%2046z%22%20fill%3D%22%233c7561%22%2F%3E%3Cpath%20d%3D%22M121%2097l10-46%2010%2046z%22%20fill%3D%22%235d9574%22%2F%3E%3Cpath%20d%3D%22M138%2097l10-46%2010%2046z%22%20fill%3D%22%2334594b%22%2F%3E%3C%2Fsvg%3E")}
+.tile[data-terrain="mountains"]{--land:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20105%22%3E%3Crect%20width%3D%22160%22%20height%3D%22105%22%20fill%3D%22%23253247%22%2F%3E%3Cpath%20d%3D%22M0%2095L40%2039l21%2032%2038-61%2038%2063%2023-25v57H0Z%22%20fill%3D%22%2367788a%22%2F%3E%3Cpath%20d%3D%22M75%2048l24-38%2023%2038-15-13-9%209-9-11zM29%2056l11-17%2013%2020-12-7-6%205z%22%20fill%3D%22%23d4ded9%22%2F%3E%3Cpath%20d%3D%22M0%2099L37%2078l20%2011%2034-17%2045%2021%2024-13v25H0Z%22%20fill%3D%22%233c4b5a%22%2F%3E%3C%2Fsvg%3E")}
+.tile[data-terrain="coast"]{--land:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20105%22%3E%3Crect%20width%3D%22160%22%20height%3D%22105%22%20fill%3D%22%23244b59%22%2F%3E%3Cpath%20d%3D%22M0%2053Q34%2037%2068%2068T160%2067V105H0Z%22%20fill%3D%22%2351948e%22%2F%3E%3Cpath%20d%3D%22M0%2074Q32%2054%2066%2078T160%2077M0%2086Q45%2072%2072%2089T160%2091%22%20fill%3D%22none%22%20stroke%3D%22%239cc6b9%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M0%2039L41%2022l31%2021%2037%201%2051%205v15q-49%2022-88%200T0%2048z%22%20fill%3D%22%23c1ab7b%22%2F%3E%3C%2Fsvg%3E")}
+.tile[data-terrain="riverlands"]{--land:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20105%22%3E%3Crect%20width%3D%22160%22%20height%3D%22105%22%20fill%3D%22%235b704e%22%2F%3E%3Cpath%20d%3D%22M110%200C120%2031%2036%2036%2047%2058S132%2075%20104%20105%22%20stroke%3D%22%23bad0b1%22%20stroke-width%3D%2222%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M110%200C120%2031%2036%2036%2047%2058S132%2075%20104%20105%22%20stroke%3D%22%23477d89%22%20stroke-width%3D%2215%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M0%2075h27m-27%208h36m104-48h20m-29%207h29%22%20stroke%3D%22%23c1be7e%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E")}
+.tile[data-terrain="desert"]{--land:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20105%22%3E%3Crect%20width%3D%22160%22%20height%3D%22105%22%20fill%3D%22%23775740%22%2F%3E%3Ccircle%20cx%3D%22121%22%20cy%3D%2232%22%20r%3D%2215%22%20fill%3D%22%23f1c384%22%2F%3E%3Cpath%20d%3D%22M0%2082q34-47%2082-9t78-12v44H0Z%22%20fill%3D%22%23b88758%22%2F%3E%3Cpath%20d%3D%22M0%2094q57-27%2093-4t67-3v18H0Z%22%20fill%3D%22%23865642%22%2F%3E%3Cpath%20d%3D%22M18%2090q29-12%2042-8m67%2013l23-6%22%20stroke%3D%22%23dcad6c%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E")}[hidden]{display:none!important}.atlas-tabs,.atlas-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.atlas-tabs [aria-pressed="true"]{background:#ebcc85;color:#30230e;border-color:#ebcc85}.atlas-tools button{padding:7px 10px}#atlasSvg{border-radius:9px;overflow:hidden;background:#15292d;line-height:0}#atlasSvg svg{width:100%;height:auto;display:block}#atlasSvg [data-land]{cursor:pointer}#atlasSvg [data-land]:hover{filter:brightness(1.16)}.atlas-info{margin:12px 0;display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,2fr);gap:12px}.atlas-info p{margin:4px 0;font-size:.89rem}.atlas-info select{margin-top:5px}@media(min-width:901px){.columns:has(#atlas3d:not([hidden])){grid-template-columns:minmax(0,1.65fr) minmax(270px,.65fr)}}@media(max-width:560px){.atlas-info{grid-template-columns:1fr;gap:2px}.atlas-tools{gap:5px}.atlas-tools button{font-size:.74rem;padding:7px}.atlas-tabs button{flex:1}}.dispatch{border-left:4px solid #d3ad63;background:linear-gradient(100deg,#2d3021,#192426 78%)}.dispatch h3{font-size:clamp(1.25rem,3vw,1.8rem);margin:0 0 7px}.dispatch p{margin:5px 0;max-width:76ch}.dispatch #dispatchTip{font-size:.88rem;color:#e9cc8c}.orders{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;padding:11px;background:#142123;border:1px solid #536755;border-radius:9px}.orders p{margin:0 0 4px;font-size:.82rem}.orders .map-kicker{font-size:.68rem}.orders-buttons{display:flex;gap:7px;flex-wrap:wrap}.orders button{font-size:.76rem;padding:6px 9px}.order-effects{pointer-events:none}.atlas-info{grid-template-columns:1fr;background:#162326;border:1px solid #576556;padding:12px;border-radius:9px}.atlas-info h4{font-family:Georgia,serif;font-size:1.5rem;color:#f7e0ab;margin:0 0 10px}.atlas-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}.atlas-cards div{padding:9px;background:#223235;border:1px solid #526256;border-radius:7px;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}.atlas-cards b{display:block;color:#eecf8c;margin-bottom:4px}.atlas-links{display:flex;flex-wrap:wrap;gap:6px}.atlas-links button{font-size:.76rem;padding:5px 8px;min-height:36px!important}.atlas-tools [aria-pressed=true]{background:#dbc289;color:#261e15}.atlas-tools button{font-size:.77rem}@media(max-width:540px){.atlas-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}.pad-panel,.pad-status{border:1px solid #485c4f;background:#152326;border-radius:8px;padding:10px;color:#e1dcc8;font-size:.88rem;margin:0 0 8px}.pad-panel summary{font-weight:800;color:#f4d18e;cursor:pointer}.pad-panel p{margin:8px 0}.pad-tools{display:flex;gap:6px;flex-wrap:wrap}.pad-status{color:#d3ebd5}.pad-current{outline:3px solid #ffdb80!important;outline-offset:4px!important}.sun-enter{margin-top:12px}.sun-panel{background:#172528;padding:12px;border:1px solid #987a4b;border-radius:13px}.sun-header{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.sun-header h2{font-family:Georgia,serif;font-size:clamp(1.25rem,3.1vw,2.15rem);margin:0;color:#ffe2a3}.sun-stage{position:relative;border-radius:9px;overflow:hidden;border:1px solid #b99a63}.sun-stage canvas:first-child{display:block;width:100%;height:clamp(290px,55vw,600px);background:#2b4264}.sun-stage #sunMini{position:absolute;top:12px;right:12px;width:clamp(78px,20vw,136px);height:auto;border-radius:6px;border:1px solid #f0d794}.sun-controls{display:flex;justify-content:space-between;align-items:end;gap:10px}.sun-dpad{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(42px,1fr));grid-template-rows:repeat(2,auto);touch-action:none}.sun-dpad button{padding:7px 12px;touch-action:none}.sun-dpad #sunKeyW{grid-column:2}.sun-dpad #sunKeyA{grid-row:2;grid-column:1}.sun-dpad #sunKeyS{grid-row:2;grid-column:2}.sun-dpad #sunKeyD{grid-row:2;grid-column:3}#sunObjective{font-weight:800;color:#ffe2a3;margin:10px 0 3px}#sunTip{color:#e0e6d6;font-size:.9rem;margin:0 0 12px}.sun-actions,.sun-flight{display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap}.sun-flight button{touch-action:none}.sun-brief{padding:9px 12px;margin:10px 0;background:#1e3037;border-left:3px solid #dfb971;border-radius:5px}.sun-brief p{margin:3px 0!important}#sunReadout{color:#a9dfe8;font-size:.85rem}.sun-stage #sunMini{width:clamp(91px,22vw,168px)}.sun-actions button{touch-action:none}@media(max-width:420px){.sun-stage #sunMini{top:6px;right:6px}.sun-controls{gap:5px}.sun-dpad{grid-template-columns:repeat(3,minmax(36px,1fr))}.sun-actions button{padding:7px 8px;font-size:.78rem}}</style>
 </head>
 <body><main class="wrap">
-<header class="hero"><p class="eyebrow">EMPIRE WARFARE • BETA 0.4</p><h1>WAYS TO CONCUR</h1><p>Build your council. Shape history. Command your armies.</p></header>
+<header class="hero"><p class="eyebrow">WORLD DOMINION / VISUAL BUILD 01</p><h1>WAYS TO CONCUR</h1><p class="hero-deck">Build your council. Shape history. Command your armies.</p><div class="hero-tag">BETA 0.8 <i></i> CAMPAIGN PLAYTEST</div></header><details id="padPanel" class="pad-panel"><summary>Controller controls and remapping</summary><p>D-pad or left stick: navigate. A: select or press. B: return to the board controls. LB/RB: previous or next territory. Y: toggle flat/3D. Menu: highlight End turn (press A to confirm).</p><p>Pair a controller with your device over Bluetooth or plug in a USB data cable, open the game directly in Chrome, and press a controller button. One local player at a time.</p><div class="pad-tools"><button class="alt" id="padMap">Map controller</button><button class="alt" id="padSkip" hidden>Skip optional control</button><button class="alt" id="padReset">Reset mapping</button></div><p id="padGuide" role="status"></p></details><p class="pad-status" id="padStatus" aria-live="polite">Waiting for a controller. Connect one, then press a button.</p>
 <section id="setup" class="panel">
 <div class="headrow"><div><p class="eyebrow">FOUR PILLARS OF POWER</p><h2>Build your team</h2></div><label class="mode">Team mode<select id="mode"><option value="fixed">Fixed — one specialist per role</option><option value="flexible">Flexible — four distinct pillars</option></select></label></div>
 <div class="picks">
@@ -21,20 +111,25 @@
 <option value="mongol">Mongol Expansion — mobility and command</option>
 <option value="modern">Modern World Order — industry and diplomacy</option>
 <option value="living">The Living World — global campaign</option>
+<option value="empires">Rise of the Empires — 30-territory grand campaign</option>
 </select><small id="campaignInfo">A fictionalized strategy scenario inspired by historical eras. It is not a historical simulation.</small></div>
 <div class="summary"><div><small>YOUR COUNCIL</small><h3 id="teamTitle">Choose your four pillars</h3><p id="teamSummary">Each role contributes to your empire's strategy.</p></div><div class="synergy">Synergy<strong id="synergy">—</strong></div></div>
-<button id="launch">Launch campaign →</button>
+<button id="launch">Launch campaign →</button> <button class="alt" id="resumeSetup">Resume saved campaign</button><p class="muted" id="saveHint" role="status"></p>
 </section>
 <section id="game" class="hidden">
-<div class="gamehead"><div><p class="eyebrow">CAMPAIGN IN PROGRESS</p><h2 id="campaignTitle">Your Empire</h2><p id="teamLine" class="muted"></p></div><div class="topbuttons"><button id="endTurn">End turn →</button><button id="changeTeam" class="alt">New campaign</button></div></div>
-<div id="resources" class="resources"></div>
+<div class="gamehead"><div><p class="eyebrow">CAMPAIGN IN PROGRESS</p><h2 id="campaignTitle">Your Empire</h2><p id="teamLine" class="muted"></p></div><div class="topbuttons"><button id="endTurn">End turn →</button><button id="saveGame" class="alt">Save game</button><button id="loadGame" class="alt">Load save</button><button id="changeTeam" class="alt">New campaign</button></div></div>
+<section class="panel dispatch" aria-label="Campaign story"><p class="map-kicker" id="dispatchPhase">Campaign dispatch</p><h3 id="dispatchTitle"></h3><p id="dispatchText"></p><p id="dispatchTip" class="muted"></p><button id="sunEnter" class="sun-enter" hidden>Enter Sunspire district →</button></section><div id="resources" class="resources"></div>
 <div class="columns">
 <div class="leftcol">
-<section class="panel"><h3>🗺️ Territory map</h3><p class="muted">Choose a territory to inspect it. Attacks require a connected friendly territory with troops to spare.</p><div id="map" class="map"></div><div class="maplegend"><span><i class="you"></i>Your empire</span><span><i class="enemy"></i>Rival territory</span><span><i class="neutral"></i>Neutral territory</span></div></section>
+<section class="panel"><div class="map-kicker">01 / CAMPAIGN ATLAS</div><h3>Territory map</h3><p class="muted">Select a territory to inspect its terrain, troops and connections.</p><div class="orders"><div><p class="map-kicker">FIELD REPORT</p><p id="actionBrief" aria-live="polite">No troop actions yet.</p></div><div class="orders-buttons"><button id="replayOrders" class="alt">Replay on 3D board</button><button id="toggleMotion" class="alt" aria-pressed="true">Motion: On</button></div></div><div class="atlas-tabs" role="group" aria-label="Board view"><button id="flatBoard" class="alt" aria-pressed="true">Flat map</button><button id="reliefBoard" class="alt" aria-pressed="false">3D tabletop</button></div><div id="map" class="map" aria-label="Campaign territories"></div><section id="atlas3d" hidden aria-label="3D world board"><div class="atlas-tools" role="group" aria-label="3D camera"><button class="alt" id="orbitLeft">↶ Rotate left</button><button class="alt" id="orbitRight">↷ Rotate right</button><button class="alt" id="atlasZoomIn" aria-label="Zoom in">＋</button><button class="alt" id="atlasZoomOut" aria-label="Zoom out">−</button><button class="alt" id="atlasReset">Reset view</button><button class="alt" id="atlasOverhead" aria-pressed="false">Overhead</button><button class="alt" id="atlasAllRoutes" aria-pressed="false">All routes</button></div><div id="atlasSvg"></div><div class="atlas-info"><label for="atlasPicker">Inspect a territory<select id="atlasPicker"></select></label><div id="commandDetail"><h4 id="atlasDetails"></h4><div id="atlasMulti" class="atlas-cards"></div><div><p class="map-kicker">PLAYABLE CONNECTIONS</p><div id="atlasLinks" class="atlas-links"></div></div></div></div></section><div class="maplegend"><span><i class="you"></i>Your empire</span><span><i class="enemy"></i>Rival Council</span><span><i class="enemy2"></i>Eastern League</span><span><i class="neutral"></i>Neutral territory</span></div></section>
 <section class="panel"><h3>🛡️ Army command</h3><p id="territoryInfo" class="muted">Select a territory.</p><div class="army-grid">
 <label>Unit type<select id="unitType"><option value="infantry">Infantry — balanced</option><option value="cavalry">Cavalry — attack bonus</option><option value="archers">Archers — defense support</option></select></label>
+<label>Field general<select id="generalSelect"><option value="scout">Scout Captain — reconnaissance</option><option value="vanguard">General Vanguard — assault</option><option value="bulwark">General Bulwark — defense</option><option value="quartermaster">General Quartermaster — logistics</option><option value="tactician">Master Tactician — balanced command</option></select></label>
 <label>Battle tactic<select id="tactic"><option value="balanced">Balanced stance</option><option value="blitz">Blitz — high risk, high reward</option><option value="fortify">Fortify — stronger defense</option><option value="ambush">Ambush — intelligence advantage</option></select></label>
 </div><div class="actionrow"><button id="reinforce">Recruit unit · 20 gold + 2 manpower</button><button id="attack" class="alt">Attack territory</button></div>
+<div class="actionrow"><button id="assignGeneral" class="alt">Assign general to territory</button><button id="fortifyTerritory" class="alt">Fortify defenses · 30 gold</button></div>
+<div id="warfareStatus" class="status">Assign generals, specialize your armies, and fortify important borders.</div>
+<div class="actionrow"><label class="move-label">Army source<select id="moveSource"><option value="">Choose adjacent friendly territory</option></select></label><button id="moveArmy" class="alt">Move half army here</button></div>
 <div class="actionrow"><button id="councilAbility">✨ Use council ability</button><span id="abilityStatus" class="muted">Council ability ready.</span></div>
 <div class="builds">
 <button data-build="farm">🌾 Build farm <small>25 gold · +2 food/turn</small></button>
@@ -44,6 +139,16 @@
 </div><div id="armyStatus" class="status">Recruit, choose tactics, and protect your supply lines.</div></section>
 </div>
 <div class="rightcol">
+<section class="panel"><h3>🏛️ Empire management</h3>
+<p class="muted">Balance economic growth, public stability, and military readiness. Policies affect your next income cycle.</p>
+<div class="management-grid">
+<div class="stability-card"><span>Public stability</span><strong id="stabilityValue">70%</strong><div class="stability-track"><i id="stabilityBar"></i></div><small id="stabilityText">Your empire is steady.</small></div>
+<label>National policy<select id="taxPolicy"><option value="balanced">Balanced governance</option><option value="growth">Growth investment</option><option value="prosperity">Prosperity program</option><option value="war">War footing</option></select><small id="policyInfo">Reliable income with no special trade-off.</small></label>
+</div>
+<div id="policyStatus" class="status">Balanced governance active.</div>
+</section>
+<section class="panel"><h3>🏆 Paths to victory</h3><p class="muted">Win through conquest, economic strength, diplomacy, or technological leadership. Progress is checked at the end of each turn.</p><div id="victoryPaths" class="victory-paths"></div></section>
+<section class="panel"><h3>🧠 Technology & doctrine</h3><p class="muted">Invest in long-term advantages. Each technology can be researched once per campaign.</p><div id="techTree" class="tech-tree"></div><div id="techStatus" class="status">No technologies researched.</div></section>
 <section class="panel"><h3>🤝 Diplomacy table</h3><p class="muted">Build trust, trade resources, or pressure rivals. AI factions evaluate your relative strength and current relations.</p><label for="diplomat">Rival faction</label><select id="diplomat"><option value="ai">Rival Council</option><option value="league">Eastern League</option></select><div class="diplomacy">
 <button id="pact">Propose non-aggression pact <small>Costs 10 influence</small></button>
 <button id="alliance">Form strategic alliance <small>Costs 15 influence · 4 turns</small></button>
@@ -57,5 +162,1143 @@
 <section class="panel"><h3>📜 Campaign log</h3><div id="log" class="log" aria-live="polite">Choose your team and begin.</div></section>
 </div></div>
 </section>
-<footer>Prototype note: single-player 2D strategy beta. Historical campaigns are fictionalized scenarios; character and faction abilities are gameplay abstractions, not claims about real-world conduct.</footer>
-</main><script src="/game.js"></script></body></html>
+<section id="sunStudio" class="sun-panel" hidden aria-label="Sunspire street district"><div class="sun-header"><div><p class="map-kicker">WAYS TO CONCUR / STREET PLAYTEST</p><h2>Sunspire: From the Streets to Signal Pier</h2></div><button id="sunBack" class="alt">Return to command table</button></div><div style="background:#102626;color:#ffe3a2;padding:9px 12px;border-radius:10px;margin:6px 0;font:600 15px/1.4 system-ui">PAD 2 · <span id="streetSignal">Tap the street, then press X</span></div><div class="sun-stage" tabindex="0"><canvas id="sunCanvas" role="img" aria-label="Third-person view of Sunspire">This browser cannot display the district.</canvas><canvas id="sunMini" width="184" height="189" aria-label="North-up map: Old City, Waterfront and North Ridge. Gold is the objective; blue is your heading."></canvas></div><div class="sun-brief"><p id="sunDistrict" class="map-kicker"></p><p id="sunObjective"></p><p id="sunTip"></p><p id="sunReadout"></p></div><p class="muted"><strong>Xbox street controls</strong> · Left stick or D-pad to move and steer · A to interact or enter/exit · Hold Y to run · RB to climb and LB to descend in the helicopter · B to return to the board</p><div class="sun-controls"><div class="sun-dpad"><button class="alt" id="sunKeyW" aria-label="Forward">↑</button><button class="alt" id="sunKeyA" aria-label="Left">←</button><button class="alt" id="sunKeyS" aria-label="Back or reverse">↓</button><button class="alt" id="sunKeyD" aria-label="Right">→</button></div><div class="sun-actions"><button class="alt" id="sunKeyShiftLeft">Run · Shift</button><div id="sunFlight" class="sun-flight" hidden><button class="alt" id="sunKeyQ">Lift · Q</button><button class="alt" id="sunKeyR">Descend · R</button></div><button id="sunUse">Interact · E</button></div></div><p class="muted">WASD or arrows to move and steer. Hold Shift to run on foot. Stop or slow down and press E to interact, enter, or exit. In the helicopter, hold Q to climb and R to descend. Follow the gold marker for your next checkpoint. Orange is the helicopter.</p></section><footer>Beta 0.8 development build: single-player strategy prototype with generals, infantry/cavalry/archer combat roles, terrain effects, layered fortifications, empire stability, research, diplomacy, and browser-local saves. Historical campaigns are fictionalized scenarios; character and faction abilities are gameplay abstractions, not claims about real-world conduct.</footer>
+</main><script>const $=id=>document.getElementById(id);
+const people={
+culture:[
+{id:"oprah",name:"Oprah Winfrey",trait:"Voice of the People",desc:"Culture, morale, and public support.",b:{influence:2,morale:2}},
+{id:"maya",name:"Maya Angelou",trait:"Unbreakable Spirit",desc:"Cultural legacy and resilience.",b:{influence:2,morale:3}},
+{id:"tupac",name:"Tupac Shakur",trait:"Voice of a Movement",desc:"Public support and morale.",b:{influence:3,morale:1}},
+{id:"biggie",name:"The Notorious B.I.G.",trait:"King of the Borough",desc:"Urban influence and commercial growth.",b:{influence:2,economy:1}},
+{id:"nas",name:"Nas",trait:"Illmatic Vision",desc:"Strategic insight and cultural development.",b:{strategy:2,influence:1}},
+{id:"jayz",name:"Jay-Z",trait:"Empire State of Mind",desc:"Cultural reach and commercial growth.",b:{influence:1,economy:2}},
+{id:"game",name:"The Game",trait:"West Coast Presence",desc:"Morale after successful expansion.",b:{morale:2,command:1}},
+{id:"nipsey",name:"Nipsey Hussle",trait:"Marathon Builder",desc:"Community investment and long-term development.",b:{economy:2,influence:1}},
+{id:"bruce",name:"Bruce Lee",trait:"Focused Discipline",desc:"Readiness and tactical discipline.",b:{command:1,strategy:2}},
+{id:"ali",name:"Muhammad Ali",trait:"Champion's Resolve",desc:"Morale and resilience.",b:{morale:3,command:1}}
+],
+politics:[
+{id:"obama",name:"Barack Obama",trait:"United Front",desc:"Coalition-building and diplomacy.",b:{diplomacy:3,strategy:1}},
+{id:"bill",name:"Bill Clinton",trait:"The Grand Bargain",desc:"Negotiations and trade agreements.",b:{diplomacy:2,economy:1}},
+{id:"hillary",name:"Hillary Clinton",trait:"Strategic Summit",desc:"Diplomacy and intelligence.",b:{diplomacy:2,strategy:2}},
+{id:"kennedy",name:"John F. Kennedy",trait:"New Frontier",desc:"Crisis management and development.",b:{diplomacy:2,morale:1,strategy:1}},
+{id:"napoleon",name:"Napoleon Bonaparte",trait:"Grand Strategy",desc:"Coordinated expansion and command.",b:{command:3,strategy:2}},
+{id:"stalin",name:"Joseph Stalin",trait:"Industrial Mobilization",desc:"Recruitment and industrial mobilization.",b:{command:2,economy:1}},
+{id:"saddam",name:"Saddam Hussein",trait:"Iron Citadel",desc:"Defensive planning and centralized command.",b:{command:2,defense:2}},
+{id:"trump",name:"Donald Trump",trait:"Art of the Deal",desc:"Negotiation and trade options.",b:{diplomacy:2,economy:1}},
+{id:"sun",name:"Sun Tzu",trait:"Know the Terrain",desc:"Strategic planning and intelligence.",b:{strategy:3,command:1}},
+{id:"shaka",name:"Shaka Zulu",trait:"Bull Horn Formation",desc:"Command and coordinated attacks.",b:{command:3,defense:1}},
+{id:"khan",name:"Genghis Khan",trait:"Unstoppable Horde",desc:"Mobility and rapid expansion.",b:{command:3,strategy:1}}
+],
+economy:[
+{id:"john-d",name:"John D. Rockefeller",trait:"Industrial Empire",desc:"Industrial development and resource efficiency.",b:{economy:4}},
+{id:"david-r",name:"David Rockefeller",trait:"Global Financial Network",desc:"International finance and trade.",b:{economy:2,diplomacy:2}},
+{id:"rothschild",name:"Mayer Amschel Rothschild",trait:"Banking Network",desc:"Banking and financial connections.",b:{economy:3,diplomacy:1}},
+{id:"mansa",name:"Mansa Musa",trait:"Golden Trade Routes",desc:"Trade, gold, and prosperity.",b:{economy:3,influence:1}},
+{id:"jayz-econ",name:"Jay-Z (Business Profile)",trait:"Business Blueprint",desc:"Investment and commercial development.",b:{economy:3,influence:1}},
+{id:"oprah-econ",name:"Oprah Winfrey (Business Profile)",trait:"Media Enterprise",desc:"Media-business income and development.",b:{economy:2,influence:2}}
+]};
+const empires=[
+{id:"rome",name:"Roman Empire",desc:"Roads, organized armies, infrastructure.",b:{command:2,defense:2,economy:1}},
+{id:"persia",name:"Persian Empire",desc:"Administration, cavalry, regional connectivity.",b:{command:2,diplomacy:1,economy:1}},
+{id:"egypt",name:"Egyptian Empire",desc:"River agriculture, engineering, fortified settlements.",b:{economy:2,defense:2}},
+{id:"greek",name:"Greek City-States",desc:"Tactical formations, naval access, alliances.",b:{strategy:2,diplomacy:1,command:1}},
+{id:"mali",name:"Mali Empire",desc:"Gold, commerce, trade networks.",b:{economy:3,influence:1}},
+{id:"kush",name:"Kingdom of Kush",desc:"Nubian history, river corridors, regional defense.",b:{defense:2,command:1}},
+{id:"songhai",name:"Songhai Empire",desc:"Trade-route control and regional administration.",b:{economy:2,command:1,influence:1}},
+{id:"mongol",name:"Mongol Empire",desc:"Mobility, mounted forces, rapid expansion.",b:{command:3,strategy:1}},
+{id:"uk",name:"United Kingdom (Modern)",desc:"Maritime reach, alliances, expeditionary logistics.",b:{diplomacy:2,command:1,economy:1}},
+{id:"usa",name:"United States (Modern)",desc:"Industrial scale, logistics, force projection.",b:{command:2,economy:2,strategy:1}},
+{id:"russia",name:"Russia (Modern)",desc:"Strategic depth and territorial defense.",b:{defense:3,command:1}},
+{id:"japan",name:"Japan (Modern)",desc:"Maritime defense and technology development.",b:{strategy:2,economy:1,defense:1}},
+{id:"skorea",name:"South Korea (Modern)",desc:"Industrial development and defensive readiness.",b:{economy:2,defense:2}},
+{id:"nkorea",name:"North Korea (Modern)",desc:"Fortified defense and mobilization.",b:{defense:3,command:1}},
+{id:"china",name:"China (Modern)",desc:"Industrial capacity and large-scale development.",b:{economy:3,command:1}},
+{id:"zulu",name:"Zulu Kingdom",desc:"Coordinated infantry tactics and regional command.",b:{command:2,defense:2}}
+];
+const campaigns={
+frontier:{title:"Frontier of Crowns",gold:110,food:45,manpower:12,influence:30,intelligence:10,ai:"Rival Council",map:[["Sunspire","you",5,[2,5]],["Iron Pass","ai",4,[1,3,6]],["Cedar Reach","ai",3,[2,4,7]],["Crown Harbor","neutral",2,[3,8]],["Red Mesa","you",3,[1,6,9]],["Stormfield","you",4,[2,5,7,10]],["Moon Valley","ai",4,[3,6,8,11]],["Blackwater","neutral",2,[4,7,12]],["Golden Steppe","you",3,[5,10,13]],["Kingsfall","ai",4,[6,9,11,14]],["Ashen Woods","you",3,[7,10,12,15]],["Dragon's Gate","ai",5,[8,11,16]],["Jade Coast","neutral",2,[9,14]],["Lion's Rest","ai",3,[10,13,15]],["Obsidian Field","ai",4,[11,14,16]],["Throne of Dawn","neutral",2,[12,15]]]},
+rome:{title:"Rise of Rome",gold:125,food:50,manpower:14,influence:28,intelligence:12,ai:"Carthaginian League",map:[["Latium","you",5,[2,3]],["Etruria","neutral",2,[1,4]],["Campania","you",4,[1,5]],["Alpine Gate","ai",4,[2,6]],["Sicily","neutral",3,[3,7]],["Carthage","ai",5,[4,8]],["Sardinia","ai",3,[5,8,9]],["Numidia","neutral",2,[6,7,10]],["Hispania","ai",4,[7,11]],["Africa Coast","neutral",2,[8,12]],["Massilia","ai",3,[9,12]],["Eastern Port","neutral",2,[10,11]]]},
+mali:{title:"Golden Routes of Mali",gold:150,food:60,manpower:10,influence:38,intelligence:14,ai:"Desert Trade Coalition",map:[["Niani","you",4,[2,3]],["Goldfields","you",3,[1,4]],["River Bend","neutral",2,[1,5]],["Salt Road","ai",3,[2,6]],["Market Oasis","neutral",2,[3,6,7]],["Timbuktu","ai",4,[4,5,8]],["Sahel Gate","ai",3,[5,9]],["Niger Crossing","neutral",2,[6,10]],["Caravan City","ai",3,[7,10]],["Southern Forest","you",3,[8,9]]]},
+mongol:{title:"Mongol Expansion",gold:105,food:55,manpower:16,influence:24,intelligence:12,ai:"Border Kingdoms",map:[["Steppe Camp","you",5,[2,3]],["Western Range","ai",4,[1,4]],["Great Grassland","you",4,[1,5]],["River Fortress","ai",5,[2,6]],["Northern Pass","neutral",2,[3,6,7]],["Imperial Road","ai",4,[4,5,8]],["Forest March","neutral",2,[5,9]],["Eastern Plain","ai",4,[6,10]],["Mountain Gate","ai",3,[7,10]],["Frontier City","neutral",2,[8,9]]]},
+modern:{title:"Modern World Order",gold:140,food:55,manpower:15,influence:35,intelligence:18,ai:"Global Coalition",map:[["Pacific Hub","you",4,[2,3]],["Industrial Belt","you",4,[1,4]],["Northern Alliance","ai",5,[1,5]],["Trade Corridor","neutral",2,[2,6]],["Eastern Command","ai",4,[3,6,7]],["Energy Basin","neutral",2,[4,5,8]],["Maritime Gate","ai",4,[5,9]],["Capital District","you",3,[6,10]],["Resource Frontier","ai",4,[7,10]],["Southern Port","neutral",2,[8,9]]]}
+};
+const $sel=id=>$(id).value;
+function fill(id,arr){$(id).innerHTML="";arr.forEach(x=>{let o=document.createElement("option");o.value=x.id;o.textContent=x.name;$(id).append(o)})}
+fill("culture",people.culture);fill("politics",people.politics);fill("economy",people.economy);fill("empire",empires);
+let team=null,world=[],chosen=1,turnNo=1,actions=3,pacts=new Set(),alliances=new Set(),neutrality=new Set(),logLines=[],gameOver=false, state={}, abilityReadyTurn=1, achievements=new Set(), objectiveState={builds:0,conquests:0,treaties:0,spies:0};
+const generals={
+ scout:{name:"Scout Captain",trait:"Reconnaissance",attack:1,defense:0,scout:2,desc:"Improves attack rolls and intelligence reports."},
+ vanguard:{name:"General Vanguard",trait:"Assault doctrine",attack:3,defense:-1,scout:0,desc:"Strong offensive pressure, but weaker when defending."},
+ bulwark:{name:"General Bulwark",trait:"Defensive doctrine",attack:0,defense:3,scout:0,desc:"Adds defense to the territory where assigned."},
+ quartermaster:{name:"General Quartermaster",trait:"Logistics",attack:0,defense:1,scout:0,desc:"Improves defense and reduces recruitment cost by 5 gold."},
+ tactician:{name:"Master Tactician",trait:"Flexible command",attack:2,defense:2,scout:1,desc:"A balanced general for offense and defense."}
+};
+const terrainTypes=["plains","forest","mountains","coast","riverlands","desert"];
+function terrainFor(i){return terrainTypes[(i*7+Math.floor(i/3))%terrainTypes.length]}
+function terrainDefense(name){return ({plains:0,forest:2,mountains:3,coast:1,riverlands:1,desert:1})[name]||0}
+function terrainAttack(name,units){if(name==="plains"&&units.cavalry>0)return 2;if(name==="forest"&&units.archers>0)return 1;if(name==="mountains")return -1;return 0}
+function generalName(id){return id&&generals[id]?generals[id].name:"No general"}
+function normalizeArmy(t){if(!t.units)t.units={infantry:t.troops,cavalry:0,archers:0};for(const u of ["infantry","cavalry","archers"])if(!Number.isFinite(t.units[u]))t.units[u]=0;if(!Number.isFinite(t.fort))t.fort=0;if(!t.terrain)t.terrain=terrainFor(t.id-1);if(!("generalId" in t))t.generalId=null;}
+function loseUnit(t,preferred="infantry"){if(t.units&&t.units[preferred]>0)t.units[preferred]--;else for(const u of ["infantry","archers","cavalry"])if(t.units&&t.units[u]>0){t.units[u]--;break}t.troops=Math.max(0,t.troops-1);}
+function syncArmy(t){normalizeArmy(t);const sum=t.units.infantry+t.units.cavalry+t.units.archers;if(sum<t.troops)t.units.infantry+=t.troops-sum;else if(sum>t.troops){let extra=sum-t.troops;for(const u of ["infantry","archers","cavalry"]){const n=Math.min(extra,t.units[u]);t.units[u]-=n;extra-=n;if(!extra)break}}}
+
+let currentCampaign=campaigns.frontier;
+let researched=new Set();
+
+campaigns.living={title:"The Living World",gold:170,food:80,manpower:20,influence:45,intelligence:24,ai:"Northern Dominion",map:[
+["Crown Capital","you",6,[2,5]],["Western March","you",4,[1,3,6]],["Highland Pass","ai",5,[2,4,7]],["Iron Coast","league",4,[3,8]],["Golden Plains","you",4,[1,6,9]],["River Kingdom","neutral",3,[2,5,7,10]],["Sunset Province","ai",4,[3,6,11]],["Eastern Harbor","league",5,[4,12]],["Silver Basin","ai",4,[5,10,13]],["Old City","neutral",3,[6,9,11,14]],["Jade Frontier","league",4,[7,10,15]],["Storm Islands","neutral",2,[8,16]],["Amber Hills","ai",4,[9,14,17]],["Crossroads","league",5,[10,13,15,18]],["Blackwood","neutral",3,[11,14,19]],["Pearl Coast","ai",4,[12,20]],["Red Canyon","neutral",3,[13,18,21]],["Imperial Road","ai",5,[14,17,19,22]],["Lake District","league",4,[15,18,23]],["Southern Gate","neutral",3,[16,24]],["Ashen Reach","ai",4,[17,22]],["Grand Market","neutral",3,[18,21,23]],["Blue River","league",4,[19,22,24]],["Throne of Dawn","neutral",3,[20,23]]
+]};
+
+
+// Beta 0.6: a larger, fictionalized grand campaign spanning 30 connected territories.
+const empireNames = [
+ "Western Citadel","Amber Coast","Sun Kingdom","Silver Strait","Highland Crown",
+ "River Provinces","Eastern Gate","Iron Peninsula","Golden Basin","Northern March",
+ "Jade Harbor","Saffron Road","Stone Frontier","Cedar Isles","Imperial Capital",
+ "Blue Mountains","Southern Reach","Pearl Delta","Red Steppe","Moonlit Coast",
+ "Obsidian Pass","Great Market","Cobalt Plains","Lion's Gate","Dawn Harbor",
+ "Emerald Valley","Thunder Ridge","Sapphire Coast","Last Frontier","World Throne"
+];
+const empireOwners = [
+ "you","you","neutral","ai","you","neutral","league","ai","neutral","ai",
+ "league","neutral","ai","neutral","you","ai","neutral","league","ai","neutral",
+ "ai","neutral","league","ai","neutral","ai","neutral","league","ai","neutral"
+];
+campaigns.empires = {
+ title:"Rise of the Empires", gold:210, food:100, manpower:25, influence:50,
+ intelligence:28, ai:"Imperial Directorate",
+ map: empireNames.map((name,i)=>{
+   const id=i+1, neighbors=[];
+   if(i>0) neighbors.push(id-1);
+   if(i<empireNames.length-1) neighbors.push(id+1);
+   // Cross-links create multiple routes and reduce the feel of a single corridor.
+   if(i%3===0 && i+4<empireNames.length) neighbors.push(id+4);
+   if(i%4===1 && i-3>=0) neighbors.push(id-3);
+   if(i===0) neighbors.push(5);
+   if(i===29) neighbors.push(25);
+   return [name,empireOwners[i], i%5===0?5:(i%3===0?4:3), [...new Set(neighbors)]];
+ })
+};
+
+const technologies = [
+ {id:"logistics",name:"Supply Logistics",icon:"🚚",cost:45,desc:"Reduce food upkeep by 1 per owned territory.",effect:"Lower upkeep"},
+ {id:"metallurgy",name:"Advanced Metallurgy",icon:"⚒️",cost:55,desc:"Adds +2 to attack strength.",effect:"+2 attack"},
+ {id:"agriculture",name:"Agricultural Methods",icon:"🌾",cost:40,desc:"Gain +4 food each turn.",effect:"+4 food/turn"},
+ {id:"administration",name:"Imperial Administration",icon:"🏛️",cost:60,desc:"Gain +4 gold each turn.",effect:"+4 gold/turn"},
+ {id:"cipher",name:"Cipher Networks",icon:"🕵️",cost:50,desc:"Gain +2 intelligence each turn; intelligence reports cost less.",effect:"+2 intelligence/turn"},
+ {id:"war_colleges",name:"War Colleges",icon:"🛡️",cost:65,desc:"Friendly garrisons gain +1 defense when attacked.",effect:"+1 defense"}
+];
+
+function chosenTeam(){return {culture:people.culture.find(p=>p.id===$sel("culture")),politics:people.politics.find(p=>p.id===$sel("politics")),economy:people.economy.find(p=>p.id===$sel("economy")),empire:empires.find(p=>p.id===$sel("empire"))}}
+function bonuses(){let b={economy:0,influence:0,morale:0,diplomacy:0,strategy:0,command:0,defense:0};Object.values(team||{}).forEach(p=>Object.entries(p.b||{}).forEach(([k,v])=>b[k]=(b[k]||0)+v));return b}
+function renderLog(){const root=$("log");root.textContent="";for(const line of logLines){const entry=document.createElement("div");entry.textContent="• "+line;root.append(entry)}}
+function say(s){logLines.unshift(`Turn ${turnNo}: ${s}`);logLines=logLines.slice(0,12);renderLog()}
+function setupChanged(){let t=chosenTeam();["culture","politics","economy","empire"].forEach(k=>$(k+"Info").textContent=(t[k].trait?t[k].trait+" — ":"")+t[k].desc);let b=Object.values(t).reduce((acc,p)=>acc+Object.values(p.b||{}).reduce((x,v)=>x+v,0),0);$("synergy").textContent=b+3;$("teamTitle").textContent=`${t.culture.name} • ${t.politics.name} • ${t.economy.name} • ${t.empire.name}`;$("teamSummary").textContent=$("mode").value==="fixed"?"One specialist in each pillar gives a balanced starting council.":"Flexible role choices let you shape your strengths while keeping all four pillars represented."}
+["culture","politics","economy","empire","mode"].forEach(id=>$(id).addEventListener("change",setupChanged));
+$("campaign").addEventListener("change",()=>{let c=campaigns[$sel("campaign")];$("campaignInfo").textContent=`${c.title}: ${c.map.length} territories, unique starting resources, and competing rival factions. Fictionalized strategy setting.`});
+setupChanged();
+function launch(){team=chosenTeam();currentCampaign=campaigns[$sel("campaign")];$("setup").classList.add("hidden");$("game").classList.remove("hidden");$("campaignTitle").textContent=currentCampaign.title+" — "+team.empire.name;$("teamLine").textContent=`Culture: ${team.culture.name} · Politics: ${team.politics.name} · Economy: ${team.economy.name}`;$("bonuses").innerHTML=Object.entries(bonuses()).filter(([k,v])=>v>0).map(([k,v])=>`<li><b>${k[0].toUpperCase()+k.slice(1)} +${v}</b></li>`).join("");resetGame();switchAtlas(true)}
+function resetGame(){clearDispatch();researched=new Set();world=currentCampaign.map.map((r,i)=>({id:i+1,name:r[0],owner:(r[1]==="ai" && i%3===1)?"league":r[1],troops:r[2],neighbors:r[3],buildings:[],farm:0,market:0,barracks:0,culture:0,units:{infantry:r[2],cavalry:0,archers:0},fort:0,terrain:terrainFor(i),generalId:null}));world.forEach(t=>{if(t.owner==="you"){t.farm=1;t.market=1}});chosen=world.find(t=>t.owner==="you").id;turnNo=1;actions=3;pacts=new Set();alliances=new Set();neutrality=new Set();pactTurns={};logLines=[];gameOver=false;abilityReadyTurn=1;achievements=new Set();objectiveState={builds:0,conquests:0,treaties:0,spies:0};state={gold:currentCampaign.gold,food:currentCampaign.food,manpower:currentCampaign.manpower,influence:currentCampaign.influence,intelligence:currentCampaign.intelligence};render();say(`${currentCampaign.title} begins. Rival factions will adapt to your expansion, economy, and defenses.`);saveGame(true)}
+function tile(id){return world.find(t=>t.id===id)}function here(){return tile(chosen)}function count(owner){return world.filter(t=>t.owner===owner).length}function totalTroops(owner){return world.filter(t=>t.owner===owner).reduce((a,t)=>a+t.troops,0)}
+function income(){let b=bonuses(),mine=world.filter(t=>t.owner==="you");return {gold:10+mine.reduce((a,t)=>a+1+2*t.market,0)+Math.floor(b.economy/2)+(researched.has("administration")?4:0),food:5+mine.reduce((a,t)=>a+2*t.farm,0)+(researched.has("agriculture")?4:0),manpower:2+mine.reduce((a,t)=>a+t.barracks,0),influence:2+mine.reduce((a,t)=>a+2*t.culture,0)+Math.floor(b.influence/2),intelligence:1+Math.floor(b.strategy/3)+(researched.has("cipher")?2:0)}}
+function render(){if(!team)return;world.forEach(syncArmy);let inc=income();$("resources").innerHTML=[["Gold",state.gold,"+"+inc.gold+"/turn"],["Food",state.food,"+"+inc.food+"/turn"],["Manpower",state.manpower,"+"+inc.manpower+"/turn"],["Influence",state.influence,"+"+inc.influence+"/turn"],["Intelligence",state.intelligence,"+"+inc.intelligence+"/turn"]].map(v=>`<div class="resource"><span>${v[0]}</span><strong>${v[1]}</strong><small>${v[2]}</small></div>`).join("");
+$("map").innerHTML="";world.forEach(t=>{let bt=document.createElement("button");bt.className="tile "+(t.owner==="you"?"you":t.owner==="neutral"?"neutral":t.owner==="ai"?"enemy":"enemy2")+(t.id===chosen?" selected":"");bt.setAttribute("data-terrain",t.terrain);bt.setAttribute("aria-pressed",String(t.id===chosen));bt.innerHTML=`<span class="tile-top"><span class="tile-faction">${t.owner==="you"?"Your realm":t.owner==="neutral"?"Unclaimed":t.owner==="ai"?currentCampaign.ai:"Eastern League"}</span><span class="tile-troops">⚔ ${t.troops}</span></span><b>${t.name}</b><small class="tile-terrain">${t.terrain}</small><small class="tile-buildings">${t.buildings.join(", ")||"No buildings"}</small>`;bt.onclick=()=>{chosen=t.id;render()};$("map").append(bt)});
+let t=here();normalizeArmy(t);$("territoryInfo").innerHTML=`<b>${t.name}</b> · Terrain: ${t.terrain} (defense +${terrainDefense(t.terrain)}) · General: ${generalName(t.generalId)} · Fortification level: ${t.fort||0}<br>Owner: ${t.owner==="you"?"You":t.owner==="neutral"?"Neutral":t.owner==="ai"?currentCampaign.ai:"Eastern League"} · Troops: ${t.troops}<br>Units: Infantry ${t.units.infantry}, Cavalry ${t.units.cavalry}, Archers ${t.units.archers}<br>Connected to: ${t.neighbors.map(id=>tile(id)?.name).join(", ")}<br>Buildings: ${t.buildings.join(", ")||"None"}${t.fort?" · Fortified":""}`;
+$("assignGeneral").disabled=gameOver||t.owner!=="you"||actions<1;
+$("fortifyTerritory").disabled=gameOver||t.owner!=="you"||actions<1||state.gold<30||(t.fort||0)>=3;
+$("warfareStatus").textContent=`${generals[$sel("generalSelect")].name}: ${generals[$sel("generalSelect")].desc} Selected army: ${t.units.infantry} infantry, ${t.units.cavalry} cavalry, ${t.units.archers} archers.`;
+document.querySelectorAll("[data-build]").forEach(b=>b.disabled=gameOver||t.owner!=="you"||t[b.dataset.build]>0||state.gold<({farm:25,market:35,barracks:40,culture:30}[b.dataset.build]));
+$("reinforce").disabled=gameOver||t.owner!=="you"||state.gold<($sel("generalSelect")==="quartermaster"?15:20)||state.manpower<2||actions<1;
+$("attack").disabled=gameOver||t.owner==="you"||actions<1;
+$("pact").disabled=gameOver||state.influence<10||pacts.has($sel("diplomat"))||alliances.has($sel("diplomat"));
+$("alliance").disabled=gameOver||state.influence<15||alliances.has($sel("diplomat"))||pacts.has($sel("diplomat"));
+$("spy").disabled=gameOver||state.intelligence<5;
+$("trade").disabled=gameOver||state.gold<15;
+$("tribute").disabled=gameOver||count("you")<count($sel("diplomat"))||neutrality.has($sel("diplomat"));
+$("breakPact").disabled=!(pacts.has($sel("diplomat"))||alliances.has($sel("diplomat")));
+$("diplomacyStatus").textContent=alliances.has($sel("diplomat"))?`Strategic alliance active with ${factionName($sel("diplomat"))}.`:pacts.has($sel("diplomat"))?`Non-aggression pact active with ${factionName($sel("diplomat"))}.`:neutrality.has($sel("diplomat"))?"Relations strained after a broken pact or hostile demand.":"No active agreement with this faction.";
+$("councilAbility").disabled=gameOver||turnNo<abilityReadyTurn;
+$("abilityStatus").textContent=turnNo<abilityReadyTurn?`Ability recharges on turn ${abilityReadyTurn}.`:`Ready: ${team.culture.trait} / ${team.politics.trait} council power.`;
+renderProgress();
+renderTechTree();
+updateMoveSources();
+$("overview").innerHTML=[["Your territories",count("you")],["Rival Council",count("ai")],["Eastern League",count("league")],["Unclaimed",count("neutral")],["Your troops",totalTroops("you")],["Turn",turnNo],["Actions left",actions]].map(x=>`<div class="stat"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+$("aiStatus").textContent=`${currentCampaign.ai}: ${aiMood("ai")} · Eastern League: ${aiMood("league")}`;
+ briefing();
+ refreshAtlas();
+ if(world.length&&team)saveGame(true);
+}
+
+
+function renderTechTree(){
+ const root=$("techTree");
+ if(!root) return;
+ root.innerHTML=technologies.map(tech=>{
+   const done=researched.has(tech.id);
+   return `<div class="tech-card ${done?"researched":""}"><div class="tech-title"><span>${tech.icon} ${tech.name}</span><b>${done?"✓":tech.cost+" gold"}</b></div><p>${tech.desc}</p><button data-research="${tech.id}" ${gameOver||done||state.gold<tech.cost?"disabled":""}>${done?"Researched":"Research"}</button></div>`;
+ }).join("");
+ $("techStatus").textContent=researched.size
+   ? "Active doctrines: "+technologies.filter(t=>researched.has(t.id)).map(t=>t.name).join(", ")
+   : "No technologies researched. Choose a doctrine to develop your empire.";
+ root.querySelectorAll("[data-research]").forEach(btn=>btn.addEventListener("click",()=>research(btn.dataset.research)));
+}
+function research(id){
+ const tech=technologies.find(t=>t.id===id);
+ if(!tech||researched.has(id)||state.gold<tech.cost||gameOver)return;
+ state.gold-=tech.cost;researched.add(id);
+ say(`Research completed: ${tech.name}. ${tech.effect} is now active.`);
+ render();saveGame(true);
+}
+function updateMoveSources(){
+ const target=here(),sel=$("moveSource");
+ if(!target||!sel)return;
+ const previous=sel.value;
+ const sources=world.filter(t=>t.owner==="you"&&t.id!==target.id&&t.neighbors.includes(target.id)&&t.troops>2);
+ sel.innerHTML='<option value="">Choose adjacent friendly territory</option>';
+ sources.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=`${t.name} — ${t.troops} troops`;sel.append(o)});
+ if(sources.some(t=>String(t.id)===previous))sel.value=previous;
+ $("moveArmy").disabled=gameOver||target.owner!=="you"||actions<1||sources.length===0;
+}
+function saveGame(silent=false){
+ if(!team||!world.length)return;
+ const payload={
+  version:"0.7",campaignKey:$sel("campaign"),teamIds:{culture:team.culture.id,politics:team.politics.id,economy:team.economy.id,empire:team.empire.id},
+  world,chosen,turnNo,actions,pacts:[...pacts],alliances:[...alliances],neutrality:[...neutrality],
+  pactTurns,logLines,gameOver,state,abilityReadyTurn,achievements:[...achievements],objectiveState,researched:[...researched]
+ };
+ try{localStorage.setItem("waysToConcurSave",JSON.stringify(payload));if(!silent)say("Game saved in this browser on this device.");}
+ catch(e){if(!silent)say("Save failed. Your browser may have local storage disabled or full.");}
+}
+function loadGame(){
+ let data;
+ try{data=JSON.parse(localStorage.getItem("waysToConcurSave")||"null")}catch(e){data=null}
+ if(!data||!["0.6","0.7"].includes(data.version)){say("No compatible Beta 0.6/0.7 save found in this browser.");return}
+ if(!Object.hasOwn(campaigns,data.campaignKey)){say("Save refers to a campaign that is not available in this build.");return}
+ const map=campaigns[data.campaignKey].map;
+ const validNumber=n=>Number.isFinite(n)&&n>=0;
+ const validTeam=data.teamIds&&Object.entries({culture:people.culture,politics:people.politics,economy:people.economy,empire:empires}).every(([role,list])=>list.some(p=>p.id===data.teamIds[role]));
+ const validWorld=Array.isArray(data.world)&&data.world.length===map.length&&data.world.every((t,i)=>t&&t.id===i+1&&t.name===map[i][0]&&["you","ai","league","neutral"].includes(t.owner)&&Number.isInteger(t.troops)&&validNumber(t.troops)&&Array.isArray(t.neighbors)&&t.neighbors.every(n=>Number.isInteger(n)&&n>=1&&n<=map.length)&&Array.isArray(t.buildings)&&t.buildings.every(b=>["Farm","Market","Barracks","Cultural Center","Fortifications"].includes(b))&&["farm","market","barracks","culture"].every(k=>validNumber(t[k]))&&(!t.generalId||Object.hasOwn(generals,t.generalId))&&(!t.terrain||terrainTypes.includes(t.terrain)));
+ const validState=data.state&&["gold","food","manpower","influence","intelligence"].every(k=>validNumber(data.state[k]));
+ if(!validTeam||!validWorld||!validState||!Number.isInteger(data.chosen)||!data.world.some(t=>t.id===data.chosen)||!Number.isInteger(data.turnNo)||data.turnNo<1||!Number.isInteger(data.actions)||!validNumber(data.actions)||["pacts","alliances","neutrality","logLines","achievements","researched"].some(k=>data[k]!=null&&!Array.isArray(data[k]))){say("This save is incomplete or damaged. Start a new campaign or restore a valid save.");return}
+ clearDispatch();
+ currentCampaign=campaigns[data.campaignKey];
+ $("campaign").value=data.campaignKey;
+ $("culture").value=data.teamIds.culture;$("politics").value=data.teamIds.politics;$("economy").value=data.teamIds.economy;$("empire").value=data.teamIds.empire;
+ team=chosenTeam();
+ world=data.world;world.forEach(normalizeArmy);chosen=data.chosen;turnNo=data.turnNo;actions=data.actions;
+ pacts=new Set(data.pacts||[]);alliances=new Set(data.alliances||[]);neutrality=new Set(data.neutrality||[]);
+ pactTurns=data.pactTurns||{};logLines=data.logLines||[];gameOver=!!data.gameOver;state=data.state;
+ abilityReadyTurn=data.abilityReadyTurn||1;achievements=new Set(data.achievements||[]);
+ objectiveState=data.objectiveState||{builds:0,conquests:0,treaties:0,spies:0};researched=new Set(data.researched||[]);
+ $("setup").classList.add("hidden");$("game").classList.remove("hidden");
+ $("campaignTitle").textContent=currentCampaign.title+" — "+team.empire.name;
+ $("teamLine").textContent=`Culture: ${team.culture.name} · Politics: ${team.politics.name} · Economy: ${team.economy.name}`;
+ $("bonuses").innerHTML=Object.entries(bonuses()).filter(([k,v])=>v>0).map(([k,v])=>`<li><b>${k[0].toUpperCase()+k.slice(1)} +${v}</b></li>`).join("");
+ render();switchAtlas(true);renderLog();
+ say("Saved campaign restored."); 
+}
+$("saveGame").addEventListener("click",()=>saveGame(false));
+$("loadGame").addEventListener("click",loadGame);
+$("moveArmy").addEventListener("click",()=>{
+ const target=here(),source=tile(Number($("moveSource").value));
+ if(!source||target.owner!=="you"||source.owner!=="you"||!source.neighbors.includes(target.id)||source.troops<=2||actions<1||gameOver)return;
+ const moved=Math.max(1,Math.floor(source.troops/2));
+ syncArmy(source);syncArmy(target);
+ const quota=Object.keys(source.units).map(u=>({u,exact:moved*source.units[u]/source.troops}));
+ quota.forEach(q=>q.n=Math.floor(q.exact));
+ let remaining=moved-quota.reduce((n,q)=>n+q.n,0);
+ quota.sort((a,b)=>(b.exact-b.n)-(a.exact-a.n));
+ for(const q of quota){if(remaining>0&&q.n<source.units[q.u]){q.n++;remaining--;}source.units[q.u]-=q.n;target.units[q.u]+=q.n;}
+ source.troops-=moved;target.troops+=moved;
+ startOrders();reportOrder("move",source,target,`Marched ${moved} troops: ${source.name} → ${target.name}`,"you");
+ actions--;render();say(`Moved ${moved} troops from ${source.name} to ${target.name}.`);saveGame(true);
+});
+
+
+function award(name,desc){if(achievements.has(name))return;achievements.add(name);say(`🏆 Achievement unlocked: ${name} — ${desc}`)}
+function renderProgress(){
+ if(!$("objectives")||!$("achievements"))return;
+ const target=Math.ceil(world.length*.6), owned=count("you");
+ const objectives=[
+  [`Expand the realm`,`${owned}/${target} territories`,owned>=target],
+  [`Develop the heartland`,`${objectiveState.builds}/3 buildings built`,objectiveState.builds>=3],
+  [`Master diplomacy`,`${objectiveState.treaties}/1 treaty or alliance`,objectiveState.treaties>=1],
+  [`Know your rivals`,`${objectiveState.spies}/1 intelligence operation`,objectiveState.spies>=1]
+ ];
+ $("objectives").innerHTML=objectives.map(o=>`<div class="objective ${o[2]?"complete":""}"><span>${o[2]?"✓":"○"} ${o[0]}</span><small>${o[1]}</small></div>`).join("");
+ $("achievements").innerHTML=achievements.size?[...achievements].map(a=>`<span class="badge">🏆 ${a}</span>`).join(""):"No achievements yet — your legend starts here.";
+ if(owned>=target)award("Realm Builder","control 60% of the campaign map");
+ if(objectiveState.builds>=3)award("Master Builder","construct three improvements");
+ if(objectiveState.treaties>=1)award("Diplomatic Hand","secure a pact or alliance");
+ if(objectiveState.spies>=1)award("Eyes Everywhere","complete an intelligence operation");
+ if(count("ai")===0||count("league")===0)award("Rival Breaker","eliminate one rival faction");
+}
+
+function factionName(id){return id==="ai"?currentCampaign.ai:"Eastern League"}
+function aiMood(owner){let n=count(owner),troops=totalTroops(owner),us=totalTroops("you");if(pacts.has(owner))return "treaty active";if(n>count("you")&&troops>us)return "confident and expansion-minded";if(troops<us*.65)return "cautious; likely to reinforce";return "watchful; testing border weaknesses"}
+function build(kind){let t=here(),cost={farm:25,market:35,barracks:40,culture:30}[kind];if(gameOver||t.owner!=="you"||t[kind]>0||state.gold<cost)return;state.gold-=cost;t[kind]=1;t.buildings.push({farm:"Farm",market:"Market",barracks:"Barracks",culture:"Cultural Center"}[kind]);objectiveState.builds++;render();say(`${t.buildings[t.buildings.length-1]} built in ${t.name}.`)}
+document.querySelectorAll("[data-build]").forEach(b=>b.addEventListener("click",()=>build(b.dataset.build)));
+$("reinforce").onclick=()=>{let t=here(),unit=$sel("unitType"),general=generals[$sel("generalSelect")],cost=general.name==="General Quartermaster"?15:20;if(t.owner!=="you"||state.gold<cost||state.manpower<2||actions<1||gameOver)return;state.gold-=cost;state.manpower-=2;t.units[unit]++;t.troops++;actions--;syncArmy(t);startOrders();reportOrder("recruit",null,t,`Recruited 1 ${unit} at ${t.name}`,"you");render();say(`Recruited 1 ${unit} in ${t.name} for ${cost} gold. Army strength: ${t.troops}.`)}
+function adjacentSource(target){return world.filter(x=>x.owner==="you"&&x.neighbors.includes(target.id)&&x.troops>1).sort((a,b)=>b.troops-a.troops)[0]}
+$("assignGeneral").onclick=()=>{let t=here(),id=$sel("generalSelect");if(gameOver||t.owner!=="you"||actions<1)return;world.forEach(x=>{if(x.generalId===id)x.generalId=null});t.generalId=id;actions--;render();say(`${generals[id].name} assigned to ${t.name}. Assignment uses 1 command action.`)};
+$("fortifyTerritory").onclick=()=>{let t=here();if(gameOver||t.owner!=="you"||actions<1||state.gold<30||(t.fort||0)>=3)return;state.gold-=30;t.fort=(t.fort||0)+1;actions--;if(!t.buildings.includes("Fortifications"))t.buildings.push("Fortifications");startOrders();reportOrder("fortify",null,t,`Fort level ${t.fort}: ${t.name}`,"you");render();say(`${t.name} fortification increased to level ${t.fort}. Defense improves by ${t.fort+1} before terrain and general bonuses.`)};
+$("attack").onclick=()=>{let t=here(),s=adjacentSource(t);if(t.owner==="you"||actions<1||gameOver)return;if(!s){say("No adjacent friendly army can attack this territory.");return}syncArmy(s);syncArmy(t);let b=bonuses(),tactic=$sel("tactic"),general=generals[s.generalId||$sel("generalSelect")],defGeneral=t.generalId?generals[t.generalId]:null;const cavalryBonus=Math.min(3,s.units.cavalry),archerBonus=Math.min(2,Math.floor(s.units.archers/2));let terrainAtk=terrainAttack(s.terrain,s.units),atkRoll=1+Math.floor(Math.random()*6),defRoll=1+Math.floor(Math.random()*6);let atk=s.troops-1+Math.floor(b.strategy/3)+Math.floor(b.command/4)+cavalryBonus+archerBonus+general.attack+terrainAtk+(researched.has("metallurgy")?2:0)+atkRoll;let def=t.troops+terrainDefense(t.terrain)+(t.fort||0)*2+(defGeneral?defGeneral.defense:0)+(researched.has("war_colleges")?1:0)+Math.floor(b.defense/3)+defRoll;if(t.units.archers>=2)def+=1;if(tactic==="blitz"){atk+=3;def+=1}else if(tactic==="ambush")atk+=Math.floor(b.strategy/2)+1;else if(tactic==="fortify")def+=2;actions--;loseUnit(s,$sel("unitType"));if(atk>def){let losses=Math.min(Math.max(1,Math.floor((def/Math.max(1,atk))*s.troops)),Math.max(0,t.troops-1));for(let i=0;i<losses;i++)loseUnit(t,"infantry");t.owner="you";t.troops=Math.max(1,Math.floor((atk-def+Math.max(1,s.troops))/2));t.units={infantry:t.troops,cavalry:0,archers:0};t.fort=0;t.generalId=null;objectiveState.conquests++;if(objectiveState.conquests===1)award("First Conquest","capture your first territory");say(`VICTORY at ${t.name}! ${general.name} led the attack. Roll ${atkRoll} vs ${defRoll}; combat scores ${atk}–${def}. Captured with ${t.troops} troops.`)}else{loseUnit(t,"infantry");say(`Attack repelled at ${t.name}. ${general.name}: roll ${atkRoll} (score ${atk}) vs defense roll ${defRoll} (score ${def}). Fortifications and terrain matter; consider more troops or another tactic.`)}syncArmy(s);syncArmy(t);startOrders();reportOrder(atk>def?"capture":"hold",s,t,`${s.name} → ${t.name}: ${atk>def?"captured":"attack repelled"}`,"you");render();checkEnd()};
+$("generalSelect").addEventListener("change",render);
+$("pact").onclick=()=>{let id=$sel("diplomat");if(state.influence<10||pacts.has(id)||alliances.has(id))return;let b=bonuses(),trust=(b.diplomacy+count("you")-count(id));if(trust<0&&Math.random()<.55){state.influence-=5;neutrality.add(id);say(`${factionName(id)} rejected the pact. The failed summit cost 5 influence.`)}else{state.influence-=10;pacts.add(id);neutrality.delete(id);pactTurns[id]=3;objectiveState.treaties++;award("Diplomatic Hand","secure a pact or alliance");say(`${factionName(id)} accepted a 3-turn non-aggression pact.`)}render()};
+let pactTurns={};
+$("trade").onclick=()=>{if(state.gold<15)return;state.gold-=15;state.influence+=10;render();say("Trade completed: 15 gold converted into 10 influence.")};
+
+$("alliance").onclick=()=>{let id=$sel("diplomat");if(state.influence<15||alliances.has(id)||pacts.has(id))return;let trust=bonuses().diplomacy+count("you")-count(id);if(trust<0&&Math.random()<.35){state.influence-=7;neutrality.add(id);say(`${factionName(id)} refused the alliance. Your envoys return with damaged relations.`)}else{state.influence-=15;alliances.add(id);pactTurns[id]=4;neutrality.delete(id);objectiveState.treaties++;award("Diplomatic Hand","secure a pact or alliance");say(`Alliance formed with ${factionName(id)} for four turns. They will not attack you while it holds.`)}render()};
+$("spy").onclick=()=>{if(state.intelligence<5)return;let id=$sel("diplomat");state.intelligence-=5;objectiveState.spies++;let holdings=world.filter(t=>t.owner===id);let troops=holdings.reduce((n,t)=>n+t.troops,0);say(`Intelligence report: ${factionName(id)} controls ${holdings.length} territories and fields ${troops} troops. Border positions: ${holdings.slice(0,4).map(t=>t.name+" ("+t.troops+")").join(", ")||"none"}.`);award("Eyes Everywhere","complete an intelligence operation");render()};
+$("councilAbility").onclick=()=>{if(turnNo<abilityReadyTurn||gameOver)return;let b=bonuses(),t=here();let result="";
+ if(team.politics.id==="sun"){state.intelligence+=8;state.influence+=5;result="Sun Tzu doctrine: gain intelligence and influence from superior reconnaissance."}
+ else if(team.politics.id==="napoleon"){world.filter(x=>x.owner==="you").forEach(x=>{if(x.neighbors.some(id=>tile(id).owner!=="you"))x.troops+=1});result="Napoleonic mobilization: border armies receive one troop each."}
+ else if(team.politics.id==="mansa"){state.gold+=35;state.food+=15;result="Golden caravan: trade networks deliver gold and food."}
+ else if(team.politics.id==="obama"||team.politics.id==="bill"||team.politics.id==="hillary"){state.influence+=18;state.intelligence+=4;result="Coalition summit: gain influence and intelligence."}
+ else if(b.economy>=b.command&&b.economy>=b.diplomacy){state.gold+=25+Math.floor(b.economy*2);state.food+=10;result="Economic surge: the council generates bonus gold and food."}
+ else if(b.diplomacy>=b.command){state.influence+=15;state.intelligence+=5;result="Diplomatic summit: gain influence and intelligence."}
+ else if(t.owner==="you"){t.troops+=2+Math.floor((b.command+b.strategy)/3);t.fort=1;result=`War council: reinforce ${t.name} and fortify its defenses.`}
+ else {state.influence+=10;state.intelligence+=5;result="Cultural mobilization: gain influence and intelligence."}
+ abilityReadyTurn=turnNo+3;render();say(`${team.politics.name} activates the council ability. ${result} Recharges in three turns.`)};
+
+$("tribute").onclick=()=>{let id=$sel("diplomat");if(count("you")<count(id)||neutrality.has(id)){say("Your position is not strong enough, or relations are too strained.");return}let amount=8+Math.floor(Math.random()*13);state.gold+=amount;neutrality.add(id);render();say(`${factionName(id)} paid ${amount} gold in tribute; relations are now tense.`)};
+$("breakPact").onclick=()=>{let id=$sel("diplomat");if(!pacts.has(id)&&!alliances.has(id))return;pacts.delete(id);alliances.delete(id);delete pactTurns[id];neutrality.add(id);render();say(`You broke the agreement with ${factionName(id)}. Trust is damaged and future diplomacy may be harder.`)};
+$("diplomat").addEventListener("change",render);
+function checkEnd(){if(count("ai")===0&&count("league")===0&&count("neutral")===0){gameOver=true;render();award("World Unifier","control every territory");say("VICTORY! You unified the campaign map.");return true}if(count("you")===0){gameOver=true;render();say("DEFEAT. Your empire has fallen. Start a new campaign to try another strategy.");return true}return false}
+function aiTurn(owner){if(pacts.has(owner)||alliances.has(owner))return;let owned=world.filter(t=>t.owner===owner);if(!owned.length)return;
+ // Smarter rival AI: reinforce threatened borders, invest when rich, then choose attacks by favorable odds.
+ let threatened=owned.filter(t=>t.neighbors.some(id=>tile(id).owner==="you"||tile(id).owner==="league"&&owner==="ai"||tile(id).owner==="ai"&&owner==="league"));
+ let richest=owned.slice().sort((a,b)=>b.troops-a.troops)[0];
+ if(threatened.length&&Math.random()<.8){let weak=threatened.sort((a,b)=>a.troops-b.troops)[0];weak.troops+=1+Math.floor(Math.random()*2);syncArmy(weak)}
+ if(turnNo%3===0&&owned.length>=3&&Math.random()<.7){let target=owned.filter(t=>!t.market).sort((a,b)=>a.troops-b.troops)[0];if(target){target.market=1;target.buildings.push("Market");}}
+ if(turnNo%2===0&&Math.random()<.35){let border=owned.filter(t=>t.neighbors.some(id=>tile(id)?.owner==="you")&&(t.fort||0)<2).sort((a,b)=>a.troops-b.troops)[0];if(border){border.fort=(border.fort||0)+1;if(!border.buildings.includes("Fortifications"))border.buildings.push("Fortifications");say(`${factionName(owner)} reinforced defenses at ${border.name}.`);}}
+ let targets=world.filter(t=>t.owner!==owner&&t.owner!=="neutral"&&t.neighbors.some(id=>tile(id).owner===owner));
+ let neutrals=world.filter(t=>t.owner==="neutral"&&t.neighbors.some(id=>tile(id).owner===owner));
+ let options=[...targets,...neutrals].map(t=>({t,s:owned.filter(s=>s.neighbors.includes(t.id)&&s.troops>1).sort((a,b)=>b.troops-a.troops)[0]})).filter(x=>x.s);
+ options.sort((a,b)=>((b.s.troops-1)-(b.t.troops+1))-((a.s.troops-1)-(a.t.troops+1)));
+ let pick=options[0];if(pick&&pick.s.troops>=pick.t.troops+2&&Math.random()<.72){syncArmy(pick.s);syncArmy(pick.t);let atk=pick.s.troops-1+Math.min(3,pick.s.units.cavalry)+Math.floor(Math.random()*4),def=pick.t.troops+terrainDefense(pick.t.terrain)+(pick.t.fort||0)*2+(pick.t.generalId?generals[pick.t.generalId].defense:0)+Math.floor(Math.random()*4);pick.s.troops=Math.max(1,pick.s.troops-1);syncArmy(pick.s);if(atk>def){pick.t.owner=owner;pick.t.troops=Math.max(1,Math.floor((atk-def+pick.s.troops)/2));pick.t.units={infantry:pick.t.troops,cavalry:0,archers:0};pick.t.fort=0;pick.t.generalId=null;reportOrder("capture",pick.s,pick.t,`${factionName(owner)} captured ${pick.t.name}`,owner);say(`${factionName(owner)} captured ${pick.t.name} after probing the border.`)}else{loseUnit(pick.t,"infantry");syncArmy(pick.t);reportOrder("hold",pick.s,pick.t,`${factionName(owner)} stalled at ${pick.t.name}`,owner);say(`${factionName(owner)}'s attack stalled at ${pick.t.name}.`)}}
+}
+$("endTurn").onclick=()=>{if(gameOver)return;let inc=income();state.gold+=inc.gold;state.food+=inc.food;state.manpower+=inc.manpower;state.influence+=inc.influence;state.intelligence+=inc.intelligence;state.food=Math.max(0,state.food-count("you")*(researched.has("logistics")?1:2));if(state.food===0){world.filter(t=>t.owner==="you").forEach(t=>t.troops=Math.max(1,t.troops-1));say("Food shortage: your garrisons lose strength due to supply pressure.")}Object.keys(pactTurns).forEach(id=>{pactTurns[id]--;if(pactTurns[id]<=0){delete pactTurns[id];pacts.delete(id);alliances.delete(id);say(`Agreement with ${factionName(id)} expired.`)}});startOrders();aiTurn("ai");aiTurn("league");if(!actionDirector.events.length&&actionDirector.archived.length){$("actionBrief").textContent="No rival attacks this turn. Replay shows the previous action.";}turnNo++;actions=Math.min(6,3+Math.floor((count("you")-3)/3));render();say(`Income collected: +${inc.gold} gold, +${inc.food} food, +${inc.manpower} manpower, +${inc.influence} influence. ${actions} command actions available.`);checkEnd();saveGame(true)};
+function hasSave(){try{return !!localStorage.getItem("waysToConcurSave")}catch(_){return false}}
+$("resumeSetup").onclick=()=>{loadGame();$("saveHint").textContent=$("setup").classList.contains("hidden")?"":"No compatible save found in this browser."};
+$("launch").onclick=()=>{if(!hasSave()||confirm("Starting a new campaign replaces this browser’s saved campaign. Continue?"))launch()};$("changeTeam").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden")};
+
+const atlasView={show:false,a:-.26,zoom:1,overhead:false,routes:false};
+const topo={
+ plains:['#799168','#526747',.17],forest:['#4d7c64','#315443',.25],
+ mountains:['#71859b','#47576b',.36],coast:['#58958c','#315a61',.17],
+ riverlands:['#658565','#355952',.19],desert:['#b27b50','#7b5439',.21]
+};
+const flagColors={you:'#9ce5f4',ai:'#f6a493',league:'#dfa9f5',neutral:'#f5d88c'};
+const esc3=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function boardProjection(count,ang,zoom){
+ const cs=Math.cos(ang), sn=Math.sin(ang);
+ const cols=Math.ceil(Math.sqrt(count)), rows=Math.ceil(count/cols), stepX=2.01, stepY=2.15;
+ const scale=zoom*Math.min(815/Math.hypot(cols*stepX,rows*stepY)*1.16,84);
+ const origin=[(cols-1)*stepX/2+.16,(rows-1)*stepY/2];
+ const grid=i=>[(i%cols)*stepX+((Math.floor(i/cols)&1)?.32:0)-origin[0],Math.floor(i/cols)*stepY-origin[1]];
+ const point=(x,y,z=0)=>{
+  const across=cs*x-sn*y, deep=sn*x+cs*y;
+  return [460+scale*across,320+scale*(deep*(atlasView.overhead?.91:.64)-z*(atlasView.overhead?.25:.77)),deep];
+ };
+ return {point,grid,scale};
+}
+function tableLand(list,projection){
+ const coords=list.map((_,i)=>projection.grid(i));
+ const xx=coords.map(c=>c[0]),yy=coords.map(c=>c[1]);
+ const l=Math.min(...xx)-1.09, r=Math.max(...xx)+1.09, n=Math.min(...yy)-1.13, s=Math.max(...yy)+1.13;
+ const rim=[[l+.75,n+.08],[l+(r-l)*.36,n-.15],[r-.93,n+.14],[r+.10,n+.88],[r+.13,s-.74],[r-.83,s+.08],[l+(r-l)*.38,s+.23],[l+.52,s-.04],[l-.12,s-1.02],[l-.11,n+1.02]];
+ function clip(poly,A,B){
+  const dx=B[0]-A[0],dy=B[1]-A[1],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
+  const dist=p=>(p[0]-mx)*dx+(p[1]-my)*dy;
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+   const u=poly[i],v=poly[(i+1)%poly.length],a=dist(u),b=dist(v);
+   if(a<=1e-8)out.push(u);
+   if((a>1e-8)!==(b>1e-8)){
+    const k=a/(a-b);
+    out.push([u[0]+k*(v[0]-u[0]),u[1]+k*(v[1]-u[1])]);
+   }
+  }
+  return out;
+ }
+ return {coords,rim,cells:coords.map((a,i)=>coords.reduce((p,b,k)=>i===k?p:clip(p,a,b),rim))};
+}
+function boardSvg(list,selected,angle,zoom){
+ if(!list.length)return '';
+ const P=boardProjection(list.length,angle,zoom), {coords,rim,cells}=tableLand(list,P);
+ const palette={you:['#284d69','#a2d9f5'],ai:['#663739','#f4ac99'],league:['#4d3b61','#e0b3f5'],neutral:['#605540','#f2d28d']};
+ const symbols={plains:'<path d="M-16 6Q-8-7 0 6Q8-2 17 6M-12 10Q-5 2 2 10H17"/>',forest:'<path d="M-15 8l7-16 7 16zM-3 8l8-22 8 22zM8 8l6-12 6 12z"/>',mountains:'<path d="M-17 8L-6-9 2 2 9-13 21 8Z M-9-4l3 3 3-3 M6-8l3 4 3-4"/>',coast:'<path d="M-20-5q6-6 13 0t13 0t13 0M-20 3q6-6 13 0t13 0t13 0M-20 11q6-6 13 0t13 0t13 0"/>',riverlands:'<path d="M-4-14Q14-10 3-3T-3 15M3-14Q20-11 8-2T4 15"/>',desert:'<circle cx="8" cy="-7" r="5"/><path d="M-19 10q9-13 18-6t19 1M-17 13q7-7 15-4t19 0"/>'};
+ const toScreen=(p,z=.22)=>P.point(p[0],p[1],z);
+ const raw=pts=>pts.map(p=>p.slice(0,2).map(n=>n.toFixed(2)).join(',')).join(' ');
+ const polygon=(p,f,s='none',w=1)=>'<polygon points="'+raw(p)+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+ const selectedLand=list.find(t=>t.id===selected);
+ const neighbors=new Set(selectedLand?.neighbors||[]);
+ const ids=new Map(list.map((t,i)=>[t.id,i]));
+ const full=atlasView.routes;
+ let routes='',seen=new Set();
+ for(const [i,t] of list.entries())for(const n of t.neighbors){
+  const k=ids.get(n); if(k===undefined)continue;
+  const key=[t.id,n].sort((a,b)=>a-b).join(':');
+  if(seen.has(key))continue;seen.add(key);
+  const active=(t.id===selected&&neighbors.has(n))||(n===selected&&neighbors.has(t.id));
+  if(!full&&!active)continue;
+  const a=toScreen(coords[i],.225),b=toScreen(coords[k],.225);
+  routes+='<path d="M'+a[0]+' '+a[1]+'L'+b[0]+' '+b[1]+'" fill="none" stroke="'+(active?'#ffe095':'#d7d9c3')+'" stroke-width="'+(active?2.8:1.2)+'" stroke-dasharray="5 5" opacity="'+(active?.95:.48)+'"/>';
+ }
+ const coastTop=rim.map(p=>toScreen(p));const coastBase=rim.map(p=>toScreen(p,-.08));
+ let land='<g opacity=".47" transform="translate(0 12)">'+polygon(coastBase,'#081117','#0c181b',8)+'</g><g>'+polygon(coastBase,'#252018','#917450',2);
+ for(let i=0;i<rim.length;i++)land+=polygon([coastBase[i],coastBase[(i+1)%rim.length],coastTop[(i+1)%rim.length],coastTop[i]],'#4a3628','#a5825b',1);
+ land+=polygon(coastTop,'#242e32','#e1b985',2)+'</g>';
+ const fs=Math.max(10,Math.min(16,P.scale*.19));
+ let regions='',badges='';
+ list.forEach((t,i)=>{
+  const [faction,tint]=palette[t.owner]||palette.neutral, use=t.id===selected;
+  const p=cells[i].map(c=>toScreen(c));
+  const marker=toScreen(coords[i]);
+  regions+='<g data-land="'+t.id+'" aria-label="'+esc3(t.name)+'">'+polygon(p,faction,use?'#fff0b0':'#c5a37f',use?3:1.3)+polygon(p,'url(#paperGrain)')+'</g>';
+  const [x,y]=marker; const size=Math.max(.64,Math.min(1,P.scale/76));
+  const terrain= t.terrain==='mountains'||t.terrain==='forest' ? '#d7e7d0' : '#d8dcbd';
+  const troop = '<ellipse cx="0" cy="8" rx="13" ry="5" fill="#14191d" opacity=".75"/><path d="M-10 6Q-8-2-4-4L-4-9Q-4-14 0-14Q4-14 4-9L4-4Q8-2 10 6Q9 11 0 11Q-9 11-10 6Z" fill="'+tint+'" stroke="#151c24" stroke-width="1.6"/><path d="M-7 6Q0 9 7 6" fill="none" stroke="#27343e" stroke-opacity=".5"/>';
+  const tag=(t.fort>0?'<path d="M-6 0v-12h3v3h2v-3h2v3h2v-3h3V0Z" fill="#f1d090" stroke="#342c28" stroke-width="1"/>':'');
+  let mark='<g transform="translate('+(x-14*size)+' '+(y-16*size)+') scale('+size+')">'+troop+'<rect x="13" y="-10" width="25" height="20" rx="6" fill="#15232a" stroke="'+tint+'" stroke-width="1.4"/><text x="25.5" y="4.5" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif" font-weight="800" fill="#f9f3e3">'+t.troops+'</text></g>';
+  mark+='<g transform="translate('+(x-35*size)+' '+(y-13*size)+') scale('+(size*.55)+')" fill="none" stroke="'+terrain+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+(symbols[t.terrain]||symbols.plains)+'</g>';
+  if(tag)mark+='<g transform="translate('+(x+33*size)+' '+(y-9*size)+')">'+tag+'</g>';
+  mark+='<text x="'+x+'" y="'+(y+fs*.77)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#fff3d5" stroke="#18222a" stroke-width="3" paint-order="stroke" font-family="system-ui,sans-serif">'+esc3(t.name)+'</text>';
+  badges+='<g pointer-events="none">'+mark+'</g>';
+ });
+ if(selectedLand){const sp=cells[ids.get(selected)].map(c=>toScreen(c));badges+=polygon(sp,'none','#fff0aa',2.9).replace('<polygon','<polygon pointer-events="none"');}
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" role="img" aria-label="3D tabletop campaign map. Use the territory selector for keyboard access."><defs><radialGradient id="tableSea"><stop stop-color="#285258"/><stop offset="1" stop-color="#112832"/></radialGradient><pattern id="tableChart" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#aecad1" stroke-opacity=".12"/></pattern><pattern id="paperGrain" width="13" height="11" patternUnits="userSpaceOnUse"><path d="M1 3h2m5 5h3" stroke="#fff5de" stroke-opacity=".11"/></pattern><filter id="reliefShadow" x="-25%" y="-25%" width="170%" height="175%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#081218" flood-opacity=".74"/></filter></defs><rect width="920" height="640" fill="#291e17"/><rect x="7" y="7" width="906" height="620" rx="14" fill="#a87952"/><rect x="11" y="11" width="898" height="610" rx="12" fill="url(#tableSea)"/><rect x="15" y="15" width="890" height="602" rx="10" fill="url(#tableChart)" stroke="#b58f72" stroke-width="1"/><text x="28" y="44" fill="#f6dcab" font-size="15" letter-spacing="3" font-family="Georgia,serif">WAYS TO CONCUR / COMMAND TABLE</text><g transform="translate(852,73)" fill="none" stroke="#e0c18a"><circle r="24" opacity=".56"/><path d="M0-23L5-5 24 0 5 5 0 23-5 5-24 0-5-5Z"/><path d="M0-23L5-5 0 0Z" fill="#e0c18a"/></g>'+land+regions+'<g pointer-events="none">'+routes+'</g>'+badges+'<text x="28" y="604" fill="#ebd2a5" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">'+list.length+' TERRITORIES  •  DASHED LINES SHOW PLAYABLE ROUTES</text></svg>';
+}
+
+function atlasChoose(id){
+ const territory=world.find(t=>t.id===Number(id));
+ if(!territory)return;
+ chosen=territory.id;
+ render();
+}
+function refreshAtlas(){
+ if(!atlasView.show||!world.length)return;
+ $('atlasSvg').innerHTML=ordersOverlay(boardSvg(world,chosen,atlasView.a,atlasView.zoom),world,atlasView.a,atlasView.zoom);
+ const key=world.map(t=>t.id+':'+t.name).join('|');
+ const picker=$('atlasPicker');
+ if(picker.getAttribute('data-roster')!==key){
+  picker.setAttribute('data-roster',key);
+  picker.innerHTML=world.map(t=>'<option value="'+t.id+'">'+esc3(t.name)+'</option>').join('');
+ }
+ picker.value=String(chosen);
+ const land=here(), owner=land.owner==='you'?'Your empire':land.owner==='ai'?currentCampaign.ai:land.owner==='league'?'Eastern League':'Unclaimed';
+ $('atlasDetails').textContent=land.name;
+ const cards=[['Faction',owner],['Terrain',land.terrain],['Total troops',land.troops],['Unit mix',`${land.units.infantry} infantry · ${land.units.cavalry} cavalry · ${land.units.archers} archers`],['Fort and general',`Level ${land.fort||0} · ${generalName(land.generalId)}`],['Buildings',land.buildings.join(', ')||'None']];
+ $('atlasMulti').innerHTML=cards.map(([k,v])=>'<div><b>'+esc3(k)+'</b>'+esc3(v)+'</div>').join('');
+ $('atlasLinks').innerHTML=land.neighbors.map(n=>tile(n)).filter(Boolean).map(t=>'<button class="alt" data-open-land="'+t.id+'">'+esc3(t.name)+'</button>').join('');
+
+}
+function switchAtlas(show){
+ atlasView.show=show;
+ $('map').hidden=show;
+ $('atlas3d').hidden=!show;
+ $('flatBoard').setAttribute('aria-pressed',String(!show));
+ $('reliefBoard').setAttribute('aria-pressed',String(show));
+ refreshAtlas();
+}
+$('flatBoard').onclick=()=>switchAtlas(false);
+$('reliefBoard').onclick=()=>switchAtlas(true);
+$('atlasPicker').onchange=e=>atlasChoose(e.target.value);
+$('atlasSvg').onclick=e=>{const t=e.target.closest('[data-land]'); if(t)atlasChoose(t.getAttribute('data-land'));};
+$('orbitLeft').onclick=()=>{atlasView.a-=Math.PI/6;refreshAtlas();};
+$('orbitRight').onclick=()=>{atlasView.a+=Math.PI/6;refreshAtlas();};
+$('atlasZoomIn').onclick=()=>{atlasView.zoom=Math.min(1.65,atlasView.zoom+.15);refreshAtlas();};
+$('atlasZoomOut').onclick=()=>{atlasView.zoom=Math.max(.65,atlasView.zoom-.15);refreshAtlas();};
+$('atlasReset').onclick=()=>{atlasView.a=-.26;atlasView.zoom=1;atlasView.overhead=false;atlasView.routes=false;$('atlasOverhead').setAttribute('aria-pressed','false');$('atlasAllRoutes').setAttribute('aria-pressed','false');refreshAtlas();};
+$('atlasOverhead').onclick=()=>{atlasView.overhead=!atlasView.overhead;$('atlasOverhead').setAttribute('aria-pressed',String(atlasView.overhead));refreshAtlas();};
+$('atlasAllRoutes').onclick=()=>{atlasView.routes=!atlasView.routes;$('atlasAllRoutes').setAttribute('aria-pressed',String(atlasView.routes));refreshAtlas();};
+$('atlasLinks').onclick=e=>{const b=e.target.closest('[data-open-land]');if(b)atlasChoose(b.getAttribute('data-open-land'));};
+
+const dispatchBook={
+ frontier:['The Road to Sunspire','A pact kept the frontier quiet for a generation. Now travelers report competing banners on the roads beyond Sunspire. Your council must decide whether to hold the passes, bargain for time, or stake its claim before the frontier closes.','Fortify a border or shift troops between friendly territories before committing to a fight.'],
+ rome:['The Sea Between Rivals','The ports of the inland sea bind merchants and armies to the same routes. Latium’s council must keep the coast open while leagues across the water consolidate their power.','Inspect the coastal connections before expanding.'],
+ mali:['The Caravans of Niani','The next caravan will carry more than gold: it will tell every neighboring city which roads your council can keep open. Hold the trade routes without stretching the realm too thin.','Use markets or diplomacy to support your next move.'],
+ mongol:['Across the Open Steppe','Riders return to Steppe Camp with news of rival forts. The council has a choice: consolidate the camps or cross the open country before the border kingdoms can regroup.','Compare troop strength and routes before moving out.'],
+ modern:['A Fragile Coalition','The first reports from Pacific Hub describe rival councils stockpiling supplies. An agreement could buy your engineers time, but every idle turn gives a rival room to prepare.','Build up resources or propose a pact before opening a second front.'],
+ living:['A World in Motion','Old rivals adapt as your borders shift. Your council’s first decisions will determine which regions see a trading partner and which see a threat.','Inspect your neighbors and choose one priority for the opening turns.'],
+ empires:['Rise of the Empires','Thirty territories compete for command of a world stitched together by contested roads. Your council cannot cover every border at once; the first question is which front deserves its attention.','Use the 3D board to find one defensible route connecting your territories.']
+};
+const actionDirector={events:[],archived:[],motion:true};
+if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)actionDirector.motion=false;
+function clearDispatch(){
+ actionDirector.events=[];actionDirector.archived=[];
+ $('actionBrief').textContent='No troop actions yet.';
+ $('replayOrders').disabled=true;
+}
+function reportOrder(kind,src,dst,message,owner){
+ actionDirector.events.push({kind,src:src?.id??null,dst:dst.id,message,owner:owner||dst.owner}); 
+ actionDirector.events=actionDirector.events.slice(-3);
+ actionDirector.archived=actionDirector.events.slice();
+ $('actionBrief').textContent=actionDirector.events.map(e=>e.message).join(' · ');
+ $('replayOrders').disabled=false;
+}
+function startOrders(){actionDirector.events=[];}
+function briefing(){
+ if(!currentCampaign||!world.length)return;
+ const [title,intro,tip]=dispatchBook[$sel('campaign')]||dispatchBook.frontier;
+ let phase='Chapter I / First orders',copy=intro;
+ if(gameOver){phase='Epilogue / Final report';copy=count('you')===0?'Your final banner has fallen. Read the campaign log and decide which border you would defend differently next time.':'Your council closes the campaign. Read the log for the decisions that shaped the result.';}
+ else if(turnNo>=6){phase='Chapter III / A turning point';copy='The opening moves are over. Scouts now report '+count('you')+' territories under your banner and '+count('neutral')+' still unclaimed. Choose where to hold, and where to press.';}
+ else if(turnNo>=3){phase='Chapter II / The border stirs';copy='Word has reached the council: rival banners are moving. Keep a reserve within reach and watch which roads your troops can actually travel.';}
+ $('dispatchPhase').textContent=phase+' · Turn '+turnNo;
+ $('dispatchTitle').textContent=title;
+ $('dispatchText').textContent=copy;
+ $('dispatchTip').textContent=gameOver?'':tip;
+ $('sunEnter').hidden=!canSun();
+}
+function ordersOverlay(svg,list,angle,zoom){
+ if(!actionDirector.events.length)return svg;
+ const P=boardProjection(list.length,angle,zoom);
+ const pos=id=>{
+  const i=list.findIndex(t=>t.id===id);
+  return i<0?null:P.point(...P.grid(i),(topo[list[i].terrain]||topo.plains)[2]+.12);
+ };
+ let out='<g class="order-effects" pointer-events="none" aria-hidden="true">';
+ actionDirector.events.forEach((e,i)=>{
+  const b=pos(e.dst),a=pos(e.src),col=e.kind==='hold'?'#ffad98':e.kind==='capture'?'#ffe28f':flagColors[e.owner]||'#fff0ab';
+  if(!b)return;
+  const [x,y]=b;
+  if(a){
+   const dx=x-a[0],dy=y-a[1],len=Math.hypot(dx,dy);
+   const bend=Math.min(90,len*.24);
+   const midX=(a[0]+x)/2, midY=Math.max(44,(a[1]+y)/2-bend);
+   const route='M'+a[0]+','+a[1]+' Q'+midX+','+midY+' '+x+','+y;
+   const rel='M0,0 Q'+(midX-a[0])+','+(midY-a[1])+' '+dx+','+dy;
+   out+='<path d="'+route+'" stroke="#182026" stroke-width="9" stroke-linecap="round" fill="none"/><path d="'+route+'" stroke="'+col+'" stroke-width="4.4" stroke-dasharray="7 5" stroke-linecap="round" fill="none"/>';
+   if(actionDirector.motion){
+    out+='<g transform="translate('+a[0]+','+a[1]+')"><g><circle r="10" fill="'+col+'" stroke="#172026" stroke-width="2"/><circle r="3.3" cy="-3" fill="#15242a"/><path d="M-5 5Q-4 0 0 0T5 5Z" fill="#15242a"/><animateMotion path="'+rel+'" begin="'+i*.24+'s" dur="0.85s" fill="freeze"/></g></g>';
+   }
+  }
+  out+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="none" stroke="'+col+'" stroke-width="3.1">';
+  if(actionDirector.motion)out+='<animate attributeName="r" values="10;27;13" begin="'+(i*.24+(a?.85:0))+'s" dur=".6s" fill="freeze"/>';
+  out+='</circle>';
+ });
+ return svg.replace('</svg>',out+'</g></svg>');
+}
+$('replayOrders').onclick=()=>{actionDirector.events=actionDirector.archived.slice();switchAtlas(true);};
+$('toggleMotion').textContent='Motion: '+(actionDirector.motion?'On':'Off');
+$('toggleMotion').setAttribute('aria-pressed',String(actionDirector.motion));
+$('toggleMotion').onclick=()=>{actionDirector.motion=!actionDirector.motion;$('toggleMotion').textContent='Motion: '+(actionDirector.motion?'On':'Off');$('toggleMotion').setAttribute('aria-pressed',String(actionDirector.motion));refreshAtlas();};
+$('replayOrders').disabled=true;
+
+const padActions=[
+ ['up','Up'],['down','Down'],['left','Left'],['right','Right'],
+ ['accept','Select / A'],['back','Back / B'],['previous','Previous territory / LB'],
+ ['next','Next territory / RB'],['view','Switch map / Y'],['menu','Turn controls / Menu']
+];
+const padState={id:null,last:{},repeats:{},needsRelease:true,config:null,profiles:{},available:null};
+const padKey='waysToConcur.controllers.v1';
+try{
+ const p=JSON.parse(localStorage.getItem(padKey)||'{}');
+ if(p&&typeof p==='object'&&!Array.isArray(p))padState.profiles=p;
+}catch{}
+function axisButton(g,i,d,base=0,minimum=.52){return (Number(g.axes[i]||0)-base)*d>=minimum;}
+function buttonDown(g,i){const b=g.buttons[i];return Boolean(b&&(b.pressed||b.value>.6));}
+function bindingDown(g,b){
+ if(!b||!Number.isInteger(b.idx)||b.idx<0)return false;
+ if(b.type==='button'&&b.idx<g.buttons.length)return buttonDown(g,b.idx);
+ if(b.type==='axis'&&b.idx<g.axes.length&&[-1,1].includes(b.sign)&&Number.isFinite(b.rest))return axisButton(g,b.idx,b.sign,b.rest);
+ return false;
+}
+function controllerInput(g){
+ const profile=Object.hasOwn(padState.profiles,g.id)?padState.profiles[g.id]:null;
+ if(profile)return Object.fromEntries(padActions.map(([k])=>[k,bindingDown(g,profile[k])]));
+ if(g.mapping!=='standard')return {};
+ return {up:buttonDown(g,12)||axisButton(g,1,-1),down:buttonDown(g,13)||axisButton(g,1,1),
+ left:buttonDown(g,14)||axisButton(g,0,-1),right:buttonDown(g,15)||axisButton(g,0,1),
+ accept:buttonDown(g,0),back:buttonDown(g,1),previous:buttonDown(g,4),next:buttonDown(g,5),view:buttonDown(g,3),menu:buttonDown(g,9)};
+}
+function padStatus(v){const e=$('padStatus');if(e.textContent!==v)e.textContent=v;}
+function padGuide(v){$('padGuide').textContent=v;}
+function setupController(){
+ if(!padState.available){padGuide('Connect a controller and press one of its buttons first.');return;}
+ if(padState.config){padState.config=null;$('padMap').textContent='Map controller';$('padSkip').hidden=true;padGuide('Mapping canceled. Previous controls are unchanged.');padState.needsRelease=true;return;}
+ padState.config={id:padState.available.id,rest:[...padState.available.axes],step:0,waiting:true,mapping:{}};
+ $('padMap').textContent='Cancel mapping';$('padSkip').hidden=false;
+ padGuide('Let go of all buttons and center the sticks. Then press or move a control for Up.');
+}
+function mapStep(binding){
+ const info=padState.config;if(!info)return;
+ const field=padActions[info.step][0];
+ if(binding){
+  const used=Object.values(info.mapping).some(b=>b.type===binding.type&&b.idx===binding.idx&&(b.type==='button'||b.sign===binding.sign));
+  if(used){info.waiting=true;padGuide('That control is already assigned. Release it and try a different control for '+padActions[info.step][1]+'.');return;}
+  info.mapping[field]=binding;
+ }else if(info.step<6){padGuide('Assign '+padActions[info.step][1]+' before continuing. This is a required control.');return;}
+ info.step++;
+ if(info.step>=padActions.length){
+  Object.defineProperty(padState.profiles,info.id,{value:info.mapping,configurable:true,enumerable:true,writable:true});
+  let wasSaved=true;
+  try{localStorage.setItem(padKey,JSON.stringify(padState.profiles));}catch{wasSaved=false;}
+  padState.config=null;padState.needsRelease=true;$('padMap').textContent='Remap controller';$('padSkip').hidden=true;
+  padGuide(wasSaved?'Mapping saved in this browser.':'Mapping is ready for this session. Browser storage is unavailable.');
+  return;
+ }
+ info.waiting=true;
+ padGuide('Release the control, then press or move the next one for '+padActions[info.step][1]+(info.step>=6?' (optional).':'.'));
+}
+function captureInputs(g){
+ const info=padState.config;
+ if(!info||info.id!==g.id)return;
+ const pressed=Array.from(g.buttons).findIndex((b,i)=>buttonDown(g,i));
+ const swing=Array.from(g.axes,(a,i)=>({i,base:info.rest[i]||0,delta:a-(info.rest[i]||0)})).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))[0];
+ const strength=swing?Math.abs(swing.delta):0;
+ if(info.waiting){if(pressed<0&&strength<.30)info.waiting=false;return;}
+ if(pressed>=0){mapStep({type:'button',idx:pressed});return;}
+ if(swing&&strength>=.70)mapStep({type:'axis',idx:swing.i,sign:Math.sign(swing.delta),rest:swing.base});
+}
+function inCampaign(){return !$('game').classList.contains('hidden');}
+function padFocusable(){
+ return [...document.querySelectorAll('button:not([disabled]),select:not([disabled])')].filter(e=>e.getClientRects().length>0&&!e.closest('[hidden],.hidden,details:not([open])'));
+}
+function padFocus(el){
+ if(!el||el.disabled||!el.getClientRects().length)return;
+ const prev=document.querySelector('.pad-current');if(prev&&prev!==el)prev.classList.remove('pad-current');
+ el.classList.add('pad-current');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+}
+function stepFocus(step){
+ const all=padFocusable();
+ if(!all.length)return;
+ const i=all.indexOf(document.activeElement);
+ padFocus(i<0?(all.includes($('launch'))?$('launch'):all[0]):all[(i+step+all.length)%all.length]);
+}
+function padSelectStep(target,dir){
+ const start=target.selectedIndex;
+ let i=start;
+ while(i+dir>=0&&i+dir<target.options.length){i+=dir;if(!target.options[i].disabled)break;}
+ if(i!==start&&!target.options[i]?.disabled){target.selectedIndex=i;target.dispatchEvent(new Event('change',{bubbles:true}));}
+}
+function padCommand(key){
+ const el=document.activeElement;
+ if(key==='up'||key==='down'){stepFocus(key==='up'?-1:1);return;}
+ if(key==='left'||key==='right'){
+  if(el?.tagName==='SELECT'){padSelectStep(el,key==='right'?1:-1);return;}
+  stepFocus(key==='right'?1:-1);return;
+ }
+ if(key==='accept'){
+  if(el?.tagName==='BUTTON'&&padFocusable().includes(el)){el.click();return;}
+  if(el?.tagName==='SELECT'&&padFocusable().includes(el)){stepFocus(1);return;}
+  padFocus(inCampaign()?$('reliefBoard'):$('launch'));return;
+ }
+ if(key==='back'){padFocus(inCampaign()?$('reliefBoard'):$('campaign'));return;}
+ if(!inCampaign()||!world.length)return;
+ if(key==='previous'||key==='next'){
+  const i=world.findIndex(t=>t.id===chosen),n=(i+(key==='next'?1:world.length-1))%world.length;
+  atlasChoose(world[n].id);
+  if(atlasView.show&&document.activeElement?.closest('#atlasLinks'))padFocus($('atlasPicker'));
+  if(!atlasView.show&&document.activeElement?.closest('#map'))padFocus($('map').querySelector('.tile.selected'));
+  return;
+ }
+ if(key==='view'){switchAtlas(!atlasView.show);padFocus(atlasView.show?$('reliefBoard'):$('flatBoard'));return;}
+ if(key==='menu')padFocus($('endTurn'));
+}
+function runController(g,now,action=padCommand){
+ const state=controllerInput(g);
+ if(padState.needsRelease){if(!Object.values(state).some(Boolean))padState.needsRelease=false;padState.last=state;return;}
+ const order=['accept','back','menu','view','previous','next','up','down','left','right'];
+ for(const k of order){
+  const held=state[k],prev=padState.last[k],repeat=['up','down','left','right'].includes(k);
+  if(!held){delete padState.repeats[k];continue;}
+  if(!prev||(repeat&&now>=padState.repeats[k])){
+   padState.repeats[k]=now+(prev?145:375);
+   action(k);
+   break;
+  }
+ }
+ for(const key of order)if(!state[key])delete padState.repeats[key];
+ padState.last=state;
+}
+const streetKeys=new Set();
+function signalStreet(value){
+ if(!sun.active)return;
+ const label=$('streetSignal');
+ if(label.textContent!==value)label.textContent=value;
+}
+function streetInput(g){
+ const s=controllerInput(g);
+ const standard=g.mapping==='standard'&&!Object.hasOwn(padState.profiles,g.id);
+ if(standard){
+  s.up ||= g.axes[1]<-.24;
+  s.down ||= g.axes[1]>.24;
+  s.left ||= g.axes[0]<-.24;
+  s.right ||= g.axes[0]>.24;
+ }
+ const moves=[];
+ for(const [action,key] of Object.entries({up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',view:'ShiftLeft',previous:'KeyR',next:'KeyQ'})){
+  if(s[action]){streetKeys.add(key);moves.push(({view:'run',previous:'descend',next:'lift'})[action]||action);}
+ }
+ const axes=Array.from(g.axes).slice(0,2).map(n=>Math.round(n*10)/10).join(', ');
+ const buttons=Array.from(g.buttons,(b,i)=>b.pressed?i:null).filter(i=>i!==null);
+ const mode=standard?'Xbox':Object.keys(s).length?'Custom':'Map controller';
+ signalStreet(mode+' · '+(moves.join(' ').toUpperCase()||'Idle')+' · Stick '+axes+(buttons.length?' · Button '+buttons.join(','):''));
+ if(padState.needsRelease){
+  if(!s.accept&&!s.back)padState.needsRelease=false;
+ }else if(s.back&&!padState.last.back)stopSun();
+ else if(s.accept&&!padState.last.accept)sunInteract();
+ padState.last=s;
+}
+function pollControllers(now){
+ streetKeys.clear();
+ if(typeof document.hasFocus==='function'&&(!document.hasFocus()||document.hidden)){signalStreet('Tap the street to focus');padState.needsRelease=true;return;}
+ let pads;
+ try{pads=Array.from(navigator.getGamepads()).filter(p=>p?.connected);}
+ catch{signalStreet('Blocked · Open in Chrome');padStatus('Controller access is blocked here. Open the game directly in Chrome.');return;}
+ const g=pads.find(p=>p.id===padState.id)||pads.find(p=>Array.from(p.buttons).some(b=>b.pressed))||pads[0];
+ padState.available=g||null;
+ if(!g){
+  if(padState.id){
+   padState.id=null;padState.last={};padState.repeats={};padState.needsRelease=true;
+   if(padState.config){padState.config=null;$('padSkip').hidden=true;$('padMap').textContent='Map controller';}
+  }
+  signalStreet('No controller · Press X in Chrome');padStatus('Waiting for a controller. Connect one, then press a button.');
+  return;
+ }
+ if(padState.id!==g.id){padState.id=g.id;padState.needsRelease=true;padState.last={};padState.repeats={};}
+ const mapped=Object.hasOwn(padState.profiles,g.id);
+ padStatus(mapped?'Controller connected · Custom controls':g.mapping==='standard'?'Controller connected · Standard layout':'Controller detected · Select Map controller');
+ if(padState.config){signalStreet("Mapping · Tap Cancel mapping");captureInputs(g);return;}
+ const mappingPanel=$('padPanel');
+ if(!sun.active&&mappingPanel.open&&g.mapping!=='standard'&&!mapped)return;
+ if(sun.active){streetInput(g);return;}
+ runController(g,now);
+}
+$('padMap').onclick=setupController;
+$('padSkip').onclick=()=>mapStep(null);
+$('padReset').onclick=()=>{
+ const g=padState.available;if(!g)return;
+ if(padState.config)setupController();
+ delete padState.profiles[g.id];padState.needsRelease=true;
+ try{localStorage.setItem(padKey,JSON.stringify(padState.profiles));}catch{}
+ padGuide(g.mapping==='standard'?'Xbox-style defaults restored.':'Custom mapping cleared. Remap this controller to use it.');
+};
+if(typeof navigator==='undefined'||typeof navigator.getGamepads!=='function'){
+ $('streetSignal').textContent='Gamepad unavailable · Open in Chrome';padStatus('This browser does not expose controller input. Keyboard, mouse and touch still work.');
+}else if(typeof requestAnimationFrame==='function'){
+ const padLoop=t=>{requestAnimationFrame(padLoop);pollControllers(t);};
+ requestAnimationFrame(padLoop);
+}
+
+const sunStops=[
+ {x:4,z:5,label:"SCOUT · TALK",title:"Meet the scout",tip:"The scout has news from the waterfront.",spawn:[0,9]},
+ {x:-7,z:-8,label:"DEPOT · PICK UP",title:"Pick up the supply crate",tip:"Take the blue car or red bike to the depot, or go on foot.",spawn:[4,5]},
+ {x:22,z:-41,label:"CHECKPOINT · DELIVER",title:"Deliver the crate to the checkpoint",tip:"Head north to the checkpoint. Slow down before handing off the crate.",spawn:[-7,-8]},
+ {x:55,z:-38,label:"WATERFRONT · TALK",title:"Find the waterfront engineer",tip:"The harbor lights went out. Follow the east road to the engineer.",spawn:[22,-40]},
+ {x:22,z:-99,label:"RIDGE RELAY · REPAIR",title:"Restore the North Ridge relay",tip:"Reach the relay by road or air. Stop at the marker; the helicopter must land.",spawn:[55,-38]},
+ {x:56,z:-82,label:"SIGNAL PIER · CHECK IN",title:"Check in at Signal Pier",tip:"The lights are back. Report to the pier to reopen the supply route.",spawn:[22,-99]}
+];
+const sunBounds={left:-40,right:87,top:-116,bottom:16};
+const sunHouses=[
+ [-14,-3,10,10,11,'#59687c'],[-15,-18,15,7,13,'#7b625b'],[-15,-32,15,13,11,'#59666a'],
+ [12,-7,9,8,10,'#6d626a'],[19,-14,8,13,8,'#5b7177'],[10,-27,9,11,12,'#7b625b'],
+ [-13,-49,12,16,12,'#495d70'],[12,-54,10,14,10,'#786156'],
+ [30,-23,8,11,7,'#51616e'],[32,-51,9,14,9,'#626b77'],[-27,-49,8,7,11,'#677475'],
+ [42,-24,15,11,11,'#44646c'],[44,-55,17,9,12,'#677678'],[67,-53,10,13,13,'#4f7581'],
+ [67,-27,13,8,14,'#776659'],[42,-75,13,8,9,'#4c6b76'],[68,-74,12,11,10,'#595b66'],
+ [-12,-83,14,10,13,'#716476'],[9,-76,11,9,12,'#575f73'],[34,-102,9,8,7,'#6d737b'],
+ [8,-105,14,13,8,'#594f6f'],[44,-104,8,6,7,'#7e7567']
+];
+const sunRoads=[[0,-24,9,79],[0,-17,74,8],[-5,-41,66,8],[22,-54,8,120],
+ [42,-41,52,8],[56,-63,8,61],[39,-85,42,8],[22,-108,41,6]];
+const sunZones=[
+ {x:-20,z:-26,w:39,d:78,color:'#81775e',name:'OLD CITY',mx:-23,mz:-58},
+ {x:57,z:-51,w:40,d:66,color:'#687b79',name:'WATERFRONT',mx:46,mz:-26},
+ {x:18,z:-91,w:78,d:53,color:'#746e83',name:'NORTH RIDGE',mx:-17,mz:-101}
+];
+const sunWater=76;
+function districtSun(p){
+ return p.z<-69&&p.x<47?'North Ridge':p.x>=39?'Waterfront':'Old City';
+}
+const sun={active:false,last:null,raf:0,keys:new Set(),touch:new Set(),phase:0,driver:false,
+ person:{x:0,z:9,yaw:0},car:{x:0,z:0,yaw:0,speed:0}};
+const SUN_KEY='sunspireSupplyDelivered', SUN_PROGRESS='sunspireStreetChapter';
+const distanceSun=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+const clampSun=(n,a,b)=>Math.max(a,Math.min(b,n));
+const rideNames={car:'blue car',bike:'red motorcycle',heli:'gold helicopter'};
+const ridesSun=()=>Object.keys(rideNames).map(key=>[key,sun[key]]);
+function currentSun(){return sun.driver?sun[sun.driver]:sun.person;}
+function nearestSunRide(){
+ return ridesSun().map(([key,v])=>[key,distanceSun(sun.person,v)]).sort((a,b)=>a[1]-b[1]).find(v=>v[1]<4)?.[0]||null;
+}
+function sunHitAir(x,z,y,r){
+ return outsideSun(x,z,r)||(y<.8&&x+r>sunWater)||sunHouses.some(([hx,hz,w,h,d])=>y<h+1.4&&Math.abs(x-hx)<w/2+r&&Math.abs(z-hz)<d/2+r);
+}
+function canSun(){return $sel('campaign')==='frontier'&&tile(1)?.owner==='you'&&!gameOver;}
+function startSun(){
+ if(!canSun())return false;
+ if(padState.config)setupController();
+ padState.needsRelease=true;streetKeys.clear();
+ sun.active=true;
+ const saved=state[SUN_PROGRESS];
+ sun.phase=Number.isInteger(saved)?clampSun(saved,0,sunStops.length):(state[SUN_KEY]?3:0);
+ sun.driver=false;sun.last=null;sun.cam=null;
+ const [x,z]=sunStops[Math.min(sun.phase,5)].spawn;
+ sun.person={x,z,yaw:0,vx:0,vz:0,gait:0};
+ sun.car=sun.phase<2?{x:0,z:0,yaw:0,speed:0}:sun.phase<4?{x:22,z:-35,yaw:Math.PI/2,speed:0}:{x:x-2,z:z+3,yaw:0,speed:0};
+ sun.bike={x:-3.4,z:3.9,yaw:0,speed:0,steer:0};
+ sun.heli={x:-21.4,z:8,yaw:0,speed:0,y:0,vy:0};
+ sun.keys.clear();sun.touch.clear();
+ $('sunStudio').hidden=false;$('game').hidden=true;
+ if(typeof document!=='undefined')$('sunCanvas').closest?.('.sun-stage')?.focus?.();
+ sunHud();
+ if(typeof requestAnimationFrame==='function')sun.raf=requestAnimationFrame(sunFrame);
+ return true;
+}
+function stopSun(){
+ if(!sun.active)return;
+ padState.needsRelease=true;streetKeys.clear();
+ sun.active=false;sun.keys.clear();sun.touch.clear();
+ if(sun.raf&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(sun.raf);
+ $('sunStudio').hidden=true;$('game').hidden=false;
+ render();
+ $('sunEnter').focus?.();
+}
+function sunObjective(){return sunStops[sun.phase]||null;}
+function canUseSunStop(o,p){
+ return !!o&&distanceSun(p,o)<=4.2&&(p.y||0)<.55&&Math.abs(p.speed||0)<=3;
+}
+function sunHud(){
+ const p=currentSun(),o=sunObjective(), m=o?Math.round(distanceSun(p,o)):0;
+ const name=districtSun(p), alt=p.y||0;
+ const delta=o?Math.atan2(o.x-p.x,p.z-o.z):0;
+ const compass=['N','NE','E','SE','S','SW','W','NW'];
+ const heading=compass[(Math.round(delta/(Math.PI/4))+8)%8];
+ const put=(id,v)=>{const n=$(id);if(n.textContent!==v)n.textContent=v;};
+ put('sunDistrict',name+'  /  '+(o?'CHECKPOINT '+(sun.phase+1)+' OF '+sunStops.length:'ROUTE OPEN'));
+ put('sunObjective',o?o.title+' · '+m+' m '+heading:'Supply route reopened');
+ const near=!sun.driver?nearestSunRide():null;
+ const speed=Math.round((sun.driver?Math.abs(p.speed):Math.hypot(p.vx,p.vz))*3.6);
+ const who=sun.driver==='heli'?'Helicopter · '+Math.round(alt)+' m altitude':sun.driver==='bike'?'Motorcycle':sun.driver?'Car':'On foot';
+ const action=canUseSunStop(o,p)?'E: '+o.label.split(' · ')[1].toLowerCase():alt>.24?'Land before interacting':
+  sun.driver?(Math.abs(p.speed)>3?'Slow down to interact or exit':'E: exit vehicle'):near?'E: enter '+rideNames[near]:'Follow the gold marker';
+ put('sunReadout',who+' · '+speed+' km/h · '+action);
+ put('sunTip',o?o.tip:'Return to the command table to see Sunspire’s reinforcement and the convoy’s supplies, or keep exploring.');
+ const hideAir=sun.driver!=='heli',hideRun=!!sun.driver;
+ if($('sunFlight').hidden!==hideAir)$('sunFlight').hidden=hideAir;
+ if($('sunKeyShiftLeft').hidden!==hideRun)$('sunKeyShiftLeft').hidden=hideRun;
+}
+function sunInteract(){
+ if(!sun.active)return false;
+ const o=sunObjective();
+ if(canUseSunStop(o,currentSun())&&canSun()){
+  sun.phase++;
+  if(sun.phase===3&&!state[SUN_KEY]){
+   const t=tile(1);syncArmy(t);t.troops++;t.units.infantry++;
+   state[SUN_KEY]=true;
+   say('Sunspire checkpoint supplied. One infantry troop joined the garrison.');
+  }
+  if(sun.phase===sunStops.length){
+   state.food+=20;state.gold+=15;
+   say('Signal Pier reopened. The convoy delivered 20 food and 15 gold.');
+  }
+  state[SUN_PROGRESS]=sun.phase;
+  saveGame(true);sunHud();return true;
+ }
+ if(sun.driver){
+  const c=currentSun();
+  if(Math.abs(c.speed)>3||(c.y||0)>.24)return false;
+  const side=sun.driver==='heli'?3.3:2.3;
+  const spots=[[c.x-side,c.z],[c.x+side,c.z],[c.x,c.z+side],[c.x,c.z-side]];
+  const p=spots.find(([x,z])=>!sunHit(x,z,.45));
+  if(!p)return false;
+  [sun.person.x,sun.person.z]=p;sun.person.yaw=c.yaw;sun.person.vx=0;sun.person.vz=0;sun.driver=false;c.speed=0;sunHud();return true;
+ }
+ const nearest=nearestSunRide();
+ if(nearest){sun.driver=nearest;sunHud();return true;}
+ return false;
+}
+function outsideSun(x,z,r){
+ return x-r<sunBounds.left||x+r>sunBounds.right||z-r<sunBounds.top||z+r>sunBounds.bottom;
+}
+function sunHit(x,z,r){
+ return outsideSun(x,z,r)||x+r>sunWater||sunHouses.some(([hx,hz,w,h,d])=>Math.abs(x-hx)<w/2+r&&Math.abs(z-hz)<d/2+r);
+}
+function sunSlide(obj,dx,dz,r){
+ const usedX=!sunHit(obj.x+dx,obj.z,r);
+ if(usedX)obj.x+=dx;
+ const usedZ=!sunHit(obj.x,obj.z+dz,r);
+ if(usedZ)obj.z+=dz;
+ return [usedX,usedZ];
+}
+const approachSun=(now,to,rate,dt)=>now+(to-now)*(1-Math.exp(-rate*dt));
+function sunTurn(now,to,rate,dt){
+ return now+Math.atan2(Math.sin(to-now),Math.cos(to-now))*(1-Math.exp(-rate*dt));
+}
+function sunMove(dt){
+ dt=clampSun(dt,0,.05);
+ const hit=(...x)=>x.some(k=>sun.keys.has(k)||sun.touch.has(k)||streetKeys.has(k));
+ const drive=(hit('KeyW','ArrowUp')?1:0)-(hit('KeyS','ArrowDown')?1:0);
+ const turn=(hit('KeyD','ArrowRight')?1:0)-(hit('KeyA','ArrowLeft')?1:0);
+ const p=currentSun();
+ if(sun.driver==='heli'){
+  const lift=(hit('KeyQ')?1:0)-(hit('KeyR')?1:0);
+  p.vy=approachSun(p.vy||0,lift*(lift>0?9.2:7.8),lift?5:6,dt);
+  const next=clampSun(p.y+p.vy*dt,0,27);
+  if(!sunHitAir(p.x,p.z,next,1.55)){p.y=next;if(next===0||next===27)p.vy=0;}
+  else p.vy=0;
+  p.steer=approachSun(p.steer||0,turn,5,dt);
+  if(p.y>.4)p.yaw+=p.steer*1.45*dt;
+  const target=p.y>.6?(drive>0?25:drive<0?-9:0):0;
+  p.speed=approachSun(p.speed,target,drive?2.35:3,dt);
+  const x=p.x+Math.sin(p.yaw)*p.speed*dt,z=p.z-Math.cos(p.yaw)*p.speed*dt;
+  if(p.y>.55&&!sunHitAir(x,z,p.y,1.55)){p.x=x;p.z=z;}
+  else if(p.y<=.55||sunHitAir(x,z,p.y,1.55))p.speed=0;
+ }else if(sun.driver){
+  const bike=sun.driver==='bike', reverseBrake=drive!==0&&drive*p.speed<-.55;
+  const paved=sunRoads.some(([x,z,w,d])=>Math.abs(p.x-x)<=w/2&&Math.abs(p.z-z)<=d/2);
+  const target=drive>0?(bike?26:21)*(paved?1:.61):drive<0?-7:0;
+  p.speed=approachSun(p.speed,reverseBrake?0:target,reverseBrake?10:drive?1.9:paved?1.75:3.8,dt);
+  p.steer=approachSun(p.steer||0,turn,8,dt);
+  const sp=Math.abs(p.speed);
+  if(sp>.28)p.yaw+=p.steer*Math.sign(p.speed)*Math.min(sp*.39,(bike?2.3:1.82)/(1+sp*.041))*dt;
+  const moved=sunSlide(p,Math.sin(p.yaw)*p.speed*dt,-Math.cos(p.yaw)*p.speed*dt,bike?.68:1.24);
+  if(!moved[0]||!moved[1])p.speed*=.48;
+ }else{
+  const input=Math.hypot(turn,drive), sprint=hit('ShiftLeft','ShiftRight');
+  const pace=sprint?7.8:4.45;
+  p.vx=approachSun(p.vx,input?turn/input*pace:0,input?9:13,dt);
+  p.vz=approachSun(p.vz,input?-drive/input*pace:0,input?9:13,dt);
+  const [x,z]=sunSlide(p,p.vx*dt,p.vz*dt,.46);
+  if(!x)p.vx=0;if(!z)p.vz=0;
+  if(input)p.yaw=sunTurn(p.yaw,Math.atan2(turn,drive),12,dt);
+  p.gait+=Math.hypot(p.vx,p.vz)*dt*2.9;
+ }
+ if(!sun.cam)sun.cam={x:p.x,z:p.z,y:p.y||0,a:sun.driver?p.yaw:0};
+ else {
+  sun.cam.x=approachSun(sun.cam.x,p.x,8,dt);
+  sun.cam.z=approachSun(sun.cam.z,p.z,8,dt);
+  sun.cam.y=approachSun(sun.cam.y,p.y||0,6,dt);
+  sun.cam.a=sunTurn(sun.cam.a,sun.driver?p.yaw:0,sun.driver?5:8,dt);
+ }
+}
+function sunProject(eye,target,w,h){
+ const norm=a=>{let l=Math.hypot(...a);return a.map(x=>x/l);};
+ const sub=(a,b)=>a.map((x,i)=>x-b[i]), dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0);
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const dir=norm(sub(target,eye)),right=norm(cross(dir,[0,1,0])),up=cross(right,dir);
+ const cam=p=>{const d=sub(p,eye);return [dot(d,right),dot(d,up),dot(d,dir)];};
+ const f=Math.min(w*.94,h*.94);
+ const proj=p=>[w/2+p[0]*f/p[2],h*.52-p[1]*f/p[2]];
+ function clip(poly){
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+   const a=poly[i],b=poly[(i+1)%poly.length],ok=a[2]>=.52,next=b[2]>=.52;
+   if(ok)out.push(a);
+   if(ok!==next){const k=(.52-a[2])/(b[2]-a[2]);out.push(a.map((v,j)=>v+(b[j]-v)*k));}
+  }
+  return out;
+ }
+ return {cam,proj,clip};
+}
+const sunFaces=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
+function sunShade(hex,amount){
+ const x=parseInt(hex.slice(1),16);
+ return '#'+[x>>16,(x>>8)&255,x&255].map(n=>Math.round(clampSun(n*amount,0,255)).toString(16).padStart(2,'0')).join('');
+}
+function sunScene(width,height,time){
+ const p=currentSun(), camera=sun.cam||{x:p.x,z:p.z,y:p.y||0,a:sun.driver?p.yaw:0};
+ const a=camera.a,f=[Math.sin(a),-Math.cos(a)],y=camera.y;
+ const eye=[camera.x-f[0]*9.3,5.2+y*1.08,camera.z-f[1]*9.3], pivot=[camera.x+f[0]*7,1.65+y*.95,camera.z+f[1]*7];
+ const P=sunProject(eye,pivot,width,height), terrain=[],objects=[];
+ function face(out,poly,fill){
+  const q=P.clip(poly.map(P.cam));
+  if(q.length>=3)out.push({p:q.map(P.proj),d:q.reduce((a,b)=>a+b[2],0)/q.length,fill});
+ }
+ function plane(out,x,z,w,d,color,y=0){face(out,[[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2]],color);}
+ function box(x,y,z,w,h,d,color,ang=0){
+  const cs=Math.cos(ang),sn=Math.sin(ang);
+  const v=Array.from({length:8},(_,i)=>{const dx=((i&1)?1:-1)*w/2,dz=((i&2)?1:-1)*d/2;return [x+dx*cs-dz*sn,y+((i&4)?h:0),z+dx*sn+dz*cs]});
+  for(let k=1;k<6;k++){
+   const points=sunFaces[k].map(i=>v[i]);
+   const n=[points[1][0]-points[0][0],points[1][1]-points[0][1],points[1][2]-points[0][2]];
+   const m=[points[2][0]-points[0][0],points[2][1]-points[0][1],points[2][2]-points[0][2]];
+   const normal=[n[1]*m[2]-n[2]*m[1],n[2]*m[0]-n[0]*m[2],n[0]*m[1]-n[1]*m[0]];
+   if(normal.reduce((sum,n,i)=>sum+n*(eye[i]-points[0][i]),0)<=0)continue;
+   face(objects,points,sunShade(color,[.65,1.23,.9,.77,.83,1.03][k]));
+  }
+ }
+ plane(terrain,14,-48,124,148,'#756e55',-.035);
+ for(const zone of sunZones)plane(terrain,zone.x,zone.z,zone.w,zone.d,zone.color,-.022);
+ plane(terrain,97,-50,42,146,'#415c71',-.012);
+ for(let z=-112;z<17;z+=3)plane(terrain,81+Math.sin(z)*2.6,z,5+2*Math.cos(time*.002+z),.12,'#6e8c99',-.008);
+ plane(terrain,74.9,-50,2.3,132,'#adb5ad',-.005);
+ for(const [x,z,w,d] of sunRoads)plane(terrain,x,z,w,d,'#404651',.01);
+ for(const [x,z,w,d] of sunRoads){
+  const horiz=w>d;
+  for(let k=4;k<(horiz?w:d)/2-1;k+=5)for(const sig of [-1,1]){
+   const xx=x+(horiz?k*sig:0),zz=z+(horiz?0:k*sig);
+   if(!sunRoads.some(([a,b,c,e])=>(c>e)!==horiz&&Math.abs(a-xx)<c/2+1&&Math.abs(b-zz)<e/2+1))plane(terrain,xx,zz,horiz?2:.14,horiz?.14:2,'#d9b675',.02);
+  }
+ }
+ for(const [x,z,w,d] of [[54,-36,15,9],[21,-101,10,8],[59,-80,12,8]])plane(terrain,x,z,w,d,'#a29b83',.015);
+ for(const [x,z,col] of [[49,-34,'#a46d51'],[62,-36,'#577781'],[62,-79,'#ab765a'],[68,-82,'#748b83'],[70,-88,'#9b6954']]){
+  box(x,0,z,3.4,2.1,1.65,col);box(x,2.1,z,3.4,.13,1.65,'#8b9295');
+ }
+ for(const [x,z] of [[-20,-73],[-23,-87],[-16,-97],[-26,-108],[2,-92],[31,-92],[26,-112],[46,-95]]){
+  box(x,0,z,.36,3,.36,'#514d49');box(x,1.6,z,1.45,1.75,1.36,'#4d635c');box(x,2.9,z,.84,1.5,.86,'#647962');
+ }
+ box(24,0,-101,1.3,6,1.3,'#505969');box(24,6,-101,2.5,.22,.22,'#b0a686');
+ const live=sun.phase>=5;
+ box(24,6.25+Math.sin(time*.006)*.05,-101,.47,.47,.47,live?'#96db9f':'#e78779');
+ for(const [x,z] of [[48,-46],[61,-47],[62,-86],[66,-86],[72,-86]]){
+  box(x,0,z,.15,4,.15,'#424b55');box(x,4,z,.6,.19,.38,live?'#ffdb86':'#778288');
+ }
+ for(const [x,z,w,h,d,color] of sunHouses){
+  box(x,0,z,w,h,d,color);box(x,h,z,w+.34,.28,d+.31,'#687780');
+  box(x,h+.29,z,w*.5,.5,d*.52,'#59626b');
+  for(let k=1;k<Math.min(4,Math.floor(h/2.2));k++){
+   box(x,k*2.1,z+d/2+.025,w*.79,.27,.07,'#d3b46e');
+   box(x+w/2+.025,k*2.1,z,.07,.23,d*.66,'#889eb0');
+  }
+ }
+ for(const [x,z] of [[-6,-12],[6,-20],[-6,-32],[6,-45],[18,-34],[28,-39]]){
+  box(x,0,z,.11,4.6,.11,'#2a3034');box(x,4.57,z,.74,.12,.43,'#e6c178');
+ }
+ plane(terrain,-21.4,8,10,10,'#39434d',.018);
+ for(const [x,z,w,d] of [[-26.1,8,.22,9.4],[-16.7,8,.22,9.4],[-21.4,3.3,9.4,.22],[-21.4,12.7,9.4,.22],[-22.7,8,.48,3.9],[-20.1,8,.48,3.9],[-21.4,8,2.7,.46]])plane(terrain,x,z,w,d,'#f0ca68',.027);
+ box(-7,0,-8,1.16,.88,1,'#c48c52');
+ box(-7,.87,-8,1.17,.13,1.02,'#dfbc79');
+ box(18,0,-44,1.8,1,.36,'#6f665a');
+ function person(x,z,yaw,shirt,gait=0,pace=0){
+  const cs=Math.cos(yaw),sn=Math.sin(yaw),swing=Math.sin(gait)*Math.min(.31,pace*.065),bob=Math.abs(swing)*.2;
+  function body(u,y,v,w,h,d,c){box(x+u*cs-v*sn,y,z+u*sn+v*cs,w,h,d,c,yaw);}
+  body(0,.61+bob,0,.55,.72,.32,shirt);
+  body(0,1.35+bob,0,.36,.39,.36,'#bf9478');
+  body(0,1.73+bob,0,.4,.10,.39,'#3a3a3d');
+  for(const sign of [-1,1]){
+   const step=sign*swing,up=Math.max(0,-step)*.35;
+   body(sign*.146,.11+up,step,.19,.54,.20,'#333f56');
+   body(sign*.146,.045+up,step-.07,.20,.11,.30,'#282b36');
+   body(sign*.35,.67+bob,-step*.72,.14,.50,.19,shirt);
+  }
+ }
+ person(4,5,0,'#996d43');
+ person(23.6,-42,0,'#676751');
+ person(55,-37,Math.PI,'#b78c60');
+ person(56,-81,Math.PI,'#8b8883');
+ for(const [x,z,len,offset,color] of [[68,-63,7,2,'#a76563'],[-19,-66,8,9,'#858e67'],[49,-95,6,13,'#758c99']]){
+  const t=(time*.001+offset)%(2*len),dist=t<=len?t:2*len-t;
+  person(x,z+dist,t<=len?Math.PI:0,color,time*.004,1.3);
+ }
+ if(!sun.driver)person(sun.person.x,sun.person.z,sun.person.yaw,'#4aa3c8',sun.person.gait,Math.hypot(sun.person.vx,sun.person.vz));
+ const car=sun.car;
+ box(car.x,.31,car.z,2.38,.58,4.1,'#427da2',car.yaw);
+ box(car.x,.87,car.z,1.78,.57,2.08,'#344d64',car.yaw);
+ box(car.x,1.40,car.z,1.66,.1,1.88,'#6095ae',car.yaw);
+ for(const [dx,dz] of [[-1.15,1.28],[1.15,1.28],[-1.15,-1.27],[1.15,-1.27]]){
+  const x=car.x+dx*Math.cos(car.yaw)-dz*Math.sin(car.yaw),z=car.z+dx*Math.sin(car.yaw)+dz*Math.cos(car.yaw);
+  box(x,.1,z,.37,.52,.64,'#23272a',car.yaw);
+ }
+ function part(v,dx,base,dz,w,h,d,color,delta=0){
+  const cos=Math.cos(v.yaw),sin=Math.sin(v.yaw);
+  box(v.x+dx*cos-dz*sin,(v.y||0)+base,v.z+dx*sin+dz*cos,w,h,d,color,v.yaw+delta);
+ }
+ const bike=sun.bike, helicopter=sun.heli;
+ for(const z of [-.90,.85]){
+  part(bike,0,.07,z,.30,.64,.58,'#27242a');
+  part(bike,0,.25,z,.34,.28,.29,'#a3a3a4');
+ }
+ part(bike,0,.56,0,.52,.42,1.28,'#a33f46');
+ part(bike,0,.91,.25,.59,.16,.69,'#282c39');
+ part(bike,0,.98,-.66,.71,.13,.19,'#abb5bb');
+ part(bike,0,.76,-.85,.26,.23,.21,'#edd4a0');
+ if(sun.driver==='bike'){
+  part(bike,0,.99,.08,.61,.63,.38,'#4aa3c8');
+  part(bike,0,1.60,.01,.38,.35,.36,'#293843');
+ }
+ part(helicopter,0,.61,-.31,1.86,1.34,3.05,'#cc9c52');
+ part(helicopter,0,1.13,-1.62,1.63,.62,.73,'#3f6174');
+ part(helicopter,0,1.08,2.12,.46,.46,3.12,'#b1844e');
+ part(helicopter,0,1.19,3.62,.25,1.18,.73,'#d2ad69');
+ part(helicopter,-1.03,.10,0,.20,.18,2.76,'#303844');
+ part(helicopter,1.03,.10,0,.20,.18,2.76,'#303844');
+ part(helicopter,0,1.90,0,.22,.53,.22,'#889094');
+ const rotor=(sun.driver==='heli'||(helicopter.y||0)>0)?time*.019:.59;
+ part(helicopter,0,2.42,0,5.7,.075,.24,'#303c49',rotor);
+ part(helicopter,0,2.43,0,.24,.075,5.7,'#303c49',rotor);
+ const o=sunObjective();
+ if(o){
+  plane(terrain,o.x,o.z,2.9,2.9,'#a37f41',.027);
+  box(o.x,2.05+Math.sin(time*.003)*.16,o.z,.7,.7,.7,'#f3cb62',time*.001);
+ }
+ return {faces:[...terrain,...objects.sort((a,b)=>b.d-a.d)],marker:o?P.cam([o.x,3.25,o.z]):null,proj:P.proj};
+}
+function drawSun(time){
+ const c=$('sunCanvas'),ctx=c.getContext?.('2d');if(!ctx)return;
+ const rect=c.getBoundingClientRect();
+ const dpr=Math.min(1.5,devicePixelRatio||1),w=Math.max(320,Math.round(rect.width*dpr)),h=Math.max(250,Math.round(rect.height*dpr));
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
+ const gradient=ctx.createLinearGradient(0,0,0,h);
+ gradient.addColorStop(0,'#2b4264');gradient.addColorStop(.78,'#b0856a');gradient.addColorStop(1,'#6d6557');
+ ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
+ const scene=sunScene(w,h,time);
+ for(const q of scene.faces){
+  ctx.fillStyle=q.fill;ctx.beginPath();q.p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();
+ }
+ if(scene.marker&&scene.marker[2]>.52){
+  const [x,y]=scene.proj(scene.marker);
+  if(x>=0&&x<=w&&y>12&&y<h){
+   ctx.textAlign='center';ctx.font='bold 13px system-ui';ctx.lineWidth=4;ctx.strokeStyle='#21212a';ctx.fillStyle='#ffe197';ctx.strokeText(sunObjective().label,x,y);ctx.fillText(sunObjective().label,x,y);
+  }
+ }
+ drawSunMini();
+}
+function drawSunMini(){
+ const c=$('sunMini'),ctx=c.getContext?.('2d');if(!ctx)return;
+ const sx=(c.width-14)/(sunBounds.right-sunBounds.left),sz=(c.height-14)/(sunBounds.bottom-sunBounds.top);
+ const cv=(x,z)=>[7+(x-sunBounds.left)*sx,7+(z-sunBounds.top)*sz],p=currentSun(),o=sunObjective();
+ function rect(x,z,w,d,color){
+  const [a,b]=cv(x-w/2,z-d/2);ctx.fillStyle=color;ctx.fillRect(a,b,w*sx,d*sz);
+ }
+ ctx.fillStyle='#152633';ctx.fillRect(0,0,c.width,c.height);
+ for(const zone of sunZones)rect(zone.x,zone.z,zone.w,zone.d,zone.color);
+ rect(81.5,-50,11,132,'#365b73');
+ for(const [x,z,w,d] of sunRoads)rect(x,z,w,d,'#7d8992');
+ for(const [x,z,w,h,d] of sunHouses)rect(x,z,w,d,'#263740');
+ ctx.font='bold 8px system-ui';ctx.textAlign='left';ctx.fillStyle='#f3e9cd';
+ for(const q of sunZones)ctx.fillText(q.name,...cv(q.mx,q.mz));
+ ctx.fillStyle='#ffe18b';ctx.fillText('N ↑',8,13);
+ const dot=(q,color,r)=>{const [a,b]=cv(q.x,q.z);ctx.beginPath();ctx.arc(a,b,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();};
+ if(o){
+  ctx.strokeStyle='#ffdb887f';ctx.lineWidth=1;ctx.setLineDash([2,4]);
+  ctx.beginPath();ctx.moveTo(...cv(p.x,p.z));ctx.lineTo(...cv(o.x,o.z));ctx.stroke();ctx.setLineDash([]);
+  dot(o,'#ffe18b',5);
+ }
+ if(sun.driver!=='car')dot(sun.car,'#a8c0da',3);
+ if(sun.driver!=='bike')dot(sun.bike,'#ff878b',3);
+ if(sun.driver!=='heli')dot(sun.heli,'#ffad69',4);
+ const [a,b]=cv(p.x,p.z);ctx.save();ctx.translate(a,b);ctx.rotate(p.yaw);
+ ctx.fillStyle='#8beeff';ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(4,4);ctx.lineTo(0,2);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.restore();
+}
+function sunFrame(time){
+ if(!sun.active)return;
+ const dt=sun.last===null?0:clampSun((time-sun.last)/1000,0,.042);
+ sun.last=time;
+ sunMove(dt);drawSun(time);sunHud();sun.raf=requestAnimationFrame(sunFrame);
+}
+const sunMoveKeys=['ShiftLeft','ShiftRight','KeyQ','KeyR','KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
+$('sunEnter').onclick=startSun;
+$('sunBack').onclick=stopSun;
+$('sunUse').onclick=sunInteract;
+if(typeof window!=='undefined'){
+ window.addEventListener('keydown',e=>{
+  if(!sun.active||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==='KeyE'){e.preventDefault();if(!e.repeat)sunInteract();return;}
+  if(e.code==='Escape'){e.preventDefault();stopSun();return;}
+  if(sunMoveKeys.includes(e.code)){e.preventDefault();sun.keys.add(e.code);}
+ });
+ window.addEventListener('keyup',e=>sun.keys.delete(e.code));
+ window.addEventListener('blur',()=>{sun.keys.clear();sun.touch.clear();});
+ for(const key of ['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyR','ShiftLeft']){
+  const button=$(key==='ShiftLeft'?'sunKeyShiftLeft':'sun'+key);
+  button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture?.(e.pointerId);sun.touch.add(key);});
+  for(const evt of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(evt,()=>sun.touch.delete(key));
+ }
+}
+</script></body></html>
