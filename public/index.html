@@ -162,7 +162,7 @@ button.alt,.builds button,.diplomacy button,.tech-card button{background:#2b3838
 <section class="panel"><h3>📜 Campaign log</h3><div id="log" class="log" aria-live="polite">Choose your team and begin.</div></section>
 </div></div>
 </section>
-<section id="sunStudio" class="sun-panel" hidden aria-label="Sunspire street district"><div class="sun-header"><div><p class="map-kicker">WAYS TO CONCUR / STREET PLAYTEST</p><h2>Sunspire: From the Streets to Signal Pier</h2></div><button id="sunBack" class="alt">Return to command table</button></div><div class="sun-stage"><canvas id="sunCanvas" role="img" aria-label="Third-person view of Sunspire">This browser cannot display the district.</canvas><canvas id="sunMini" width="184" height="189" aria-label="North-up map: Old City, Waterfront and North Ridge. Gold is the objective; blue is your heading."></canvas></div><div class="sun-brief"><p id="sunDistrict" class="map-kicker"></p><p id="sunObjective"></p><p id="sunTip"></p><p id="sunReadout"></p></div><div class="sun-controls"><div class="sun-dpad"><button class="alt" id="sunKeyW" aria-label="Forward">↑</button><button class="alt" id="sunKeyA" aria-label="Left">←</button><button class="alt" id="sunKeyS" aria-label="Back or reverse">↓</button><button class="alt" id="sunKeyD" aria-label="Right">→</button></div><div class="sun-actions"><button class="alt" id="sunKeyShiftLeft">Run · Shift</button><div id="sunFlight" class="sun-flight" hidden><button class="alt" id="sunKeyQ">Lift · Q</button><button class="alt" id="sunKeyR">Descend · R</button></div><button id="sunUse">Interact · E</button></div></div><p class="muted">WASD or arrows to move and steer. Hold Shift to run on foot. Stop or slow down and press E to interact, enter, or exit. In the helicopter, hold Q to climb and R to descend. Follow the gold marker for your next checkpoint. Orange is the helicopter.</p></section><footer>Beta 0.8 development build: single-player strategy prototype with generals, infantry/cavalry/archer combat roles, terrain effects, layered fortifications, empire stability, research, diplomacy, and browser-local saves. Historical campaigns are fictionalized scenarios; character and faction abilities are gameplay abstractions, not claims about real-world conduct.</footer>
+<section id="sunStudio" class="sun-panel" hidden aria-label="Sunspire street district"><div class="sun-header"><div><p class="map-kicker">WAYS TO CONCUR / STREET PLAYTEST</p><h2>Sunspire: From the Streets to Signal Pier</h2></div><button id="sunBack" class="alt">Return to command table</button></div><div class="sun-stage"><canvas id="sunCanvas" role="img" aria-label="Third-person view of Sunspire">This browser cannot display the district.</canvas><canvas id="sunMini" width="184" height="189" aria-label="North-up map: Old City, Waterfront and North Ridge. Gold is the objective; blue is your heading."></canvas></div><div class="sun-brief"><p id="sunDistrict" class="map-kicker"></p><p id="sunObjective"></p><p id="sunTip"></p><p id="sunReadout"></p></div><p class="muted"><strong>Xbox street controls</strong> · Left stick or D-pad to move and steer · A to interact or enter/exit · Hold Y to run · RB to climb and LB to descend in the helicopter · B to return to the board</p><div class="sun-controls"><div class="sun-dpad"><button class="alt" id="sunKeyW" aria-label="Forward">↑</button><button class="alt" id="sunKeyA" aria-label="Left">←</button><button class="alt" id="sunKeyS" aria-label="Back or reverse">↓</button><button class="alt" id="sunKeyD" aria-label="Right">→</button></div><div class="sun-actions"><button class="alt" id="sunKeyShiftLeft">Run · Shift</button><div id="sunFlight" class="sun-flight" hidden><button class="alt" id="sunKeyQ">Lift · Q</button><button class="alt" id="sunKeyR">Descend · R</button></div><button id="sunUse">Interact · E</button></div></div><p class="muted">WASD or arrows to move and steer. Hold Shift to run on foot. Stop or slow down and press E to interact, enter, or exit. In the helicopter, hold Q to climb and R to descend. Follow the gold marker for your next checkpoint. Orange is the helicopter.</p></section><footer>Beta 0.8 development build: single-player strategy prototype with generals, infantry/cavalry/archer combat roles, terrain effects, layered fortifications, empire stability, research, diplomacy, and browser-local saves. Historical campaigns are fictionalized scenarios; character and faction abilities are gameplay abstractions, not claims about real-world conduct.</footer>
 </main><script>const $=id=>document.getElementById(id);
 const people={
 culture:[
@@ -815,8 +815,22 @@ function runController(g,now,action=padCommand){
  for(const key of order)if(!state[key])delete padState.repeats[key];
  padState.last=state;
 }
+const streetKeys=new Set();
+function streetInput(g){
+ const s=controllerInput(g);
+ if(padState.needsRelease){
+  if(!Object.values(s).some(Boolean))padState.needsRelease=false;
+ }else{
+  for(const [action,key] of Object.entries({up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',view:'ShiftLeft',previous:'KeyR',next:'KeyQ'})){
+   if(s[action])streetKeys.add(key);
+  }
+  if(s.back&&!padState.last.back)stopSun();
+  else if(s.accept&&!padState.last.accept)sunInteract();
+ }
+ padState.last=s;
+}
 function pollControllers(now){
- if(sun.active){padState.needsRelease=true;return;}
+ streetKeys.clear();
  if(typeof document.hasFocus==='function'&&(!document.hasFocus()||document.hidden)){padState.needsRelease=true;return;}
  let pads;
  try{pads=Array.from(navigator.getGamepads()).filter(p=>p?.connected);}
@@ -837,6 +851,7 @@ function pollControllers(now){
  if(padState.config){captureInputs(g);return;}
  const mappingPanel=$('padPanel');
  if(mappingPanel.open&&g.mapping!=='standard'&&!mapped)return;
+ if(sun.active){streetInput(g);return;}
  runController(g,now);
 }
 $('padMap').onclick=setupController;
@@ -902,6 +917,8 @@ function sunHitAir(x,z,y,r){
 function canSun(){return $sel('campaign')==='frontier'&&tile(1)?.owner==='you'&&!gameOver;}
 function startSun(){
  if(!canSun())return false;
+ if(padState.config)setupController();
+ padState.needsRelease=true;streetKeys.clear();
  sun.active=true;
  const saved=state[SUN_PROGRESS];
  sun.phase=Number.isInteger(saved)?clampSun(saved,0,sunStops.length):(state[SUN_KEY]?3:0);
@@ -920,6 +937,7 @@ function startSun(){
 }
 function stopSun(){
  if(!sun.active)return;
+ padState.needsRelease=true;streetKeys.clear();
  sun.active=false;sun.keys.clear();sun.touch.clear();
  if(sun.raf&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(sun.raf);
  $('sunStudio').hidden=true;$('game').hidden=false;
@@ -999,7 +1017,7 @@ function sunTurn(now,to,rate,dt){
 }
 function sunMove(dt){
  dt=clampSun(dt,0,.05);
- const hit=(...x)=>x.some(k=>sun.keys.has(k)||sun.touch.has(k));
+ const hit=(...x)=>x.some(k=>sun.keys.has(k)||sun.touch.has(k)||streetKeys.has(k));
  const drive=(hit('KeyW','ArrowUp')?1:0)-(hit('KeyS','ArrowDown')?1:0);
  const turn=(hit('KeyD','ArrowRight')?1:0)-(hit('KeyA','ArrowLeft')?1:0);
  const p=currentSun();
