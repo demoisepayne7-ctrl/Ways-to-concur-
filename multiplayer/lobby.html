@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ways to Concur | 2v2 Room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#243659,#0a1120 65%);color:#eef0f7;font:16px system-ui,sans-serif;min-height:100vh}main{max-width:920px;margin:auto;padding:30px 18px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:40px}a{color:#f5cf76}h1{font-size:clamp(36px,7vw,64px);line-height:.98;margin:10px 0 16px;letter-spacing:-.045em}h2,h3{margin:0 0 12px}p{color:#aebbd0;line-height:1.5}.muted{font-size:14px;color:#9aa7bf}.eyebrow{color:#f5cf76;letter-spacing:.14em;font-size:12px;font-weight:800}.panel{background:#15223a;border:1px solid #394a67;border-radius:16px;padding:24px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-size:14px;margin:12px 0 6px;color:#c1ccdf}input,select,button{font:inherit;border-radius:9px;min-height:46px}input,select{width:100%;padding:10px 12px;background:#0b1425;color:#eef0f7;border:1px solid #465879}button{border:0;background:#efc875;color:#111b2a;font-weight:800;padding:12px 16px;cursor:pointer}button.alt{background:#273957;color:#eef0f7;border:1px solid #465879}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(1.1)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{flex:1}.team{border-top:4px solid #68a8ff;background:#0d192b;padding:16px;border-radius:10px}.team.gold{border-color:#efc875}.slot{min-height:53px;border-bottom:1px solid #263954;padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}.slot:last-child{border-bottom:0}.status{font-size:12px;color:#aebbd0}.ready{color:#65d5a8}.code{font:800 32px ui-monospace,monospace;letter-spacing:.12em;color:#f5cf76;overflow-wrap:anywhere}.notice{border-left:3px solid #ddb56b;padding-left:13px}.error{color:#ff9e99;min-height:24px}.tag{font-size:12px;color:#e6c87f;border:1px solid #67573e;padding:5px 9px;border-radius:24px}[hidden]{display:none!important}@media(max-width:550px){main{padding:18px 13px}header{margin-bottom:26px}.panel{padding:16px}.grid{grid-template-columns:1fr}.code{font-size:28px}}
+</style></head><body><main>
+<header><strong>AUSTIN ANGELS STUDIOS</strong><a href="/game">Solo campaign</a></header>
+<div class="eyebrow">WAYS TO CONCUR</div><h1>2v2 command room</h1><p>Gather your teammate, invite two rivals, and get everyone ready.</p>
+<section id="entry" class="panel"><h2>Enter a room</h2><label for="name">Player name</label><input id="name" maxlength="24" autocomplete="nickname" placeholder="Your commander name">
+<label for="team">Select a team</label><select id="team"><option value="blue">Blue Coalition</option><option value="gold">Gold Coalition</option></select>
+<div class="actions"><button id="create">Create private room</button></div><label for="joinCode">Have an invitation code?</label><input id="joinCode" maxlength="7" placeholder="7-character code" autocapitalize="characters" spellcheck="false"><div class="actions"><button class="alt" id="join">Join room</button></div></section>
+<section class="panel" id="room" hidden><div class="eyebrow">YOUR INVITATION CODE</div><div class="code" id="code"></div><div class="actions"><button class="alt" id="copy">Copy code</button><button class="alt" id="leave">Leave room</button></div><p id="rosterText"></p>
+<div class="grid"><div class="team"><h3>Blue Coalition</h3><div id="blue"></div></div><div class="team gold"><h3>Gold Coalition</h3><div id="gold"></div></div></div>
+<div class="actions"><button id="ready">Ready up</button><button id="switch" class="alt">Switch team</button><button id="start" hidden>Complete ready check</button></div><p id="phase" role="status"></p><p class="notice muted" id="connection"></p></section>
+<p id="error" class="error" role="alert"></p><p class="muted">Development playtest · Room coordination only. Shared battles, territory state, and missions are not connected yet.</p>
+</main><script>
+const $=id=>document.getElementById(id);let session=null,room=null,timer=null,busy=false;
+const KEY='wtc-lobby-session-v1';
+try{session=JSON.parse(sessionStorage.getItem(KEY)||'null')}catch{}
+function sayError(msg){$('error').textContent=msg||''}
+function store(){try{if(session)sessionStorage.setItem(KEY,JSON.stringify(session));else sessionStorage.removeItem(KEY)}catch{}}
+async function api(route,method='GET',data){
+ const opts={method,headers:{}};if(session)opts.headers.Authorization='Bearer '+session.token;
+ if(method==='POST'){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(data||{})}
+ const res=await fetch(route,opts);const output=await res.json();if(!res.ok)throw Object.assign(Error(output.error||'Connection failed'),{status:res.status});return output;
+}
+function roster(team){const root=$(team);root.replaceChildren();const people=room.players.filter(p=>p.team===team);for(let i=0;i<2;i++){const p=people[i],row=document.createElement('div');row.className='slot';
+ const label=document.createElement('span');label.textContent=p?p.name+(p.id===room.self?' (you)':'')+(p.id===room.host?' · Host':''):'Open position';
+ const state=document.createElement('span');state.className='status'+(p?.ready&&p.online?' ready':'');state.textContent=p?(p.online?(p.ready?'Ready':'Waiting'):'Offline'):'Available';row.append(label,state);root.append(row);}}
+function render(){ $('entry').hidden=!!room;$('room').hidden=!room;if(!room)return;
+ $('code').textContent=room.code;$('rosterText').textContent=room.players.length+' / 4 commanders joined';roster('blue');roster('gold');
+ const me=room.players.find(p=>p.id===room.self);const locked=room.phase!=='lobby';
+ $('ready').textContent=me?.ready?'Not ready':'Ready up';$('ready').disabled=busy||locked;$('switch').disabled=busy||locked;
+ $('start').hidden=room.host!==room.self;$('start').disabled=busy||!room.canStart;
+ $('phase').textContent=locked?'All four commanders are ready. Match room established. Multiplayer gameplay is not connected yet.':room.canStart?'All commanders ready. Host may complete the ready check.':'Waiting for two ready players on each team.';
+ $('connection').textContent='Connected · Private invitation room';}
+function reset(){session=null;room=null;store();if(timer)clearTimeout(timer);timer=null;render()}
+async function poll(){if(!session)return;if(!busy){try{const data=await api('/api/rooms/'+session.code);room=data.room;render();sayError('')}catch(err){if(err.status===401||err.status===404){reset();sayError(err.message);return;}$('connection').textContent='Disconnected · Retrying…';}}if(timer)clearTimeout(timer);if(session)timer=setTimeout(poll,2500)}
+async function run(fn){if(busy)return;busy=true;sayError('');render();for(const id of ['create','join','leave'])$(id).disabled=true;try{await fn()}catch(err){sayError(err.message||'Could not connect.')}finally{busy=false;for(const id of ['create','join','leave'])$(id).disabled=false;render()}}
+async function enter(create){const name=$('name').value,team=$('team').value,code=$('joinCode').value.trim().toUpperCase();if(!create&&!/^[A-Z2-9]{7}$/.test(code))throw Error('Enter the seven-character invitation code.');
+ const data=await api(create?'/api/rooms':'/api/rooms/'+code+'/join','POST',{name,team});session={code:data.room.code,token:data.session};store();room=data.room;render();if(timer)clearTimeout(timer);timer=setTimeout(poll,2500);}
+async function action(name,data={}){const result=await api('/api/rooms/'+session.code+'/'+name,'POST',data);if(result.left)reset();else room=result.room}
+$('create').onclick=()=>run(()=>enter(true));$('join').onclick=()=>run(()=>enter(false));$('leave').onclick=()=>run(()=>action('leave'));
+$('ready').onclick=()=>run(()=>action('ready',{ready:!room.players.find(p=>p.id===room.self).ready}));
+$('switch').onclick=()=>run(()=>action('team',{team:room.players.find(p=>p.id===room.self).team==='blue'?'gold':'blue'}));
+$('start').onclick=()=>run(()=>action('start'));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(room.code);sayError('Invitation code copied.')}catch{sayError('Copy the displayed invitation code manually.')}};
+if(session)poll();
+</script></body></html>
